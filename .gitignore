@@ -1,3 +1,7 @@
 .vercel
 deploy.log
 .env*.local
+
+# Local evidence runs: records, bundles and the signing key
+air-runs/
+__pycache__/
