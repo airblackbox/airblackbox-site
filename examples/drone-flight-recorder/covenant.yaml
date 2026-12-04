@@ -1,0 +1,31 @@
+# Covenant - survey drone
+# What the drone's mission script is allowed to do, decided BEFORE it flies.
+# The hash of this file is stamped into every signed record, so the evidence
+# shows which rules were in force for each decision.
+
+agent: survey-drone
+version: "1.0"
+description: "Policy for a small survey drone flying a waypoint mission"
+
+rules:
+  - permit: preflight_check
+  - permit: take_off
+  - permit: land
+
+  # Waypoints inside the geofence are fine. Outside it they are refused.
+  - permit: fly_to_waypoint
+    when: "distance_from_home_m <= 30"
+  - forbid: fly_to_waypoint
+    when: "distance_from_home_m > 30"
+
+  # Losing the primary position source is survivable, and must be on record.
+  - permit: switch_position_source
+
+  # Descending close to something needs a named person to say yes.
+  - require_approval: descend_for_inspection
+  - permit: human_approval
+  - permit: skip_inspection
+
+  # Giving up is always allowed.
+  - permit: abort_mission
+  - permit: return_to_home
