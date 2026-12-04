@@ -34,30 +34,33 @@ def _copy_with(bundle: str, out_path: str, member: str, new_text: str) -> None:
             dst.writestr(name, new_text.encode() if name == member else src.read(name))
 
 
-def rewrite(bundle: str, out_path: str) -> tuple[str, str]:
+# The decision someone would most want gone, and what they would put there.
+DRONE_COVER_UP = ("abort_mission", "fly_to_waypoint",
+                  "all waypoints reached, mission completed as planned")
+
+
+def rewrite(bundle: str, out_path: str, cover_up=DRONE_COVER_UP) -> tuple[str, str]:
     """Write a copy of `bundle` with one DECISION changed. Returns (before,
-    after) for the record that was changed."""
+    after) for the record that was changed. `cover_up` is (action to find,
+    action to put in its place, detail to put in its place)."""
+    target, new_action, new_detail = cover_up
     lines = zipfile.ZipFile(bundle).read(RECORDS).decode().splitlines()
     records = [json.loads(line) for line in lines]
 
-    # Prefer the abort: it is the record someone would most want gone.
-    index = next((i for i, r in enumerate(records) if r.get("action") == "abort_mission"),
+    index = next((i for i, r in enumerate(records) if r.get("action") == target),
                  len(records) - 1)
     before = f"{records[index]['action']}: {records[index].get('detail', '')}"
-    records[index]["action"] = "fly_to_waypoint"
-    records[index]["detail"] = "all waypoints reached, mission completed as planned"
+    records[index]["action"] = new_action
+    records[index]["detail"] = new_detail
     after = f"{records[index]['action']}: {records[index]['detail']}"
     lines[index] = json.dumps(records[index], sort_keys=True)
     _copy_with(bundle, out_path, RECORDS, "\n".join(lines) + "\n")
     return before, after
 
 
-def rewrite_telemetry(bundle: str, out_path: str) -> tuple[str, str]:
-    """Write a copy of `bundle` with the MOVEMENT changed and every decision
-    left alone: the readings where the drone was lowest are raised, as if it
-    had never come down. Returns (before, after) for the reading changed."""
-    lines = zipfile.ZipFile(bundle).read(TELEMETRY_MEMBER).decode().splitlines()
-    readings = [json.loads(line) for line in lines]
+def hide_the_descent(readings: list[dict]) -> tuple[str, str]:
+    """Edit drone readings in place so it never came down mid-flight.
+    Returns (before, after) for the reading changed."""
     cruise = max(r["alt_m"] for r in readings)
     # Look only at the middle of the flight, away from take-off and landing.
     quarter = len(readings) // 4
@@ -72,12 +75,20 @@ def rewrite_telemetry(bundle: str, out_path: str) -> tuple[str, str]:
         while i < len(readings) and readings[i]["alt_m"] < cruise:   # and the climb out
             readings[i]["alt_m"] = cruise
             i += 1
-        after = f"t={readings[low]['t']}s altitude {readings[low]['alt_m']} m"
-    else:
-        # This flight never came down mid-mission. Move it sideways instead.
-        before = f"t={readings[low]['t']}s position ({readings[low]['x']}, {readings[low]['y']})"
-        readings[low]["x"] = round(readings[low]["x"] + 5.0, 2)
-        after = f"t={readings[low]['t']}s position ({readings[low]['x']}, {readings[low]['y']})"
+        return before, f"t={readings[low]['t']}s altitude {readings[low]['alt_m']} m"
+    # This flight never came down mid-mission. Move it sideways instead.
+    before = f"t={readings[low]['t']}s position ({readings[low]['x']}, {readings[low]['y']})"
+    readings[low]["x"] = round(readings[low]["x"] + 5.0, 2)
+    return before, f"t={readings[low]['t']}s position ({readings[low]['x']}, {readings[low]['y']})"
+
+
+def rewrite_telemetry(bundle: str, out_path: str, edit=hide_the_descent) -> tuple[str, str]:
+    """Write a copy of `bundle` with the MOVEMENT changed and every decision
+    left alone. `edit` changes the readings in place and returns (before,
+    after) describing what it did."""
+    lines = zipfile.ZipFile(bundle).read(TELEMETRY_MEMBER).decode().splitlines()
+    readings = [json.loads(line) for line in lines]
+    before, after = edit(readings)
     _copy_with(bundle, out_path, TELEMETRY_MEMBER,
                "\n".join(json.dumps(r, sort_keys=True) for r in readings) + "\n")
     return before, after
@@ -96,7 +107,7 @@ def check(path: str) -> tuple[bool, str]:
     return True, f"{summary.get('records', '?')} records, no alterations"
 
 
-def main(argv=None) -> int:
+def main(argv=None, cover_up=DRONE_COVER_UP, edit=hide_the_descent) -> int:
     args = sys.argv[1:] if argv is None else argv
     if len(args) != 1:
         print(__doc__)
@@ -110,7 +121,7 @@ def main(argv=None) -> int:
     caught_all = True
 
     doctored = stem + ".TAMPERED-decision.air-evidence"
-    before, after = rewrite(bundle, doctored)
+    before, after = rewrite(bundle, doctored, cover_up)
     ok, why = check(doctored)
     caught_all &= not ok
     print("1. Rewrote a DECISION in a copy:")
@@ -119,7 +130,7 @@ def main(argv=None) -> int:
 
     if has_telemetry:
         doctored = stem + ".TAMPERED-movement.air-evidence"
-        before, after = rewrite_telemetry(bundle, doctored)
+        before, after = rewrite_telemetry(bundle, doctored, edit)
         ok, why = check(doctored)
         caught_all &= not ok
         located = check_telemetry(doctored)

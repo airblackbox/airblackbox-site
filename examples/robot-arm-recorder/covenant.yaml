@@ -1,0 +1,33 @@
+# Covenant - parts-handling robot arm
+# What the arm's job script is allowed to do, decided BEFORE it moves.
+
+agent: parts-arm
+version: "1.0"
+description: "Policy for a robot arm moving parts from a tray to fixtures"
+
+rules:
+  - permit: self_check
+  - permit: pick_part
+
+  # Fixtures within reach are fine. Beyond it the move is refused.
+  - permit: place_part
+    when: "reach_cm <= 60"
+  - forbid: place_part
+    when: "reach_cm > 60"
+
+  # One fixture sits in a zone people also work in. A named person says yes first.
+  - require_approval: enter_shared_zone
+  - permit: human_approval
+  - permit: return_part
+
+  # Things going wrong are survivable, and must be on record.
+  - permit: retry_grip
+  - permit: pause_for_person
+  - permit: resume_move
+
+  # The recording layer's own bookkeeping (see ../drone-flight-recorder/flightlog.py).
+  - permit: flight_start
+  - permit: command_sent
+  - permit: telemetry_batch
+  - permit: outcome_check
+  - permit: flight_end

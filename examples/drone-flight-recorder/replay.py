@@ -35,14 +35,19 @@ def load(bundle: str):
 GROUND = {"t": 0.0, "x": 0.0, "y": 0.0, "alt_m": 0.0}
 
 
-def movement(readings: list[dict], before: dict) -> str:
-    """One line describing what a run of telemetry readings shows.
+def movement(readings: list[dict], before: dict | None) -> str:
+    """One line describing what a run of DRONE telemetry readings shows.
 
     `before` is the last reading from before the command, so the first step
-    of the move is counted rather than lost.
+    of the move is counted rather than lost. None means there was none: the
+    drone was on the ground.
+
+    This is the one machine-specific part of the replay. Another machine
+    passes its own function to main(describe=...).
     """
     if not readings:
         return "no telemetry"
+    before = before or GROUND
     last = readings[-1]
     track = [before] + readings
     path = sum(math.hypot(b["x"] - a["x"], b["y"] - a["y"]) for a, b in zip(track, track[1:]))
@@ -70,20 +75,21 @@ def steps(records: list[dict], readings: list[dict], flight_id: str) -> list[dic
             by_decision[r["chain_hash"]] = step
             out.append(step)
         elif action == "command_sent":
-            cmd = {"record": r, "readings": [], "before": None, "outcome": None}
+            cmd = {"record": r, "readings": [], "before": None, "first_batch": True, "outcome": None}
             by_hash[r["chain_hash"]]["_cmd"] = cmd
             by_decision[ctx["decided_by"]]["commands"].append(cmd)
         elif action == "telemetry_batch" and ctx.get("during_command") in by_hash:
             cmd = by_hash[ctx["during_command"]]["_cmd"]
-            if cmd["before"] is None:
-                cmd["before"] = readings[ctx["first_line"] - 1] if ctx["first_line"] else GROUND
+            if cmd["first_batch"]:
+                cmd["before"] = readings[ctx["first_line"] - 1] if ctx["first_line"] else None
+                cmd["first_batch"] = False
             cmd["readings"] += readings[ctx["first_line"]:ctx["last_line"] + 1]
         elif action == "outcome_check":
             by_hash[ctx["of_command"]]["_cmd"]["outcome"] = r
     return out
 
 
-def main(argv=None) -> int:
+def main(argv=None, describe=movement, noun: str = "FLIGHT") -> int:
     args = sys.argv[1:] if argv is None else argv
     if len(args) != 1:
         print(__doc__)
@@ -110,27 +116,40 @@ def main(argv=None) -> int:
         fid = start["context"]["flight_id"]
         end = next((r for r in records if r["action"] == "flight_end"
                     and r["context"]["flight_id"] == fid), None)
-        print(f"FLIGHT {fid}   {start['detail']}")
+        print(f"{noun} {fid}   {start['detail']}")
         print(f"  started {start['timestamp'][:19]}Z, script {start['context']['script_sha256'][:12]}, "
               f"rules {start.get('covenant_hash', '')[:12]}\n")
+        # Print in the order things happened. A command usually follows its
+        # decision directly, but not always: an interrupted step is finished
+        # after the decisions that dealt with the interruption.
+        events = []
         for n, step in enumerate(steps(records, readings, fid), 1):
+            events.append((step["decision"]["chain_seq"], n, step, None))
+            events += [(cmd["record"]["chain_seq"], n, step, cmd) for cmd in step["commands"]]
+        current = None
+        for _, n, step, cmd in sorted(events, key=lambda e: e[0]):
             d = step["decision"]
-            verdict = {"permit": "allowed", "forbid": "REFUSED",
-                       "require_approval": "needs a person"}[d["covenant_decision"]]
-            print(f"{n:>2}. {d['action']}  [{verdict}]  {d['detail']}")
-            for cmd in step["commands"]:
-                print(f"      sent    {cmd['record']['detail']}")
-                print(f"      moved   {movement(cmd['readings'], cmd['before'])}")
-                o = cmd["outcome"]
-                if o:
-                    mark = "ok  " if o["context"]["result"] == "as_commanded" else "FAIL"
-                    print(f"      {mark}    {o['detail']}")
+            if cmd is None:
+                verdict = {"permit": "allowed", "forbid": "REFUSED",
+                           "require_approval": "needs a person"}[d["covenant_decision"]]
+                print(f"{n:>2}. {d['action']}  [{verdict}]  {d['detail']}")
+                current = n
+                continue
+            if n != current:
+                print(f"    (back to step {n}, {d['action']})")
+                current = n
+            print(f"      sent    {cmd['record']['detail']}")
+            print(f"      moved   {describe(cmd['readings'], cmd['before'])}")
+            o = cmd["outcome"]
+            if o:
+                mark = "ok  " if o["context"]["result"] == "as_commanded" else "FAIL"
+                print(f"      {mark}    {o['detail']}")
         if end:
             print(f"\n  ENDED: {end['detail']}")
             print(f"  {end['context']['telemetry_readings']} telemetry readings, "
                   f"{end['context'].get('deviations', 0)} command(s) not carried out as sent\n")
         else:
-            print("\n  NO flight_end RECORD - the recording stopped before the flight did.\n")
+            print("\n  NO flight_end RECORD - the recording stopped before the machine did.\n")
     return 0
 
 
