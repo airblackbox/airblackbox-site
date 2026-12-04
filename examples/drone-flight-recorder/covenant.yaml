@@ -29,3 +29,12 @@ rules:
   # Giving up is always allowed.
   - permit: abort_mission
   - permit: return_to_home
+
+  # The flight's own bookkeeping: where it starts and ends, what was sent to
+  # the aircraft, what the aircraft reported back, and whether the two agree.
+  - permit: flight_start
+  - permit: command_sent
+  - permit: telemetry_batch
+  - permit: outcome_check
+  - permit: correct_position
+  - permit: flight_end
