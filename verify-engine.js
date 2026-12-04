@@ -224,6 +224,13 @@ async function verify(buf, expectKey){
   try {
     const lines = text(await read("records/actions.jsonl")).trim().split("\n").filter(Boolean);
     records = lines.map((l, i) => strictJSON(l, "record " + (i + 1)));
+    // Every check below reads fields off a record. A string, number, null or
+    // array parses as valid JSON and is not one. The message is fixed text:
+    // it must never quote the value, which the file's author controls.
+    records.forEach((r, i) => {
+      if (r === null || typeof r !== "object" || Array.isArray(r))
+        throw new Error("record " + (i + 1) + " is not a JSON object");
+    });
     chainDoc = strictJSON(text(await read("verification/chain.json")), "verification/chain.json");
     strictJSON(text(await read("verification/receipts.json")), "verification/receipts.json");
   } catch(e){
