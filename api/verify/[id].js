@@ -31,7 +31,13 @@ function frameworkName(fw) {
     nist_rmf: 'NIST AI RMF', nist: 'NIST AI RMF',
     colorado_sb205: 'Colorado SB 24-205', colorado: 'Colorado SB 24-205',
   };
-  return names[fw.toLowerCase()] || fw;
+  return names[String(fw).toLowerCase()] || String(fw);
+}
+
+// A count from the stored record: a whole number of 0 or more, else 0.
+// Never echo the raw value, which the publisher chose.
+function count(n) {
+  return Number.isInteger(n) && n >= 0 ? n : 0;
 }
 
 function renderPage(record, id) {
@@ -39,24 +45,29 @@ function renderPage(record, id) {
   const subject = record.subject || {};
   const crypto = record.crypto || {};
   const evidence = record.evidence || {};
-  const passed = scan.checks_passed || 0;
-  const warned = scan.checks_warned || 0;
-  const failed = scan.checks_failed || 0;
-  const total = scan.checks_total || 0;
-  const frameworks = (scan.frameworks || []).map(frameworkName).join(', ');
+  const passed = count(scan.checks_passed);
+  const warned = count(scan.checks_warned);
+  const failed = count(scan.checks_failed);
+  const total = count(scan.checks_total);
+  // Every value below comes from whoever published the record, so all of it
+  // is escaped before it reaches the page.
+  const frameworks = escapeHtml(
+    (Array.isArray(scan.frameworks) ? scan.frameworks : []).map(frameworkName).join(', '));
   const allPassed = failed === 0;
   const statusColor = allPassed ? '#3fb950' : '#d29922';
   const statusText = allPassed ? 'ALL CHECKS PASSED' : 'NEEDS ATTENTION';
   const statusIcon = allPassed ? '&#x2705;' : '&#x26A0;&#xFE0F;';
-  const created = record.created_at ? new Date(record.created_at).toUTCString() : 'Unknown';
+  const createdDate = record.created_at ? new Date(record.created_at) : null;
+  const created = createdDate && !isNaN(createdDate) ? createdDate.toUTCString() : 'Unknown';
   const algo = escapeHtml(crypto.algorithm || 'Unknown');
-  const keyFp = escapeHtml(crypto.public_key_fingerprint || 'Not available');
-  const hasSig = crypto.signature ? true : false;
+  const keyFp = escapeHtml(String(crypto.public_key_fingerprint || 'Not available').slice(0, 16));
+  const hasSig = typeof crypto.signature === 'string' && crypto.signature !== '';
   const sigPreview = hasSig ? escapeHtml(crypto.signature.slice(0, 40) + '...') : 'Not signed';
-  const bundleHash = escapeHtml(evidence.bundle_hash || 'Not linked');
-  const chainHash = escapeHtml(evidence.audit_chain_hash || 'Not linked');
+  const short = (v) => { const t = String(v); return escapeHtml(t.slice(0, 16)) + (t.length > 16 ? '...' : ''); };
+  const bundleHash = short(evidence.bundle_hash || 'Not linked');
+  const chainHash = short(evidence.audit_chain_hash || 'Not linked');
   const sysName = escapeHtml(subject.system_name || 'Unnamed System');
-  const sysHash = escapeHtml(subject.system_hash || '');
+  const sysHash = escapeHtml(String(subject.system_hash || '').slice(0, 16));
   const sysVersion = escapeHtml(subject.system_version || '');
   const scannerVersion = escapeHtml(scan.scanner_version || '');
   const risk = escapeHtml(scan.risk_classification || 'Not classified');
@@ -132,16 +143,16 @@ function renderPage(record, id) {
       <h3>System</h3>
       <div class="detail-row"><span class="detail-label">Name</span><span class="detail-value">${sysName}</span></div>
       ${sysVersion ? `<div class="detail-row"><span class="detail-label">Version</span><span class="detail-value">${sysVersion}</span></div>` : ''}
-      <div class="detail-row"><span class="detail-label">System Hash</span><span class="detail-value">${sysHash.slice(0, 16)}...</span></div>
+      <div class="detail-row"><span class="detail-label">System Hash</span><span class="detail-value">${sysHash}...</span></div>
     </div>
 
     <div class="detail-section">
       <h3>Cryptographic Proof</h3>
       <div class="detail-row"><span class="detail-label">Algorithm</span><span class="detail-value">${algo}</span></div>
-      <div class="detail-row"><span class="detail-label">Key Fingerprint</span><span class="detail-value">${keyFp.slice(0, 16)}...</span></div>
+      <div class="detail-row"><span class="detail-label">Key Fingerprint</span><span class="detail-value">${keyFp}...</span></div>
       <div class="detail-row"><span class="detail-label">Signature</span><span class="detail-value">${sigPreview}</span></div>
-      <div class="detail-row"><span class="detail-label">Evidence Bundle</span><span class="detail-value">${bundleHash.slice(0, 16)}${bundleHash.length > 16 ? '...' : ''}</span></div>
-      <div class="detail-row"><span class="detail-label">Audit Chain</span><span class="detail-value">${chainHash.slice(0, 16)}${chainHash.length > 16 ? '...' : ''}</span></div>
+      <div class="detail-row"><span class="detail-label">Evidence Bundle</span><span class="detail-value">${bundleHash}</span></div>
+      <div class="detail-row"><span class="detail-label">Audit Chain</span><span class="detail-value">${chainHash}</span></div>
     </div>
 
     <div class="badge-section">
@@ -152,8 +163,9 @@ function renderPage(record, id) {
     </div>
 
     <div class="disclaimer">
-      AIR Blackbox attestations verify that a compliance scan was performed and signed.
-      They do not certify or guarantee regulatory compliance. Consult a qualified attorney
+      This record was published with an AIR Blackbox API key. The registry checks its format;
+      it cannot check the signature, so confirm it against the publisher's key.
+      Attestations do not certify or guarantee regulatory compliance. Consult a qualified attorney
       for binding legal guidance.<br><br>
       <a href="https://airblackbox.ai">airblackbox.ai</a> &middot;
       <a href="https://github.com/airblackbox/airblackbox">GitHub</a> &middot;

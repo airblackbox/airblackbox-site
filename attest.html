@@ -505,14 +505,17 @@
     <!-- API Reference -->
     <div class="section">
         <h2>API <span>Reference</span></h2>
-        <p class="subtitle">Three endpoints. All public. No authentication required for reads.</p>
+        <p class="subtitle">Reads are public and need no authentication. Publishing needs an API key.</p>
 
         <div class="api-endpoint">
             <span class="api-method post">POST</span>
             <span class="api-path">/api/attest</span>
             <p class="api-desc">
-                Publish a signed attestation record. The registry validates the schema, verifies
-                check count math, requires a cryptographic signature, and rejects duplicates.
+                Publish a signed attestation record. Send your key as
+                <code>Authorization: Bearer airbb_sk_...</code>. The registry validates the schema,
+                verifies check count math, requires a signature in a recognized format, and rejects
+                duplicates. It cannot check the signature itself, so verifiers should check it
+                against the publisher's key.
                 Max body size: 100KB. Records expire after 2 years.
             </p>
         </div>
