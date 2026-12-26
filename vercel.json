@@ -354,6 +354,9 @@
     "api/admin.py": {
       "maxDuration": 15
     },
+    "api/telemetry.py": {
+      "maxDuration": 10
+    },
     "api/export.py": {
       "maxDuration": 30
     },

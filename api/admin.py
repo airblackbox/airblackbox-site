@@ -150,6 +150,35 @@ def _get_month_usage_stats():
         return {"month": "", "total_calls": 0}
 
 
+def _get_usage_pings(days=30):
+    """Command line usage pings, as stored by telemetry.py."""
+    r = _get_redis()
+    if not r:
+        return {}
+    try:
+        now = time.time()
+        dates = [time.strftime("%Y-%m-%d", time.gmtime(now - i * 86400)) for i in range(days)]
+        runs = r.mget([f"daily:{d}" for d in dates])
+        by_day = [{"date": d, "runs": int(n), "installs": r.pfcount(f"unique_users:{d}")}
+                  for d, n in zip(dates, runs) if n]
+
+        def totals(prefix, names):
+            values = r.mget([f"{prefix}:{n}" for n in names])
+            return {n: int(v) for n, v in zip(names, values) if v}
+
+        return {
+            "installs_all_time": r.pfcount("unique_users"),
+            "installs_last_30_days": r.pfcount(*[f"unique_users:{d}" for d in dates]),
+            "runs_last_30_days": sum(d["runs"] for d in by_day),
+            "runs_by_command": totals("cmd", ["comply", "demo", "discover", "export", "init", "replay", "other"]),
+            "runs_by_system": totals("os", ["Linux", "Darwin", "Windows", "other"]),
+            "runs_by_python": totals("py", [f"3.{m}" for m in range(8, 25)] + ["other"]),
+            "by_day": by_day,
+        }
+    except Exception as e:
+        return {"error": f"Could not read usage pings: {type(e).__name__}"}
+
+
 # ============================================================
 # HTTP Handler
 # ============================================================
@@ -191,6 +220,7 @@ class handler(BaseHTTPRequestHandler):
                 "limit": limit,
                 "next_offset": offset + limit if len(signups) == limit else None,
             },
+            "usage_pings": _get_usage_pings(),
             "recent_signups": signups,
             "recent_purchases": purchases,
         }
