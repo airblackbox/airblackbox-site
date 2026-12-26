@@ -68,6 +68,10 @@ def launch_chromium(p):
     return p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
 
 
+# The homepage says "Checking" until the real verifier has returned.
+HERO_READY = "() => ['Verified','Tampered','Unknown'].includes(document.querySelector('#verdict').textContent)"
+
+
 def main():
     make_tampered()
     httpd = serve()
@@ -85,18 +89,25 @@ def main():
 
         # --- 1. homepage hero auto-verifies the genuine sample ---
         page.goto(f"{base}/index.html")
-        page.wait_for_selector(".hv-verdict", timeout=20000)
-        verdict = page.inner_text(".hv-verdict").strip()
-        rows = page.eval_on_selector_all(".hv-row", "els => els.map(e => e.innerText.trim())")
+        page.wait_for_function(HERO_READY, timeout=20000)
+        verdict = page.text_content("#verdict").strip()
+        rows = page.eval_on_selector_all("#checks li", "els => els.map(e => e.innerText.trim())")
         print(f"\n[hero] verdict: {verdict}")
         for r in rows:
             print(f"       {r}")
-        if "TAMPERED" in verdict:
-            failures.append("hero reported TAMPERED for the genuine bundle")
+        if verdict != "Verified":
+            failures.append(f"homepage said '{verdict}' for the genuine bundle")
         if len(rows) < 5:
             failures.append(f"hero showed only {len(rows)} checks, expected ~6")
-        if "your" not in page.inner_text("#hvFoot"):
-            failures.append("hero footer lost the 'your browser' claim")
+        if "Nothing you do here is uploaded" not in page.inner_text("#verify"):
+            failures.append("homepage lost the 'nothing is uploaded' claim")
+
+        # The "Change one digit" button must really break the file, and undo it.
+        page.click("#forge")
+        page.wait_for_function("() => document.querySelector('#verdict').textContent === 'Tampered'", timeout=20000)
+        page.click("#forge")
+        page.wait_for_function("() => document.querySelector('#verdict').textContent === 'Verified'", timeout=20000)
+        print("[hero] change one digit -> Tampered, put it back -> Verified")
 
         # --- 2. the standalone /verify page still works after the engine extraction ---
         page.goto(f"{base}/verify.html")
@@ -126,14 +137,11 @@ def main():
 
         # hero must refuse a tampered file dropped on it, too
         page.goto(f"{base}/index.html")
-        page.wait_for_selector(".hv-verdict", timeout=20000)
-        page.eval_on_selector("#hv", """async (el, url) => {
-            const buf = await (await fetch(url)).arrayBuffer();
-            const R = await verify(buf, "");
-            window.__heroTamperLevel = R.level;
-        }""", "/demo/_t_flip.air-evidence")
-        lvl = page.evaluate("window.__heroTamperLevel")
-        print(f"[hero engine] flipped decision -> level={lvl}")
+        page.wait_for_function(HERO_READY, timeout=20000)
+        page.set_input_files("#file", os.path.join(ROOT, 'demo/_t_flip.air-evidence'))
+        page.wait_for_function("() => document.querySelector('#fact').textContent.startsWith('Your file')", timeout=20000)
+        lvl = "bad" if page.text_content("#verdict") == "Tampered" else page.text_content("#verdict")
+        print(f"[hero] own file with a flipped decision -> {page.text_content('#verdict')}")
         if lvl != "bad":
             failures.append(f"hero engine did not flag a flipped decision (level={lvl})")
 

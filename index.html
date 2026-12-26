@@ -1,1199 +1,416 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EU AI Act Compliance for AI Agents, Open Source | AIR Blackbox</title>
-    <meta name="description" content="Don't trust our logs - check them yourself. AIR Blackbox records every AI decision in a tamper-evident, externally anchored chain, and anyone you hand the evidence to can verify it in their own browser. Open source, runs locally.">
-    <meta name="keywords" content="EU AI Act compliance, AI agent audit trail, tamper-evident logging, AI compliance scanner, AI governance, TypeScript AI compliance, Java AI compliance, Kotlin AI compliance, LangChain compliance, CrewAI compliance, OpenAI SDK compliance, Claude Agent SDK, Anthropic compliance, Google ADK, AI risk management, Article 9, Article 10, Article 11, Article 12, Article 14, Article 15, HMAC audit chain, AI agent security, prompt injection detection, PII detection, open source AI compliance, EU AI Act 2027 deadline, air-blackbox, pip install air-blackbox, AI bill of materials, AIBOM, AI observability, MCP server compliance, GDPR AI compliance, AI bias detection, AI fairness scanner, ISO 42001, NIST AI RMF, agent-to-agent compliance, A2A protocol, evidence bundle, pre-commit AI compliance, standards crosswalk">
-    <meta property="og:title" content="Don't trust our logs. Check them yourself. | AIR Blackbox">
-    <meta property="og:description" content="Scan your AI agents for EU AI Act gaps and get an auditor-ready report in minutes. Reads Python, TypeScript, JavaScript, Java, Kotlin and notebooks. Tamper-evident audit trails, 50+ checks across Articles 9-12 and 14-15, GDPR and US state laws, trust layers for 7 frameworks. Open source, runs locally.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://airblackbox.ai">
-    <meta property="og:image" content="https://airblackbox.ai/og-image.svg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Don't trust our logs. Check them yourself. | AIR Blackbox">
-    <meta name="twitter:description" content="Scan your code for EU AI Act gaps, get an auditor-ready report in minutes. 50+ checks: EU AI Act Articles 9-12 and 14-15, GDPR, US state laws. Open source. Runs locally. Free.">
-    <link rel="canonical" href="https://airblackbox.ai">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "AIR Blackbox",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Cross-platform",
-      "description": "Open-source EU AI Act compliance scanner for AI agents written in Python, TypeScript, JavaScript, Java and Kotlin (Jupyter notebooks too). 50+ checks across Articles 9-12 and 14-15, GDPR and US state laws, plus bias detection, prompt injection detection, ISO 42001 and NIST AI RMF crosswalk. ML-DSA-65 quantum-safe signing. Self-verifying evidence bundles. Trust layers for 7 frameworks.",
-      "url": "https://airblackbox.ai",
-      "downloadUrl": "https://pypi.org/project/air-blackbox/",
-      "softwareVersion": "1.17.0",
-      "license": "https://opensource.org/licenses/Apache-2.0",
-      "offers": [
-        {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD",
-          "name": "Free / Open Source"
-        },
-        {
-          "@type": "Offer",
-          "price": "299",
-          "priceCurrency": "USD",
-          "name": "Pro (Managed VPS)",
-          "billingIncrement": "P1M"
-        }
-      ],
-      "author": {
-        "@type": "Organization",
-        "name": "AIR Blackbox",
-        "url": "https://github.com/airblackbox"
-      },
-      "featureList": [
-        "50+ EU AI Act, GDPR and US state-law compliance checks (Articles 9-12, 14-15)",
-        "Article 12 Compliance Layer - static + runtime analysis for tamper-evident logging",
-        "ML-DSA-65 (FIPS 204) quantum-safe digital signatures",
-        "HMAC-SHA256 tamper-evident audit chains",
-        "Self-verifying .air-evidence bundles for auditors",
-        "Prompt injection detection (20 patterns, 5 categories)",
-        "GDPR scanner (8 checks)",
-        "Bias and fairness scanner (6 checks)",
-        "ISO 42001 + NIST AI RMF + Colorado SB 26-189 crosswalk",
-        "Trust layers for LangChain, CrewAI, OpenAI SDK, Claude Agent SDK, Google ADK, AutoGen, Haystack",
-        "Agent-to-agent (A2A) compliance protocol",
-        "Pre-commit hooks",
-        "MCP server integration"
-      ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "AIR Blackbox",
-      "url": "https://airblackbox.ai",
-      "logo": "https://airblackbox.ai/og-image.png",
-      "sameAs": [
-        "https://github.com/airblackbox",
-        "https://pypi.org/project/air-blackbox/"
-      ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is AIR Blackbox?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "AIR Blackbox is an open-source EU AI Act compliance scanner for AI agents written in Python, TypeScript, JavaScript, Java and Kotlin (Jupyter notebooks too). It runs 50+ automated checks: about 40 across 6 EU AI Act articles (9, 10, 11, 12, 14, 15) and the rest for GDPR and US state AI laws, plus bias/fairness scanning. Version 1.12.0 adds the A2A Transaction Layer for signed, tamper-evident agent-to-agent compliance auditing, plus ML-DSA-65 quantum-safe signing, self-verifying evidence bundles, and hybrid static + runtime analysis. It supports 7 frameworks: LangChain, CrewAI, OpenAI Agents SDK, Google ADK, Claude Agent SDK, AutoGen, and Haystack."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What EU AI Act articles does it check?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "AIR Blackbox checks 6 articles: Article 9 (Risk Management), Article 10 (Data Governance), Article 11 (Technical Documentation), Article 12 (Record-Keeping), Article 14 (Human Oversight), and Article 15 (Accuracy & Security). Each check is classified as static (verifiable from source code) or runtime (requires gateway/trust layer)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does two-tier scoring work?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Two-tier scoring separates the checks into two categories: static checks analyze code patterns, documentation, and configuration that can be verified from source code alone, and runtime checks need a running gateway or trust layer to verify. This gives teams a realistic compliance score even without the full gateway deployed."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "When is the EU AI Act deadline?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The Digital Omnibus on AI, Regulation (EU) 2026/1744, has been in force since July 27, 2026. It defers high-risk obligations for standalone Annex III systems, which include employment and recruiting AI, to December 2, 2027, and for AI embedded in regulated products under Annex I to August 2, 2028. Article 50 transparency obligations were not postponed and have applied since August 2, 2026. Prohibited AI practices have been enforced since February 2, 2025, and GPAI model obligations since August 2, 2025. Penalties reach 15 million euros or 3% of global annual turnover for high-risk obligations, and 35 million euros or 7% for prohibited practices."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What frameworks does AIR Blackbox support?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "AIR Blackbox has trust layer integrations for 7 frameworks: LangChain, CrewAI, OpenAI Agents SDK, Google ADK, Claude Agent SDK, AutoGen, and Haystack - plus a standalone air-openai-trust SDK. 4 PyPI packages: air-blackbox, air-trust, air-openai-trust, and air-blackbox-mcp. The compliance scanner works on any AI code in Python, TypeScript, JavaScript, Java or Kotlin (and Jupyter notebooks) regardless of framework, with the same verdict for equivalent code in each. There's also an MCP server for Claude Desktop and Cursor integration."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does it compare to Credo AI, Holistic AI, or OneTrust?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Enterprise AI governance platforms typically cost $50,000+/year and require sending code to their cloud. AIR Blackbox is free, open source (Apache 2.0), and runs 100% locally. It focuses specifically on EU AI Act technical requirements for AI agents, in Python, TypeScript, JavaScript, Java and Kotlin."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is AIR Blackbox free?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The core scanner and all PyPI packages are 100% free and open source under the Apache 2.0 license. For teams that need managed infrastructure, we offer a Pro tier ($299/mo managed VPS) and an Enterprise tier (custom pricing, air-gapped deployment) with the same gap analysis engine plus dedicated infrastructure, fine-tuned models, and support."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the HMAC-SHA256 audit chain?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Every AI action logged through the AIR gateway or trust layers is written as a tamper-evident .air.json record. Each record is linked to the previous one via HMAC-SHA256 cryptographic hashes - creating a blockchain-style chain without the blockchain. If anyone modifies a record after the fact, the hash chain breaks and the tampering is detectable."
-          }
-        }
-      ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      "name": "How to scan your AI code for EU AI Act compliance",
-      "description": "Use AIR Blackbox to check AI code in Python, TypeScript, JavaScript, Java and Kotlin against EU AI Act requirements",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Your App Sends a Request",
-          "text": "Change your base URL from api.openai.com to localhost:8080. Same SDK. Same code. Same everything."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Gateway Authenticates & Proxies",
-          "text": "The gateway checks your gateway key, forwards the request to the upstream provider, and streams the response back in real-time. It adds about 3 ms per call."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "AIR Record Created (Background)",
-          "text": "A tamper-evident .air.json record is written asynchronously. Contains: request, response, model, tokens, timestamp, run ID. Never blocks your response."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Secrets Vault-Encrypted",
-          "text": "API keys and auth headers are stripped from the AIR record and encrypted separately. Even if someone gets the audit file, they can't extract credentials."
-        }
-      ]
-    }
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
-    <style>
-        :root {
-            --bg-deep: #f3f2f2;      /* ground - the page is light; ink is for panels only */
-            --bg-card: #eae9e9;
-            --bg-elevated: #e0dede;
-            --border: rgba(32, 30, 29, 0.35);
-            --text-primary: #201e1d;
-            --text-secondary: #55524f;
-            --text-dim: #6b6866;
-            --accent: #ec3013;
-            --accent-glow: rgba(236, 48, 19, 0.08);
-            --green: #1a7f37;
-            --red: #ec3013;
-            --yellow: #b45309;
-            --ink: #201e1d;
-            --on-ink: #f3f2f2;
-            --on-ink-dim: #8a8785;
-            --mono: 'JetBrains Mono', monospace;
-            --sans: 'Archivo', -apple-system, sans-serif;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { font-family: var(--sans); background: var(--bg-deep); color: var(--text-primary); line-height: 1.7; overflow-x: hidden; }
-        a { color: var(--text-primary); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        code, .mono { font-family: var(--mono); }
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
-
-        /* Header */
-        header { position: fixed; top: 0; width: 100%; z-index: 100; background: rgba(243,242,242,0.95); border-bottom: 2px solid var(--ink); backdrop-filter: blur(12px); }
-        nav { max-width: 1100px; margin: 0 auto; padding: 0.9rem 2rem; display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
-        .logo { font-family: var(--sans); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; color: var(--text-primary); display: inline-flex; align-items: center; white-space: nowrap; }
-        .logo span { color: var(--text-primary); }
-        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
-        .nav-links a { color: var(--text-secondary); font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
-        .nav-links a:hover { color: var(--accent); text-decoration: none; }
-        .nav-links .btn-sm { background: var(--ink); color: var(--on-ink); padding: 0.4rem 1rem;  font-weight: 600; font-size: 0.8rem; }
-
-        /* Hero */
-        .hero { padding: 10rem 0 5rem; text-align: center; position: relative; }
-        .hero::before { content: none; }
-        .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -1.5px; line-height: 1.15; margin-bottom: 1.2rem; }
-        .hero h1 .highlight { color: var(--accent); }
-        .hero .subtitle { color: var(--text-secondary); font-size: 1.15rem; max-width: 640px; margin: 0 auto 2rem; line-height: 1.8; }
-        .hero .install { font-family: var(--mono); background: var(--bg-card); border: 1px solid var(--border); padding: 0.8rem 1.5rem;  font-size: 1rem; display: inline-block; margin-bottom: 1.5rem; color: var(--green); cursor: pointer; transition: border-color 0.2s; }
-        .hero .install:hover { border-color: var(--ink); }
-        .hero .install::before { content: '$ '; color: var(--text-dim); }
-        .deadline { display: inline-block; background: rgba(236,48,19,0.08); border: 1px solid rgba(236,48,19,0.35); color: var(--red); padding: 0.4rem 1rem;  font-size: 0.8rem; font-weight: 600; margin-bottom: 2rem; letter-spacing: 0.5px; }
-        .hero-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-        .hero-links a { padding: 0.7rem 1.5rem;  font-weight: 600; font-size: 0.9rem; transition: all 0.2s; }
-        .btn-primary { background: var(--ink); color: var(--on-ink); }
-        .btn-primary:hover { opacity: 0.85; text-decoration: none; }
-        .btn-secondary { border: 1px solid var(--border); color: var(--text-primary); }
-        .btn-secondary:hover { border-color: var(--ink); text-decoration: none; }
-
-        /* Sections */
-        section { padding: 5rem 0; }
-        .section-label { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.8rem; }
-        .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -1px; margin-bottom: 1rem; }
-        .section-desc { color: var(--text-secondary); max-width: 600px; margin-bottom: 3rem; }
-
-        /* Problem cards */
-        .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-        .problem-card { background: var(--bg-card); border: 1px solid var(--border);  padding: 2rem; }
-        .problem-card .icon { font-size: 1.6rem; margin-bottom: 1rem; }
-        .problem-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
-        .problem-card p { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.7; }
-
-        /* How It Works steps */
-        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; counter-reset: step; }
-        .step { background: var(--bg-card); border: 1px solid var(--border);  padding: 2rem 1.5rem; position: relative; }
-        .step-num { font-family: var(--mono); font-size: 2rem; font-weight: 800; color: var(--accent); opacity: 0.3; margin-bottom: 0.8rem; }
-        .step h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.6rem; }
-        .step p { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.7; }
-
-        /* Features grid */
-        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-        .feature-card { background: var(--bg-card); border: 1px solid var(--border);  padding: 1.8rem; transition: border-color 0.3s; }
-        .feature-card:hover { border-color: var(--accent); }
-        .feature-category { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.5rem; }
-        .feature-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; }
-        .feature-card p { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.7; }
-        .cat-security { color: var(--red); }
-        .cat-performance { color: var(--green); }
-        .cat-compliance { color: var(--yellow); }
-        .cat-trust { color: var(--accent); }
-        .cat-dx { color: var(--text-dim); }
-
-        /* Architecture */
-        .arch-flow { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 2rem 0; }
-        .arch-box { background: var(--bg-card); border: 1px solid var(--border);  padding: 1.5rem 2rem; text-align: center; min-width: 180px; }
-        .arch-box h4 { font-size: 0.95rem; margin-bottom: 0.3rem; }
-        .arch-box p { font-family: var(--mono); font-size: 0.72rem; color: var(--text-dim); }
-        .arch-arrow { font-size: 1.5rem; color: var(--accent); font-weight: 700; }
-        .arch-outputs { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
-        .arch-output { background: var(--bg-elevated); border: 1px solid var(--border);  padding: 1rem 1.5rem; text-align: center; }
-        .arch-output h4 { font-size: 0.85rem; margin-bottom: 0.2rem; }
-        .arch-output p { font-family: var(--mono); font-size: 0.7rem; color: var(--text-dim); }
-
-        /* Verticals */
-        .verticals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
-        .vertical-card { background: var(--bg-card); border: 1px solid var(--border);  padding: 2rem; }
-        .vertical-card .industry { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 0.5rem; }
-        .vertical-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.6rem; }
-        .vertical-card p { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.7; }
-
-        /* Code block */
-        .code-block { background: var(--bg-card); border: 1px solid var(--border);  overflow: hidden; max-width: 600px; margin: 2rem auto; }
-        .code-header { background: var(--bg-elevated); padding: 0.6rem 1rem; display: flex; gap: 6px; align-items: center; border-bottom: 1px solid var(--border); }
-        .code-dot { width: 10px; height: 10px;  }
-        .code-body { padding: 1.5rem; font-family: var(--mono); font-size: 0.82rem; line-height: 1.9; overflow-x: auto; }
-
-        /* Terminal */
-        .terminal { background: var(--ink); border: 2px solid var(--border);  overflow: hidden; margin: 2rem 0; font-family: var(--mono); font-size: 0.82rem; line-height: 1.8; max-width: 700px; color: var(--on-ink); }
-        .terminal-bar { background: #2d2b2b; padding: 0.6rem 1rem; display: flex; gap: 6px; align-items: center; border-bottom: 1px solid #444141; }
-        .terminal-dot { width: 10px; height: 10px;  }
-        .terminal-body { padding: 1.2rem 1.5rem; overflow-x: auto; }
-        .t-prompt { color: #ff9783; } .t-cmd { color: var(--on-ink); } .t-comment { color: var(--on-ink-dim); }
-        .t-pass { color: #3fb950; } .t-fail { color: #ff7a5c; } .t-warn { color: #d4a72c; } .t-dim { color: var(--on-ink-dim); }
-
-        /* Stats bar */
-        .stats-bar { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; padding: 2rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 2rem 0; }
-        .stat { text-align: center; }
-        .stat .num { font-size: 2rem; font-weight: 800; }
-        .stat .label { font-size: 0.78rem; color: var(--text-dim); margin-top: 0.3rem; }
-
-        /* Commands grid */
-        .commands-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
-        .cmd-card { background: var(--bg-card); border: 1px solid var(--border);  padding: 1.8rem; transition: border-color 0.3s, transform 0.2s; }
-        .cmd-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-        .cmd-name { font-family: var(--mono); font-size: 1rem; font-weight: 600; color: var(--green); margin-bottom: 0.6rem; }
-        .cmd-desc { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6; }
-
-        /* FAQ */
-        .faq-item { border-bottom: 1px solid var(--border); padding: 1.5rem 0; }
-        .faq-q { font-weight: 700; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-        .faq-q::after { content: '+'; font-family: var(--mono); font-size: 1.2rem; color: var(--accent); transition: transform 0.2s; }
-        .faq-item.open .faq-q::after { content: '-'; }
-        .faq-a { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.8; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
-        .faq-item.open .faq-a { max-height: 500px; padding-top: 1rem; }
-
-        /* Footer */
-        footer { border-top: 1px solid var(--border); padding: 3rem 0; margin-top: 3rem; }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; }
-        .footer-col h4 { font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; }
-        .footer-col a { display: block; color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.5rem; }
-        .footer-bottom { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.8rem; }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-            .nav-links { gap: 0.8rem; }
-            .arch-flow { flex-direction: column; }
-            .arch-arrow { transform: rotate(90deg); }
-            .stats-bar { gap: 1.5rem; }
-        }
-    
-        /* ---- hero: live verification panel ---- */
-        .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:3rem;align-items:start;text-align:left}
-        .hero-copy h1{text-align:left}
-        .hero-note{color:var(--text-dim);font-size:0.8rem;margin-top:0.9rem}
-        .hv{background:var(--ink);color:var(--on-ink);border:1px solid var(--border);
-            font-family:var(--mono);font-size:0.78rem;line-height:1.5;overflow:hidden}
-        .hv-head{display:flex;align-items:center;gap:0.6rem;padding:0.75rem 1rem;
-                 border-bottom:1px solid rgba(243,242,242,0.15);font-size:0.75rem;letter-spacing:0.04em}
-        .hv-dot{width:8px;height:8px;border-radius:50%;background:var(--on-ink-dim);flex:none;
-                animation:hvPulse 1.1s ease-in-out infinite}
-        .hv-dot.ok{background:#3fb950;animation:none}
-        .hv-dot.warn{background:#d29922;animation:none}
-        .hv-dot.bad{background:#ff6b58;animation:none}
-        @keyframes hvPulse{0%,100%{opacity:0.35}50%{opacity:1}}
-        .hv-body{padding:0.5rem 0;min-height:232px}
-        .hv-boot{padding:0.6rem 1rem;color:var(--on-ink-dim)}
-        .hv-row{display:flex;gap:0.6rem;padding:0.42rem 1rem;align-items:baseline;
-                opacity:0;transform:translateY(4px);animation:hvIn 0.32s ease forwards}
-        @keyframes hvIn{to{opacity:1;transform:none}}
-        .hv-mark{flex:none;width:1.1em;font-weight:700}
-        .hv-mark.ok{color:#3fb950}.hv-mark.warn{color:#d29922}.hv-mark.bad{color:#ff6b58}
-        .hv-t{color:var(--on-ink)}
-        .hv-verdict{margin:0.55rem 1rem 0.2rem;padding-top:0.7rem;
-                    border-top:1px solid rgba(243,242,242,0.15);font-weight:700;
-                    opacity:0;animation:hvIn 0.32s ease forwards}
-        .hv-verdict.ok{color:#3fb950}.hv-verdict.warn{color:#d29922}.hv-verdict.bad{color:#ff6b58}
-        .hv-sub{margin:0.3rem 1rem 0.6rem;color:var(--on-ink-dim);font-size:0.73rem;
-                opacity:0;animation:hvIn 0.32s ease forwards}
-        .hv-foot{padding:0.7rem 1rem;border-top:1px solid rgba(243,242,242,0.15);
-                 color:var(--on-ink-dim);font-size:0.72rem}
-        .hv-foot a{color:var(--on-ink);text-decoration:underline}
-        .hv.over{outline:2px solid var(--accent);outline-offset:-2px}
-        @media (max-width:900px){
-          .hero-grid{grid-template-columns:1fr;gap:2rem}
-          .hv-body{min-height:0}
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIR Blackbox: the flight recorder for AI | EU AI Act evidence</title>
+<meta name="description" content="Every plane carries a black box. AIR Blackbox gives your AI one: a tamper-evident record of every decision that anyone can check. Built for EU AI Act record-keeping. Open source, runs locally.">
+<meta name="keywords" content="EU AI Act compliance, AI agent audit trail, tamper-evident logging, AI compliance scanner, AI governance, TypeScript AI compliance, Java AI compliance, Kotlin AI compliance, LangChain compliance, CrewAI compliance, OpenAI SDK compliance, Claude Agent SDK, Anthropic compliance, Google ADK, AI risk management, Article 9, Article 10, Article 11, Article 12, Article 14, Article 15, HMAC audit chain, AI agent security, prompt injection detection, PII detection, open source AI compliance, EU AI Act 2027 deadline, air-blackbox, pip install air-blackbox, AI bill of materials, AIBOM, AI observability, MCP server compliance, GDPR AI compliance, AI bias detection, AI fairness scanner, ISO 42001, NIST AI RMF, agent-to-agent compliance, A2A protocol, evidence bundle, pre-commit AI compliance, standards crosswalk">
+<link rel="canonical" href="https://airblackbox.ai/">
+<meta property="og:title" content="Every plane carries a black box. Now your AI can too."><meta property="og:description" content="A tamper-evident record of every AI decision. Open source, runs locally, checkable by anyone."><meta property="og:type" content="website"><meta property="og:url" content="https://airblackbox.ai/">
+<meta property="og:image" content="https://airblackbox.ai/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://airblackbox.ai/og-image.png">
+<meta name="theme-color" content="#12386a"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/home/fonts/b612.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Idea: the page is a flight. Cruise, into the tail, find the recorder, read it, land.
+   Type: B612, the typeface Airbus commissioned for cockpit screens. Orange appears on the recorder and nowhere else.
+   Motion: things glide and level out. A broken record shows as two traces that no longer agree. */
+@font-face{font-family:B612;src:url(/home/fonts/b612.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:B612;src:url(/home/fonts/b612b.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:B612Mono;src:url(/home/fonts/mono.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#0b1f3a;--mut:#46566c;--line:#0b1f3a2b;--sky:#1d5fae;--amber:#ffc24a;--night:#07142a;--ease:cubic-bezier(.22,1,.36,1);--gut:clamp(20px,4.4vw,72px)}
+*{box-sizing:border-box;min-width:0}html{overflow-x:clip;-webkit-text-size-adjust:100%}body{margin:0;background:var(--night);color:var(--ink);font:400 1.03rem/1.6 B612,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}button{font:inherit;color:inherit}
+h1,h2,.big{font-weight:400;letter-spacing:-.062em;line-height:1}h2{font-size:clamp(2.5rem,6vw,6.4rem);text-wrap:balance}h3{font-weight:700;font-size:clamp(1.3rem,1.8vw,1.8rem);line-height:1.2;letter-spacing:-.025em}
+p{max-width:35em;text-wrap:pretty}.lead{font-size:clamp(1.05rem,.98rem + .35vw,1.28rem);line-height:1.52}code,.mono{font-family:B612Mono,monospace;font-size:.88em;overflow-wrap:anywhere}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}::selection{background:#a9cdf4;color:var(--ink)}
+section{--g:#f4f6f8;position:relative;background:var(--g);transition:background-color .9s}.dark{--g:var(--night);--mut:#a9b9cf;--line:#ffffff30;color:#fff}.sky{--g:#c4dcf1}
+.torn{--g:#dcdedf}.dark.torn{--g:#23282e}.sky.torn{--g:#c5cacd}
+.in{position:relative;max-width:1640px;margin:auto;padding:clamp(88px,10vw,164px) var(--gut)}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:4px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:color .3s}.btn::before{content:"";position:absolute;inset:-2px;z-index:-1;background:#a9cdf4;transform:translateX(-125%) skewX(-14deg);transform-origin:0 100%;transition:transform .6s var(--ease)}
+.btn.alt{background:none;color:inherit;border-color:currentColor}.flight .btn,.dark .btn{background:#fff;color:var(--ink);border-color:#fff}.flight .btn.alt,.dark .btn.alt{background:#0b1f3ab8;color:#fff}
+@media(hover:hover){.btn:hover::before{transform:translateX(0) skewX(-14deg) scaleX(1.25)}.btn:hover,.flight .btn.alt:hover,.dark .btn.alt:hover{color:var(--ink)}}.btn:active{translate:0 2px}
+.row{display:flex;flex-wrap:wrap;gap:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip:not(:focus){opacity:0;pointer-events:none}.skip{position:fixed;left:12px;top:12px;z-index:99;background:#fff;color:var(--ink);padding:14px 18px}
+[contenteditable]:not([contenteditable=false]){cursor:text;outline:1.5px dashed color-mix(in srgb,currentColor 45%,transparent);outline-offset:8px}[contenteditable]:focus{outline-style:solid}
+/* flight data strip: this section's seal, drawn as a trace. 64 hash digits, 64 points. */
+.trace{position:relative;z-index:4;background:#fff;color:var(--ink);height:86px;overflow:hidden;border-block:1px solid #0b1f3a26;background-image:linear-gradient(90deg,#0b1f3a14 1px,transparent 1px),linear-gradient(#0b1f3a10 1px,transparent 1px);background-size:calc(100%/32) 100%,100% 17px}.trace svg{position:absolute;inset:8px 0 8px auto;width:calc(100% - var(--gut) - 19.5rem);height:70px;overflow:visible}.trace path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}.trace .rec{stroke:#1d5fae;stroke-width:2}.trace .new{stroke:#0b1f3a;stroke-width:2;stroke-dasharray:5 4;opacity:0;transition:opacity .5s}.torn .trace .new{opacity:1}.torn .trace .rec{stroke:#8fa9c7}
+.trace p{position:absolute;left:var(--gut);top:50%;translate:0 -50%;background:#fff;padding:2px 8px;margin-left:-8px;font-size:.86rem;line-height:1.35;max-width:none}.torn .trace p{background:var(--amber)}
+h2,.l1,.l2{transition:translate .9s var(--ease)}.torn h2{translate:1.1vw 0}
+@media(max-width:760px){h2{font-size:clamp(2.3rem,10.6vw,3.6rem)}.trace{height:92px}.trace svg{inset:38px 0 auto;width:100%;height:46px}.trace p{top:19px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "AIR Blackbox",
+ "applicationCategory": "DeveloperApplication",
+ "operatingSystem": "Cross-platform",
+ "description": "Open-source EU AI Act compliance scanner for AI agents written in Python, TypeScript, JavaScript, Java and Kotlin (Jupyter notebooks too). 50+ checks across Articles 9-12 and 14-15, GDPR and US state laws, plus bias detection, prompt injection detection, ISO 42001 and NIST AI RMF crosswalk. ML-DSA-65 quantum-safe signing. Self-verifying evidence bundles. Trust layers for 7 frameworks.",
+ "url": "https://airblackbox.ai",
+ "downloadUrl": "https://pypi.org/project/air-blackbox/",
+ "softwareVersion": "1.17.0",
+ "license": "https://opensource.org/licenses/Apache-2.0",
+ "offers": [
+  {
+   "@type": "Offer",
+   "price": "0",
+   "priceCurrency": "USD",
+   "name": "Free / Open Source"
+  },
+  {
+   "@type": "Offer",
+   "price": "299",
+   "priceCurrency": "USD",
+   "name": "Pro (Managed VPS)",
+   "billingIncrement": "P1M"
+  }
+ ],
+ "author": {
+  "@type": "Organization",
+  "name": "AIR Blackbox",
+  "url": "https://github.com/airblackbox"
+ },
+ "featureList": [
+  "50+ EU AI Act, GDPR and US state-law compliance checks (Articles 9-12, 14-15)",
+  "Article 12 Compliance Layer - static + runtime analysis for tamper-evident logging",
+  "ML-DSA-65 (FIPS 204) quantum-safe digital signatures",
+  "HMAC-SHA256 tamper-evident audit chains",
+  "Self-verifying .air-evidence bundles for auditors",
+  "Prompt injection detection (20 patterns, 5 categories)",
+  "GDPR scanner (8 checks)",
+  "Bias and fairness scanner (6 checks)",
+  "ISO 42001 + NIST AI RMF + Colorado SB 26-189 crosswalk",
+  "Trust layers for LangChain, CrewAI, OpenAI SDK, Claude Agent SDK, Google ADK, AutoGen, Haystack",
+  "Agent-to-agent (A2A) compliance protocol",
+  "Pre-commit hooks",
+  "MCP server integration"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "AIR Blackbox",
+ "url": "https://airblackbox.ai",
+ "logo": "https://airblackbox.ai/og-image.png",
+ "sameAs": [
+  "https://github.com/airblackbox",
+  "https://pypi.org/project/air-blackbox/"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does a verified file prove who made it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It proves the file is intact and consistent since it was signed. To confirm the sender, compare their key fingerprint with one they gave you some other way. The verifier tells you this every time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if the company rewrites its own history?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That is what the outside timestamp is for. When a chain is anchored, an authority whose key we don’t hold countersigns it, so a rewritten history no longer matches. The sample file above is not anchored, and the verifier says so."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does my code or data leave my machine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Scanning runs locally and never sends your code anywhere. The command line tool sends an anonymous usage ping with command and check counts. Set AIR_BLACKBOX_TELEMETRY=off to stop it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will this make us compliant?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No tool can promise that. AIR Blackbox finds gaps and produces evidence your auditor or lawyer can work with."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it really open source?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, under Apache 2.0. The scanner, the chain, the verifier and the evidence format can all be read, run and forked."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "How to scan your AI code for EU AI Act compliance",
+ "description": "Use AIR Blackbox to check AI code in Python, TypeScript, JavaScript, Java and Kotlin against EU AI Act requirements",
+ "step": [
+  {
+   "@type": "HowToStep",
+   "name": "Your App Sends a Request",
+   "text": "Change your base URL from api.openai.com to localhost:8080. Same SDK. Same code. Same everything."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "Gateway Authenticates & Proxies",
+   "text": "The gateway checks your gateway key, forwards the request to the upstream provider, and streams the response back in real-time. It adds about 3 ms per call."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "AIR Record Created (Background)",
+   "text": "A tamper-evident .air.json record is written asynchronously. Contains: request, response, model, tokens, timestamp, run ID. Never blocks your response."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "Secrets Vault-Encrypted",
+   "text": "API keys and auth headers are stripped from the AIR record and encrypted separately. Even if someone gets the audit file, they can't extract credentials."
+  }
+ ]
+}
+</script>
 </head>
 <body>
-    <!-- Header -->
-    <header><nav>
-        <div class="logo" style="letter-spacing:-0.02em"><svg width="24" height="24" viewBox="0 0 96 96" fill="none" style="vertical-align:-5px;margin-right:9px"><path d="M48 8 L82.6 28 L82.6 68 L48 88 L13.4 68 L13.4 28 Z" stroke="#201e1d" stroke-width="9"/><circle cx="48" cy="48" r="11" fill="#201e1d"/></svg>airblackbox</div>
-        <div class="nav-links">
-            <a href="/console/scan" style="color:#ec3013;font-weight:600">Scan</a>
-            <a href="/demo/ledger.html">Live Demo</a>
-            <a href="#features">Features</a>
-            <a href="/which-product">Which Product</a>
-            <a href="/blog/">Blog</a>
-            <a href="/verify">Verify a File</a>
-            <a href="/attest">Attest</a>
-            <a href="/ci-cd">CI/CD</a>
-            <a href="#pricing">Pricing</a>
-            <a href="https://github.com/airblackbox/airblackbox">GitHub</a>
-            <a href="https://pypi.org/project/air-blackbox/" class="btn-sm">PyPI</a>
-        </div>
-    </nav></header>
+<a class="skip" href="#main">Skip to content</a>
+<style>
+.top{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:32px;padding:18px var(--gut);color:#fff}.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem;letter-spacing:-.03em;text-decoration:none;margin-right:auto;min-height:44px}.logo svg{width:27px;transition:rotate .9s var(--ease)}.logo:hover svg{rotate:60deg}
+.top nav{display:flex;gap:30px}.top nav a,.foot a,.sheet a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 90%/0 1.5px no-repeat;transition:background-size .6s var(--ease)}.top nav a{padding:10px 0}.top nav a:hover,.foot a:hover,.sheet a:hover{background-size:100% 1.5px}
+.menu{border:1.5px solid;border-radius:4px;background:none;min-height:44px;padding:0 18px;font-weight:700;cursor:pointer;transition:background .3s,color .3s}.menu:hover{background:#fff;color:var(--ink)}
+.sheet{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;background:var(--night);color:#fff;padding:18px var(--gut) 40px;overflow:auto}.sheet[open]{animation:glide .7s var(--ease)}@keyframes glide{from{translate:0 -100%}to{translate:0}}.sheet .bar{display:flex;justify-content:space-between;align-items:center}
+.sheet ul{columns:2;margin-top:8vh}.sheet li{break-inside:avoid}.sheet li a{font-size:clamp(1.8rem,4.2vw,3.9rem);line-height:1.35;letter-spacing:-.055em;display:inline-block}
+@media(max-width:860px){.top nav{display:none}}@media(max-width:600px){.sheet ul{columns:1;margin-top:24px}.sheet li a{font-size:1.9rem}}
+</style>
+<header class="top"><a class="logo" href="#start"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 12 79 30v36L48 84 17 66V30Z" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="48" cy="48" r="11" fill="currentColor"/></svg>AIR Blackbox</a>
+<nav aria-label="Main"><a href="#how">How it works</a><a href="#verify">Verify</a><a href="#pricing">Pricing</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a></nav><button class="menu" id="open">Menu</button></header>
+<dialog class="sheet" id="sheet" aria-label="Menu"><div class="bar"><span class="logo">AIR Blackbox</span><button class="menu" id="close">Close</button></div><ul>
+<li><a href="/verify">Verify a file</a></li><li><a href="/console/scan">Scan your code</a></li><li><a href="/demo/ledger.html">Live demo</a></li><li><a href="/which-product">Which product</a></li><li><a href="/attest">Attest</a></li><li><a href="/ci-cd">CI/CD</a></li><li><a href="#pricing" data-close>Pricing</a></li><li><a href="/blog/">Blog</a></li><li><a href="https://github.com/airblackbox/airblackbox">GitHub</a></li><li><a href="https://pypi.org/project/air-blackbox/">PyPI</a></li></ul>
+</dialog>
 
-    <!-- Hero -->
-    <section class="hero"><div class="container">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1>Don&#x27;t trust our logs.<br><span class="highlight">Check them yourself.</span></h1>
-          <p class="subtitle">AIR Blackbox writes every AI decision into a tamper-evident chain and countersigns it with an external timestamp authority whose key we do not hold. Anyone you hand the evidence to can verify it independently, without an account, without installing anything, and without taking your word for it.</p>
-          <div class="hero-links">
-            <a href="/verify" class="btn-primary">Verify your own file &#8594;</a>
-            <a href="/blog/ai-recruiting-compliance-case-study" class="btn-secondary">450 decisions in production &#8594;</a>
-          </div>
-          <div class="install" onclick="navigator.clipboard.writeText('pip install air-blackbox').then(()=>this.textContent='Copied!')">pip install air-blackbox</div>
-          <p class="hero-note">Open source, Apache 2.0. Runs locally. Scanning never sends your code anywhere.</p>
-        </div>
+<main id="main">
+<style>
+.flight{position:relative;color:#fff}.flight section{--g:#2a5f9b;background:none}.flight.nogl{background:linear-gradient(#12386a,#2a5f9b 40%,#0b1f3a)}.track{position:absolute;inset:0;pointer-events:none;background:#2a5f9b}.stage{position:sticky;top:0;height:100svh;overflow:hidden}.stage canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .7s}.stage canvas.on{opacity:1}
+.hero .in{min-height:100svh;padding-top:clamp(92px,13svh,150px);padding-bottom:120px;display:flex;flex-direction:column;gap:clamp(20px,2.4vw,36px)}.hero h1{font-size:clamp(2.9rem,min(9.7vw,17svh),11.4rem);letter-spacing:-.07em;line-height:.98;margin-left:-.05em}.hero h1 span{display:block;width:fit-content}.hero .lead{max-width:21.5em}
+@media(max-width:760px){.hero .in{padding-top:84px;gap:18px}.hero h1{font-size:min(13.6vw,8.2svh)}.hero h1 span{max-width:6.3em}.hero .lead{line-height:1.45;font-size:1rem}.hero .btn{flex:1;padding:0 10px;white-space:nowrap;font-size:.95rem}}
+.how .in{padding-block:0}.how li,.how .open{min-height:115svh;display:grid;align-content:center;gap:20px;max-width:31rem}.how .open{max-width:min(40rem,46vw)}.how li h3{font-weight:400;font-size:clamp(2rem,3.7vw,3.9rem);letter-spacing:-.055em;line-height:1.04}
+.how li:nth-child(3){align-content:end;padding-bottom:18svh;max-width:none;grid-template-columns:minmax(0,1.2fr) minmax(0,27rem);align-items:end;gap:var(--gut)}
+.diff{display:block;line-height:1.9;white-space:pre-wrap;border-left:2px solid #ffffff80;padding-left:16px}.diff i{font-style:normal;color:#dbe5f1;text-decoration:line-through}.diff b{font-weight:400}
+@media(max-width:760px){.how li,.how .open,.how li:nth-child(3){min-height:110svh;align-content:end;padding-bottom:13svh;max-width:none;grid-template-columns:minmax(0,1fr);gap:14px}.diff{font-size:.75rem}}
+</style>
+<div class="flight" id="flight">
+<div class="track" aria-hidden="true"><div class="stage"><canvas id="gl"></canvas></div></div>
+<section class="hero" id="start" data-name="Cruise"><div class="in">
+<h1><span class="l1" data-edit>Don’t trust our&nbsp;logs.</span> <span class="l2" data-edit>Check them yourself.</span></h1>
+<p class="lead">AIR Blackbox is the flight recorder for AI. It keeps a sealed record of every decision, and anyone can check that nobody touched it.</p>
+<div class="row"><button class="btn" id="alter" data-live>Alter one word</button><a class="btn alt" href="#verify">Check a real file</a></div>
+</div></section>
+<section class="how" id="how" data-name="How it works"><div class="in">
+<div class="open" data-pose="1"><h2 data-edit>Every plane carries a black box in its&nbsp;tail.</h2><p class="lead">It records the whole flight, survives almost anything, and is painted orange so it can be found. When people ask what happened, nobody has to guess. Most AI systems fly without one.</p></div>
+<ol>
+<li data-pose="2"><h3>Fit it with one line</h3><p class="lead">Point your app at the gateway instead of the provider. Same SDK, same code.</p><code class="diff"><i>base_url="https://api.openai.com/v1"</i>
+<b>base_url="http://localhost:8080/v1"</b></code></li>
+<li data-pose="3"><h3>It records as you&nbsp;fly</h3><p class="lead">The gateway forwards each request and streams the answer back. It adds about 3 ms, and your app never waits for the record to be written.</p></li>
+<li data-pose="4"><h3>Every record is sealed to the one before it</h3><p class="lead">Change one and its seal stops matching, along with every seal after it. The chain uses HMAC-SHA256, signed with Ed25519 or post-quantum ML-DSA-65.</p></li>
+<li data-pose="5"><h3>Your keys ride in a separate vault</h3><p class="lead">API keys and auth headers are stripped from the record and encrypted on their own. Someone who gets the log still doesn’t get your credentials.</p></li>
+</ol></div></section>
+</div>
 
-        <div class="hv" id="hv">
-          <div class="hv-head">
-            <span class="hv-dot" id="hvDot"></span>
-            <span id="hvTitle">Verifying a real evidence bundle&hellip;</span>
-          </div>
-          <div class="hv-body" id="hvBody">
-            <div class="hv-boot">Fetching bundle&hellip;</div>
-          </div>
-          <div class="hv-foot">
-            <span id="hvFoot">This runs in <strong>your</strong> browser. Nothing is uploaded.</span>
-          </div>
-        </div>
-      </div>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--gut);align-items:end}.bench{margin-top:clamp(44px,6vw,90px)}.verdict{font-size:clamp(4rem,20.5vw,21.5rem);line-height:.9;letter-spacing:-.085em;margin-left:-.05em;width:fit-content;transition:color .3s}.bad .verdict{color:var(--ink);background:var(--amber);padding:.02em .12em .08em .06em;margin-left:-.02em;font-size:clamp(3.6rem,17.6vw,18.5rem)}
+.fact{font-size:1.18rem;margin:26px 0 24px}.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px var(--gut);margin-top:44px}.checks li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:8px;animation:level .8s var(--ease) both;animation-delay:calc(var(--i)*70ms)}@keyframes level{from{opacity:0;translate:-26px 0}}.checks svg{width:23px;height:23px;margin-top:2px}.checks strong{line-height:1.35}.checks small{grid-column:2;font-size:.92rem;color:var(--mut);margin-top:5px;line-height:1.5}
+.bench input{position:absolute;opacity:0;width:1px;height:1px}.bench input:focus-visible+label{outline:2px solid;outline-offset:5px}.bench.over{outline:2px dashed;outline-offset:20px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.bench .btn{flex:1 1 100%}.verdict{font-size:21.4vw}.bad .verdict{font-size:18vw}}
+</style>
+<section id="verify" data-name="Verify"><div class="in">
+<div class="two"><h2 data-edit>Here is a real recording. Try to fake&nbsp;it.</h2><p class="lead">This is our actual verifier, running on your device. The sample holds ten decisions about fictional job candidates. Nothing you do here is uploaded.</p></div>
+<div class="bench" id="bench" data-live><p class="verdict big" id="verdict" role="status">Checking</p><p class="fact" id="fact">Opening the sample file.</p>
+<div class="row"><button class="btn" id="forge">Change one digit</button><input type="file" id="file"><label class="btn alt" for="file">Check your own file</label></div><ul class="checks" id="checks"></ul></div>
+</div></section>
 
-      <div class="deadline">EU AI Act high-risk duties now apply Dec 2027 &middot; transparency duties Aug 2026 &middot; US state ADS rules (Colorado SB&nbsp;26-189, NYC LL144, California FEHA) are live now</div>
-    </div></section>
+<style>
+.run{overflow:hidden}.run .in{padding-bottom:0}.runway{display:block;width:calc(100% + 2*var(--gut));margin:clamp(10px,2vw,30px) calc(var(--gut)*-1) 0;height:auto}.runway circle{animation:strobe 5.4s linear infinite;animation-delay:calc(var(--r)*-.216s)}@keyframes strobe{0%,8%{opacity:1}20%,100%{opacity:.72}}
+.keys{display:flex;flex-wrap:wrap;gap:8px 44px;margin-top:40px}.keys span{display:flex;align-items:center;gap:12px}.keys i{width:13px;height:13px;border-radius:50%;background:#eaf3ff;box-shadow:0 0 12px #bcd9ff}.keys .f{background:var(--amber);box-shadow:0 0 12px var(--amber)}
+</style>
+<section class="dark run" id="production" data-name="In production"><div class="in">
+<h2 data-edit style="max-width:13em">450 decisions. Not one person turned away by a machine alone.</h2>
+<div class="two" style="margin-top:36px;align-items:start"><p class="lead"><a href="https://sourcingnav.com">SourcingNav</a>, a recruiting tool from the same founder, ran AIR Blackbox for two weeks in production. 93 of its decisions ended someone’s candidacy. Each of those has a named human reviewer in the signed file.</p><p><a class="btn" href="/blog/ai-recruiting-compliance-case-study">Read the case study</a></p></div>
+<div class="keys"><span><i class="f"></i>93 ended a candidacy, each with a named reviewer</span><span><i></i>357 did not</span></div>
+<svg class="runway" id="runway" role="img" aria-label="A runway at night with 450 lights, one for each recorded decision. 93 are amber: the ones that ended a candidacy."></svg>
+</div></section>
 
-    <!-- In Production -->
-    <section id="in-production" style="padding:3rem 0"><div class="container">
-        <div class="section-label">In Production</div>
-        <h2 class="section-title">Running today on a real recruiting desk.</h2>
-        <p class="section-desc" style="margin-bottom:0"><a href="https://sourcingnav.com" style="text-decoration:underline">SourcingNav</a>, a recruiting desk for technical recruiters built by the same founder as AIR Blackbox, records every screening decision it makes as an AIR Blackbox record in a tamper-evident, append-only chain. A recruiter can download the audit evidence bundle from Settings, and anyone can check it at <a href="/verify" style="text-decoration:underline">airblackbox.ai/verify</a>.</p>
-    </div></section>
+<style>
+.jobs{margin-top:clamp(48px,6vw,100px)}.jobs li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--gut);align-items:center;border-top:1.5px solid var(--ink);padding:clamp(16px,1.6vw,26px) 0;overflow:hidden}.jobs li:last-child{border-bottom:1.5px solid}.jobs h3{font-weight:400;font-size:clamp(3rem,8.6vw,9.2rem);line-height:1.04;letter-spacing:-.08em;transition:translate .8s var(--ease)}.jobs h3::before{content:"";display:inline-block;width:.62em;height:.62em;margin:0 .22em 0 -.84em;background:currentColor;clip-path:polygon(0 38%,62% 38%,38% 0,52% 0,86% 38%,100% 50%,86% 62%,52% 100%,38% 100%,62% 62%,0 62%,8% 50%);translate:0 .02em}
+@media(hover:hover){.jobs li:hover h3{translate:.84em 0}}
+@media(max-width:760px){.jobs li{grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0 22px}.jobs h3{font-size:15.6vw}}
+</style>
+<section class="sky" id="features" data-name="What it does"><div class="in">
+<h2 data-edit style="max-width:12em">Air traffic control watches the sky. The recorder remembers the&nbsp;flight.</h2>
+<p class="lead" style="margin-top:28px">Security tools filter what goes in. AIR Blackbox does that too, then proves what came out.</p>
+<ul class="jobs">
+<li><h3>Verify</h3><p>Each AI call becomes a signed, chained record. Export the lot as one file an auditor can check without you.</p></li>
+<li><h3>Filter</h3><p>Personal data and prompt injection are caught inside the call, before they reach the model.</p></li>
+<li><h3>Stabilize</h3><p>More than 50 checks run on every commit and flag code that has drifted from the EU AI Act, GDPR or US state rules.</p></li>
+<li><h3>Protect</h3><p>Human sign-off is recorded as it happens: who approved what, when, and why.</p></li>
+<li><h3>Block</h3><p><a href="https://github.com/airblackbox/tombstone">Tombstone</a>, our companion project, stops an agent’s delete, drop or overwrite before it runs, then writes a receipt proving it was stopped.</p></li>
+</ul></div></section>
 
-    <!-- The Real Problem -->
-    <section id="problem"><div class="container">
-        <div class="section-label">The Real Problem</div>
-        <h2 class="section-title">Nobody remembers why the AI did that.</h2>
-        <p class="section-desc">No audit trail. No replay. No evidence. When something goes wrong with an AI agent - and it will - most teams discover they have nothing to show a regulator, a client, or a board.</p>
-        <div class="problem-grid">
-            <div class="problem-card">
-                <div class="icon">&#x1F9E0;</div>
-                <h3>"Why did the AI recommend that?" - and nobody knows</h3>
-                <p>Teams make faster decisions with weaker memory. No one remembers what the AI suggested vs. what the human chose, or what assumptions were true at the time. AIR Blackbox captures the logic path behind every AI-assisted decision.</p>
-            </div>
-            <div class="problem-card">
-                <div class="icon">&#x26A1;</div>
-                <h3>The AI handled something it should have handed off</h3>
-                <p>AI automates support, operations, and decisions - but failures happen when something that should have been escalated stays automated. AIR trust layers detect when AI output requires human judgment and route accordingly.</p>
-            </div>
-            <div class="problem-card">
-                <div class="icon">&#x1F4C9;</div>
-                <h3>Your AI codebase diverged from policy. Somewhere.</h3>
-                <p>As teams use AI to move faster, they slowly accumulate undocumented process changes, inconsistent standards, and broken assumptions. AIR scans your codebase on every commit to detect drift before it becomes an incident.</p>
-            </div>
-            <div class="problem-card">
-                <div class="icon">&#x2705;</div>
-                <h3>Your auditor wants proof a human actually reviewed this</h3>
-                <p>When everything can be AI-generated, the premium shifts to verified human review. AIR trust layers create cryptographic proof that a human reviewed, approved, and signed off on AI-assisted output.</p>
-            </div>
-            <div class="problem-card">
-                <div class="icon">&#x1F6E1;&#xFE0F;</div>
-                <h3>Your AI made a decision. Who's legally on the hook?</h3>
-                <p>People use AI for taxes, contracts, decisions, and healthcare without understanding what they're personally on the hook for. AIR compliance reports tell you exactly where your AI creates real-world legal exposure.</p>
-            </div>
-            <div class="problem-card">
-                <div class="icon">&#x1F50D;</div>
-                <h3>The rough draft became the policy. Nobody caught it.</h3>
-                <p>AI flattens context aggressively - a rough draft becomes a policy, an internal brainstorm becomes customer-facing copy. AIR audit chains preserve the boundary between draft and final, speculative and approved.</p>
-            </div>
-        </div>
-    </div></section>
+<style>
+.board{margin-top:clamp(44px,5vw,84px);background:#0e1f3b;border-radius:6px;padding:clamp(10px,1.4vw,22px);font-family:B612Mono,monospace}.board li{display:grid;grid-template-columns:10.5em minmax(0,1fr) 11em;gap:24px;align-items:center;padding:15px clamp(10px,1.3vw,20px);background:linear-gradient(#142a4d 49%,#0a1830 49% 51.5%,#122645 51.5%);margin-top:5px;font-size:clamp(1rem,1.35vw,1.36rem);line-height:1.35;transform-origin:50% 0}.board li:first-child{margin:0}.board.go li{animation:flap .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*90ms)}@keyframes flap{from{transform:perspective(700px) rotateX(-88deg)}}.board b{font-weight:400;text-align:right}.board .soon{color:var(--amber)}
+@media(max-width:760px){.board li{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;background:#142a4d}.board span{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="dark" id="dates" data-name="Departures"><div class="in">
+<div class="two"><h2 data-edit>The rules are boarding.</h2><p class="lead">Article 12 of the EU AI Act asks high-risk systems to log events automatically. These are the dates that matter.</p></div>
+<ol class="board" id="board">
+<li><time datetime="2025-02-02">2 Feb 2025</time><span>EU: bans on prohibited AI practices</span><b>In force</b></li>
+<li><time datetime="2025-08-02">2 Aug 2025</time><span>EU: general-purpose model duties</span><b>In force</b></li>
+<li><time datetime="2026-08-02">2 Aug 2026</time><span>EU: transparency duties, Article 50</span><b>In force</b></li>
+<li><time datetime="2027-01-01">1 Jan 2027</time><span>Colorado: automated decisions, SB 26-189</span><b data-live></b></li>
+<li><time datetime="2027-12-02">2 Dec 2027</time><span>EU: high-risk rules, including hiring tools</span><b data-live></b></li>
+<li><time datetime="2028-08-02">2 Aug 2028</time><span>EU: AI built into regulated products</span><b data-live></b></li>
+</ol><p style="margin-top:36px;color:var(--mut)">Already in force in the US: New York City Local Law 144 and California’s FEHA rules for automated hiring decisions. AIR Blackbox helps you gather evidence. It does not certify compliance.</p>
+</div></section>
 
-    <!-- The Moat -->
-    <section id="moat"><div class="container">
-        <div class="section-label">Why AIR Blackbox</div>
-        <h2 class="section-title">Security tools filter threats. We build the record of everything.</h2>
-        <p class="section-desc">Arthur AI, Lasso, and Lakera protect the input. When regulators audit the output - who said what, who approved it, whether anyone tampered with the log - they have nothing. AIR Blackbox does.</p>
-        <div class="problem-grid">
-            <div class="problem-card" style="border-color: var(--accent);">
-                <div class="icon" style="font-size:1.2rem; color:var(--accent);">VERIFY</div>
-                <h3>Cryptographic Proof</h3>
-                <p>Every AI call generates an HMAC-SHA256 tamper-evident record, signed by default with Ed25519 and optionally with ML-DSA-65 (FIPS 204) post-quantum signatures. Modify any record and the chain breaks. The signing keys are generated on your machine and never leave it: no account, no API key, no hosted signing service.</p>
-            </div>
-            <div class="problem-card" style="border-color: var(--green);">
-                <div class="icon" style="font-size:1.2rem; color:var(--green);">FILTER</div>
-                <h3>PII &amp; Injection Scanning</h3>
-                <p>Automatically detect personal data leaking into prompts and prompt injection attempts - before they reach the model. Real-time, inside the call.</p>
-            </div>
-            <div class="problem-card" style="border-color: var(--yellow);">
-                <div class="icon" style="font-size:1.2rem; color:var(--yellow);">STABILIZE</div>
-                <h3>Drift Detection in CI/CD</h3>
-                <p>50+ compliance checks run on every commit. Catch when your AI codebase drifts from EU AI Act, GDPR, ISO 42001, or your own policies - before it ships.</p>
-            </div>
-            <div class="problem-card" style="border-color: var(--red);">
-                <div class="icon" style="font-size:1.2rem; color:var(--red);">PROTECT</div>
-                <h3>Human Oversight Attestation</h3>
-                <p>Art. 14 delegation logging proves a human authorized AI-assisted actions. Decision lineage that shows who approved what, when, and why.</p>
-            </div>
-        </div>
-        <div style="text-align:center; margin-top:2rem; padding:1.5rem; background:var(--bg-card); border:1px solid var(--border); ">
-            <p style="color:var(--text-secondary); font-size:0.95rem; margin:0;"><strong style="color:var(--text-primary)">The Four Layers: Verify. Filter. Stabilize. Protect.</strong><br>Every piece of AIR Blackbox maps to one of these four functions. Together they form a complete audit infrastructure for AI systems.</p>
-        </div>
-    </div></section>
+<style>
+.pip{display:block;text-align:left;border:0;background:none;padding:0 0 .08em;margin-top:clamp(36px,5vw,70px);cursor:pointer;white-space:nowrap;font-size:clamp(2.6rem,11vw,11.8rem);line-height:.98;letter-spacing:-.085em;color:inherit}.pip span{display:inline-block;transition:translate .8s var(--ease)}.pip span:last-child{transition-delay:.05s}@media(hover:hover){.pip:hover span{translate:.16em 0}}#copied{color:var(--mut);margin-top:14px}
+.cmds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut);margin-top:clamp(56px,7vw,110px)}.cmds code{display:block;color:var(--sky);margin:10px 0}@media(max-width:1000px){.cmds{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.cmds{grid-template-columns:minmax(0,1fr);gap:32px}.pip{font-size:14.2vw}}
+</style>
+<section id="install" data-name="Install"><div class="in">
+<h2 data-edit style="font-size:clamp(1.9rem,3.2vw,3.4rem)">Install it now. Read the source tonight.</h2>
+<button class="pip big" id="pip"><span>pip install</span><br><span>air-blackbox</span></button><p id="copied" role="status" data-live>Tap to copy</p>
+<div class="cmds"><div><h3>Scan</h3><code>air-blackbox comply</code><p>Checks your code against six EU AI Act articles, GDPR and US state AI laws, with exact file references.</p></div><div><h3>Discover</h3><code>air-blackbox discover</code><p>Finds the model calls nobody declared, hiding in helpers and utility functions.</p></div><div><h3>Replay</h3><code>air-blackbox replay</code><p>Loads a past episode, checks its signature, and steps through it with timestamps.</p></div><div><h3>Export</h3><code>air-blackbox export</code><p>Packs the chain, the gap report and the AI bill of materials into one signed file.</p></div></div>
+<p style="margin-top:56px;color:var(--mut)">Reads Python, notebooks, TypeScript, JavaScript, Java and Kotlin. Works with LangChain, CrewAI, OpenAI Agents SDK, Claude Agent SDK, Google ADK, AutoGen and Haystack. Apache 2.0.</p>
+</div></section>
 
+<style>
+.pass{display:grid;gap:22px;margin-top:clamp(48px,6vw,96px)}.pass article{--n:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 17rem;background:#fff;border-radius:12px;-webkit-mask:radial-gradient(circle at calc(100% - 17rem) 0,#0000 var(--n),#000 calc(var(--n) + .5px)) 0 0/100% 51% no-repeat,radial-gradient(circle at calc(100% - 17rem) 100%,#0000 var(--n),#000 calc(var(--n) + .5px)) 0 100%/100% 51% no-repeat;transition:translate .8s var(--ease)}@media(hover:hover){.pass article:hover{translate:18px 0}}.pass article>*{padding:clamp(20px,2.2vw,36px)}
+.price{font-size:clamp(3.6rem,6.6vw,7rem);line-height:1;letter-spacing:-.08em;margin:8px 0 10px}.price small{font-size:1rem;letter-spacing:0;margin-left:12px}.pass ul{columns:2;column-gap:28px;align-self:center;font-size:.97rem;line-height:1.45}.pass li{break-inside:avoid;padding:6px 0}.stub{border-left:2px dashed #0b1f3a4d;display:flex;flex-direction:column;justify-content:space-between;gap:20px}.stub .btn{padding:0 12px;width:100%}
+@media(max-width:1000px){.pass article{grid-template-columns:minmax(0,1fr);-webkit-mask:none}.pass article>*{padding:22px}.stub{border-left:0;border-top:2px dashed #0b1f3a4d}.pass ul{padding-top:0!important}}@media(max-width:560px){.pass ul{columns:1}.price{font-size:4.2rem}}
+</style>
+<section class="sky" id="pricing" data-name="Pricing"><div class="in">
+<h2 data-edit style="max-width:10em">The recorder is free. Pay us to fly&nbsp;it.</h2><div class="pass">
+<article><div><h3>Free</h3><p class="price">$0</p><p>On your laptop, forever.</p></div><ul><li>The scanner, with 50+ checks</li><li>The HMAC-SHA256 audit chain</li><li>PDF gap reports and AI bill of materials</li><li>Trust layers for all seven frameworks</li><li>Sends an anonymous usage ping, never code. You can turn it off.</li></ul><div class="stub"><p>You run it.</p><a class="btn alt" href="https://pypi.org/project/air-blackbox/">Get it on PyPI</a></div></article>
+<article><div><h3>Pro</h3><p class="price">$299<small>a month</small></p><p>A dedicated server for your team.</p></div><ul><li>Everything in Free</li><li>A fine-tuned compliance model on your server</li><li>HTTPS access for your team, behind a key</li><li>A trace dashboard</li><li>Records stay on your server</li></ul><div class="stub"><p>We set it up, run it and apply updates.</p><a class="btn" href="mailto:jason@airblackbox.ai?subject=AIR%20Blackbox%20Pro">Book a setup call</a></div></article>
+<article><div><h3>Enterprise</h3><p class="price">Talk</p><p>Inside your own network, air-gapped.</p></div><ul><li>Everything in Pro</li><li>No external connections</li><li>On-prem or private cloud, in Docker</li><li>SOC 2 and ISO 27001 mapping</li><li>Dedicated support with an SLA</li></ul><div class="stub"><p>jason@airblackbox.ai</p><a class="btn alt" href="mailto:jason@airblackbox.ai?subject=AIR%20Blackbox%20Enterprise">Contact sales</a></div></article>
+</div></div></section>
 
-    <!-- Tombstone: Enforcement -->
-    <section id="tombstone"><div class="container">
-        <div class="section-label">New &middot; Tombstone</div>
-        <h2 class="section-title">Recording proves what happened. Tombstone stops what shouldn't.</h2>
-        <p class="section-desc">AIR Blackbox is the record. Tombstone is the enforcement. It sits in front of an agent's dangerous tools and blocks the destructive action, delete, drop, overwrite, before it ever runs, then writes a tamper-evident receipt proving it was stopped. Together they close the loop: prevent the bad action, prove the good one.</p>
-        <div class="problem-grid">
-            <div class="problem-card">
-                <div class="icon">&#x1F6D1;</div>
-                <h3>Block the action before it runs</h3>
-                <p>Wrap any dangerous tool in a guard. When an agent tries to delete a protected file, drop a table, or overwrite production, the call never executes and the agent gets a clear, logged denial. Step budgets and loop detection catch runaway agents too.</p>
-            </div>
-            <div class="problem-card">
-                <div class="icon">&#x1F9FE;</div>
-                <h3>Prove it was stopped</h3>
-                <p>Every decision, allowed or blocked, is sealed to a tamper-evident ledger with Merkle inclusion proofs. You get a verifiable record of exactly what the agent tried to do and whether it was permitted, ready for a regulator or a post-incident review.</p>
-            </div>
-            <div class="problem-card">
-                <div class="icon">&#x1F5D1;&#xFE0F;</div>
-                <h3>Crypto-shredded erasure, with a receipt</h3>
-                <p>Honor a delete request without breaking your audit log. Tombstone destroys the data's key, so the log stays intact and permanent while the personal data becomes unrecoverable. GDPR erasure you can actually prove.</p>
-            </div>
-        </div>
-        <div class="hero-links" style="margin-top:2rem;">
-            <a href="https://github.com/airblackbox/tombstone" class="btn-primary">Tombstone on GitHub</a>
-            <a href="https://github.com/airblackbox/tombstone#readme" class="btn-secondary">Read the docs &#8594;</a>
-        </div>
-    </div></section>
+<style>
+.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--gut)}.qa details{border-top:1px solid var(--line)}.qa details:last-child{border-bottom:1px solid var(--line)}.qa summary{list-style:none;cursor:pointer;font-size:clamp(1.12rem,1.5vw,1.45rem);line-height:1.3;letter-spacing:-.03em;padding:22px 44px 22px 0;position:relative;transition:translate .6s var(--ease)}.qa summary::-webkit-details-marker{display:none}.qa summary:hover{translate:12px 0}.qa summary::before,.qa summary::after{content:"";position:absolute;right:14px;top:50%;width:18px;height:2px;background:currentColor;transition:rotate .5s var(--ease)}.qa summary::after{rotate:90deg}.qa [open] summary::after{rotate:0deg}.qa details p{padding:0 30px 26px 0}
+.final{padding-top:20px!important;padding-bottom:110px!important}.full{display:block;width:calc(100% + 2*var(--gut));margin:44px calc(var(--gut)*-1) 0;height:clamp(150px,24vw,380px);overflow:visible}.full path{fill:none;stroke:#8fc0f5;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round;}@supports(animation-timeline:view()){.full{animation:draw linear both;animation-timeline:view();animation-range:entry 10% cover 42%}}@keyframes draw{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0 -10% 0)}}.torn .full path{stroke:var(--amber)}.hash{font-size:clamp(.86rem,2.06vw,2.1rem);line-height:1.5;max-width:none;margin-top:28px}.foot{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:64px}.foot a{padding:8px 0}.foot span{margin-left:auto;padding:8px 0}
+@media(max-width:800px){.qa{grid-template-columns:minmax(0,1fr)}.foot span{margin:0;width:100%}}
+</style>
+<section class="dark" id="questions" data-name="Arrival"><div class="in"><div class="qa"><h2 data-edit>Fair questions.</h2><div><details><summary>Does a verified file prove who made it?</summary><p>No. It proves the file is intact and consistent since it was signed. To confirm the sender, compare their key fingerprint with one they gave you some other way. The verifier tells you this every time.</p></details>
+    <details><summary>What if the company rewrites its own history?</summary><p>That is what the outside timestamp is for. When a chain is anchored, an authority whose key we don’t hold countersigns it, so a rewritten history no longer matches. The sample file above is not anchored, and the verifier says so.</p></details>
+    <details><summary>Does my code or data leave my machine?</summary><p>Scanning runs locally and never sends your code anywhere. The command line tool sends an anonymous usage ping with command and check counts. Set AIR_BLACKBOX_TELEMETRY=off to stop it.</p></details>
+    <details><summary>Will this make us compliant?</summary><p>No tool can promise that. AIR Blackbox finds gaps and produces evidence your auditor or lawyer can work with.</p></details>
+    <details><summary>Is it really open source?</summary><p>Yes, under Apache 2.0. The scanner, the chain, the verifier and the evidence format can all be read, run and forked.</p></details>
+</div></div></div>
+<footer class="in final" data-live><h2 id="fstate">This page is intact.</h2><p style="margin-top:20px">Your browser sealed every word of it, section by section, with HMAC-SHA256. This is the final seal, drawn as a flight trace: one point for each digit. The key is public because this is a demonstration.</p>
+<svg class="full" id="full" viewBox="0 0 63 15" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1"/></svg><p class="hash mono" id="hash" aria-label="Final seal of this page"></p>
+<nav class="foot" aria-label="Footer"><a href="/verify">Verify a file</a><a href="/blog/">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="https://pypi.org/project/air-blackbox/">PyPI</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><span>© 2026 AIR Blackbox</span></nav></footer></section>
+</main>
 
-    <!-- How It Works -->
-    <section id="how-it-works"><div class="container">
-        <div class="section-label">How It Works</div>
-        <h2 class="section-title">One line change. Complete coverage.</h2>
-        <p class="section-desc">Point your app at the gateway instead of the provider. That's it. Everything else is automatic.</p>
-        <div class="steps">
-            <div class="step">
-                <div class="step-num">1</div>
-                <h3>Your App Sends a Request</h3>
-                <p>Change your base URL from <code>api.openai.com</code> to <code>localhost:8080</code>. Same SDK. Same code. Same everything.</p>
-            </div>
-            <div class="step">
-                <div class="step-num">2</div>
-                <h3>Gateway Authenticates &amp; Proxies</h3>
-                <p>The gateway checks your gateway key, forwards the request to the upstream provider, and streams the response back in real-time. It adds about 3 ms per call.</p>
-            </div>
-            <div class="step">
-                <div class="step-num">3</div>
-                <h3>AIR Record Created (Background)</h3>
-                <p>A tamper-evident <code>.air.json</code> record is written asynchronously. Contains: request, response, model, tokens, timestamp, run ID. Never blocks your response.</p>
-            </div>
-            <div class="step">
-                <div class="step-num">4</div>
-                <h3>Secrets Vault-Encrypted</h3>
-                <p>API keys and auth headers are stripped from the AIR record and encrypted separately. Even if someone gets the audit file, they can't extract credentials.</p>
-            </div>
-        </div>
-    </div></section>
-
-    <!-- Features -->
-    <section id="features"><div class="container">
-        <div class="section-label">Features</div>
-        <h2 class="section-title">Built for production. Not a weekend hack.</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-category cat-security">Security</div>
-                <h3>Gateway-Level Auth</h3>
-                <p>X-Gateway-Key header authentication. Your upstream API keys never leave the server. Developers hit the gateway, not the provider.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-security">Security</div>
-                <h3>Encrypted Vault</h3>
-                <p>Secrets are AES-encrypted and stored in a separate vault (local or S3-compatible). AIR records contain zero plaintext credentials.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-performance">Performance</div>
-                <h3>Non-Blocking Writes</h3>
-                <p>Audit records write in background goroutines. Vault writes are async. Your response latency is the provider's latency. Period.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-performance">Performance</div>
-                <h3>SSE Streaming</h3>
-                <p>Full support for streaming responses (Server-Sent Events). Tokens stream to your app in real-time while the gateway records the complete response.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-compliance">Compliance</div>
-                <h3>Tamper-Evident Records</h3>
-                <p>Each AIR record includes cryptographic hashes. If anyone modifies a record after the fact, the hash breaks. Provable integrity.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-compliance">Compliance</div>
-                <h3>Replay &amp; Diff</h3>
-                <p>Replay recorded requests against current models. Compare outputs. Detect when a model update changed behavior. Regression testing for AI.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-trust">Trust Layer</div>
-                <h3>Cryptographic Audit Chain</h3>
-                <p>Every AIR record is linked via HMAC-SHA256 into a tamper-evident chain. Modify any record and the chain breaks.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-trust">Trust Layer</div>
-                <h3>ML-DSA-65 Quantum-Safe Signing</h3>
-                <p>Evidence is signed with FIPS 204 ML-DSA-65 (Dilithium3) - a post-quantum digital signature algorithm. Signatures remain secure even against future quantum computers. Keys are generated locally and never leave your machine.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-trust">Trust Layer</div>
-                <h3>Self-Verifying Evidence Bundles</h3>
-                <p>One command generates a <code>.air-evidence</code> ZIP containing the audit chain, scan results, a SHA-256 manifest, and a standalone <code>verify.py</code> script. The auditor extracts it and runs verify.py with the signing key on plain Python, no install needed, and gets pass or fail.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-dx">Developer Experience</div>
-                <h3>Docker Compose Ready</h3>
-                <p>One command to run. No MinIO dependency required. Works with local filesystem or S3-compatible storage. Your choice.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-dx">Developer Experience</div>
-                <h3>Provider Agnostic</h3>
-                <p>Works with any OpenAI-compatible API. OpenAI, Anthropic (via proxy), Azure OpenAI, local models, custom endpoints. Same format.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-security">Security</div>
-                <h3>Prompt Injection Detection</h3>
-                <p>20 weighted patterns across 5 attack categories: role override, delimiter injection, privilege escalation, data exfiltration, and jailbreak. Configurable sensitivity and auto-blocking.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-compliance">Compliance</div>
-                <h3>GDPR Scanner</h3>
-                <p>8 automated checks: consent management, data minimization, right to erasure, retention policies, cross-border transfer, DPIA patterns, processing records, and breach notification.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-compliance">Compliance</div>
-                <h3>Bias &amp; Fairness Scanner</h3>
-                <p>6 checks for fairness metrics, bias detection libraries, protected attribute handling, dataset balance, model card bias documentation, and output bias monitoring.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-compliance">Compliance</div>
-                <h3>ISO 42001 + NIST AI RMF + Colorado SB 26-189</h3>
-                <p>Maps every scan result to EU AI Act, ISO/IEC 42001:2023, NIST AI RMF, and Colorado SB 26-189 (which replaced the repealed SB 24-205). One scan, four compliance frameworks. Export as markdown or JSON.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-trust">Trust Layer</div>
-                <h3>A2A Compliance Protocol</h3>
-                <p>Agent-to-Agent verification: compliance cards, peer verification gates, and HMAC-signed handshakes. Agents prove their compliance posture before communicating.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-dx">Developer Experience</div>
-                <h3>Pre-Commit Hooks</h3>
-                <p>Block non-compliant code before it merges. Four configs: basic, strict, GDPR, and full. Integrates with the pre-commit framework in one line of YAML.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-category cat-dx">Developer Experience</div>
-                <h3>Feedback Loop</h3>
-                <p>Correct false positives and they flow into training data for the fine-tuned model. The scanner gets smarter with every correction your team makes.</p>
-            </div>
-        </div>
-    </div></section>
-
-    <!-- Article 12 Compliance Layer -->
-    <section id="article-12"><div class="container">
-        <div class="section-label">Article 12 Compliance Layer</div>
-        <h2 class="section-title">One chain. One signer. One bundle. Provable traceability for the EU AI Act.</h2>
-        <p class="section-desc">Article 12 requires high-risk AI systems to automatically record events over the system's lifetime, with traceability appropriate to their purpose, and Article 19 requires keeping those logs for at least six months. Tamper-evidence is not named in the text, it is how you <em>prove</em> that traceability and exceed the regulatory floor. For Annex III high-risk systems like hiring and lending AI, the logs must also record who verified each result, which is exactly the human-oversight record AIR Blackbox captures.</p>
-        <div class="steps">
-            <div class="step">
-                <div class="step-num">1</div>
-                <h3>HMAC-SHA256 Audit Chain</h3>
-                <p>Every agent action gets a chained hash. Each record links to the previous one. Tamper with one record and every record after it breaks. Formally specified in <code>audit-chain-v1.md</code> (RFC 2119).</p>
-            </div>
-            <div class="step">
-                <div class="step-num">2</div>
-                <h3>Ed25519 or ML-DSA-65 Signing</h3>
-                <p>The chain head is signed for third-party verification, with Ed25519 by default and FIPS 204 ML-DSA-65 post-quantum signing available as an option. Keys are generated locally and never leave your machine. Proves who signed, when, and that nothing was altered.</p>
-            </div>
-            <div class="step">
-                <div class="step-num">3</div>
-                <h3>Evidence Bundle</h3>
-                <p>Everything gets packaged into a self-verifying <code>.air-evidence</code> ZIP. Auditor extracts it, runs <code>python verify.py</code> - gets PASS/FAIL in 2 seconds. No pip install needed.</p>
-            </div>
-            <div class="step">
-                <div class="step-num">4</div>
-                <h3>Static + Runtime Scanner</h3>
-                <p>The Article 12 scanner detects logging infrastructure, tamper-evident patterns, and retention config in your codebase. Combines static analysis with runtime chain verification for hybrid coverage.</p>
-            </div>
-        </div>
-    </div></section>
-
-    <!-- Architecture -->
-    <section id="architecture"><div class="container">
-        <div class="section-label">Architecture</div>
-        <h2 class="section-title">Simple by design.</h2>
-        <div class="arch-flow">
-            <div class="arch-box">
-                <h4>Your App</h4>
-                <p>SDK / HTTP client</p>
-            </div>
-            <div class="arch-arrow">&#x2192;</div>
-            <div class="arch-box" style="border-color: var(--accent);">
-                <h4 style="color: var(--accent);">AIR Gateway</h4>
-                <p>Auth + Record + Proxy</p>
-            </div>
-            <div class="arch-arrow">&#x2192;</div>
-            <div class="arch-box">
-                <h4>LLM Provider</h4>
-                <p>OpenAI / Anthropic / etc</p>
-            </div>
-        </div>
-        <div class="arch-outputs">
-            <div class="arch-output">
-                <h4>AIR Records</h4>
-                <p>Tamper-evident JSON</p>
-            </div>
-            <div class="arch-output" style="color: var(--accent);">+</div>
-            <div class="arch-output">
-                <h4>Secret Vault</h4>
-                <p>AES-encrypted keys</p>
-            </div>
-            <div class="arch-output" style="color: var(--accent);">+</div>
-            <div class="arch-output">
-                <h4>Trust Layer</h4>
-                <p>HMAC chain + compliance</p>
-            </div>
-        </div>
-    </div></section>
-
-    <!-- Who It's For -->
-    <section id="verticals"><div class="container">
-        <div class="section-label">Who It's For</div>
-        <h2 class="section-title">Any team where AI makes decisions that matter.</h2>
-        <div class="verticals-grid">
-            <div class="vertical-card">
-                <div class="industry">Healthcare</div>
-                <h3>Your AI recommended a treatment. The chart says the AI did it. Your log says nothing.</h3>
-                <p>When your AI suggests a diagnosis, regulators want the decision lineage: what was asked, what was returned, who reviewed it, and what was overridden. AIR captures that entire chain.</p>
-            </div>
-            <div class="vertical-card">
-                <div class="industry">Financial Services</div>
-                <h3>The model flagged a trade. Three people acted on it. None of that is in the audit trail.</h3>
-                <p>Trading desks and advisory platforms need to prove what the model said, who approved it, and whether it should have been escalated to a human. AIR provides decision traceability and escalation intelligence.</p>
-            </div>
-            <div class="vertical-card">
-                <div class="industry">Legal</div>
-                <h3>Your associate used AI to draft the brief. Can you prove a human reviewed every line?</h3>
-                <p>Law firms using AI for contract review and brief drafting need to prove a human actually reviewed the output - not just rubber-stamped it. AIR trust layers create cryptographic human oversight attestation.</p>
-            </div>
-            <div class="vertical-card">
-                <div class="industry">Enterprise AI Teams</div>
-                <h3>Your AI agents touched 40 workflows last quarter. How many drifted from policy?</h3>
-                <p>AIR scans on every commit, detects where AI usage diverges from your standards, and blocks violations before they ship. Compliance drift is invisible until it becomes an incident.</p>
-            </div>
-        </div>
-    </div></section>
-
-    <!-- Validation -->
-    <section id="validation"><div class="container">
-        <div class="section-label">Why this matters now</div>
-        <h2 class="section-title">The market is confirming this category.</h2>
-        <p class="section-desc">Three independent signals - academic research, analyst coverage, and market data - all point to the same conclusion.</p>
-        <div class="problem-grid">
-            <div class="problem-card">
-                <div class="icon" style="font-size:0.9rem; color:var(--accent);">RESEARCH</div>
-                <h3>AEGIS (arXiv, March 2026)</h3>
-                <p>Academic researchers independently published the same interception-layer architecture for AI agent governance - pre-execution firewalls with tamper-evident audit chains. When academia converges on your approach, it validates the thesis. <a href="https://arxiv.org/abs/2603.12621" style="color:var(--accent)">Read the paper</a></p>
-            </div>
-            <div class="problem-card">
-                <div class="icon" style="font-size:0.9rem; color:var(--green);">ANALYST</div>
-                <h3>McKinsey: State of AI Trust in 2026</h3>
-                <p>McKinsey's 2026 report identifies trust infrastructure as critical for the agentic AI era. The shift from model capabilities to operational trust systems is now a named category. <a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/tech-forward/state-of-ai-trust-in-2026-shifting-to-the-agentic-era" style="color:var(--accent)">McKinsey report</a></p>
-            </div>
-            <div class="problem-card">
-                <div class="icon" style="font-size:0.9rem; color:var(--red);">DATA</div>
-                <h3>28% of US Firms Have Zero AI Trust</h3>
-                <p>AnalyticsWeek reports that 28% of US organizations have "zero confidence" in the data quality feeding their LLMs. They call it the "Truth Layer Crisis." That crisis is what AIR Blackbox solves. <a href="https://analyticsweek.com/truth-layer-crisis-ai-governance-intelligence-2026/" style="color:var(--accent)">Read the report</a></p>
-            </div>
-        </div>
-    </div></section>
-
-    <!-- Security Comparison -->
-    <section id="vs-security"><div class="container">
-        <div class="section-label">Not Just Security</div>
-        <h2 class="section-title">They do one thing. We do four.</h2>
-        <p class="section-desc">Arthur AI ($60M raised), Lasso Security, and Lakera Guard are AI security platforms. They filter threats. When a regulator asks for the audit trail, they have nothing.</p>
-        <div style="overflow-x:auto">
-        <table style="width:100%;border-collapse:collapse;background:var(--bg-card);border:1px solid var(--border);overflow:hidden;margin:2rem 0">
-            <thead>
-                <tr style="border-bottom:1px solid var(--border)">
-                    <th style="padding:1rem;text-align:left;font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-dim)">Capability</th>
-                    <th style="padding:1rem;text-align:center;font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-dim)">Security Players<br><span style="font-size:0.7rem;font-weight:400">(Arthur, Lasso, Lakera)</span></th>
-                    <th style="padding:1rem;text-align:center;font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--accent)">AIR Blackbox</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr style="border-bottom:1px solid var(--border)">
-                    <td style="padding:1rem;font-weight:600">Filter <span style="color:var(--text-dim);font-weight:400">- PII, injection, toxicity</span></td>
-                    <td style="padding:1rem;text-align:center;color:var(--green);font-size:1.2rem">&#x2705;</td>
-                    <td style="padding:1rem;text-align:center;color:var(--green);font-size:1.2rem">&#x2705;</td>
-                </tr>
-                <tr style="border-bottom:1px solid var(--border)">
-                    <td style="padding:1rem;font-weight:600">Verify <span style="color:var(--text-dim);font-weight:400">- tamper-evident decision traceability</span></td>
-                    <td style="padding:1rem;text-align:center;color:var(--red);font-size:1.2rem">&#x274C;</td>
-                    <td style="padding:1rem;text-align:center;color:var(--green);font-size:1.2rem">&#x2705;</td>
-                </tr>
-                <tr style="border-bottom:1px solid var(--border)">
-                    <td style="padding:1rem;font-weight:600">Stabilize <span style="color:var(--text-dim);font-weight:400">- compliance drift detection in CI/CD</span></td>
-                    <td style="padding:1rem;text-align:center;color:var(--red);font-size:1.2rem">&#x274C;</td>
-                    <td style="padding:1rem;text-align:center;color:var(--green);font-size:1.2rem">&#x2705;</td>
-                </tr>
-                <tr>
-                    <td style="padding:1rem;font-weight:600">Protect <span style="color:var(--text-dim);font-weight:400">- human oversight attestation</span></td>
-                    <td style="padding:1rem;text-align:center;color:var(--red);font-size:1.2rem">&#x274C;</td>
-                    <td style="padding:1rem;text-align:center;color:var(--green);font-size:1.2rem">&#x2705;</td>
-                </tr>
-            </tbody>
-        </table>
-        </div>
-        <div style="text-align:center;margin-top:1rem">
-            <p style="color:var(--text-secondary);font-size:0.9rem">They do one thing. We do four. They're a firewall. <strong style="color:var(--text-primary)">We're infrastructure.</strong></p>
-        </div>
-    </div></section>
-
-    <!-- Integration -->
-    <section id="integration"><div class="container">
-        <div class="section-label">Integration</div>
-        <h2 class="section-title">Change one line. That's the integration.</h2>
-        <div class="code-block">
-            <div class="code-header">
-                <div class="code-dot" style="background:#f85149"></div>
-                <div class="code-dot" style="background:#d29922"></div>
-                <div class="code-dot" style="background:#3fb950"></div>
-            </div>
-            <div class="code-body">
-<span style="color:var(--text-dim)"># Before (direct to OpenAI)</span>
-client = OpenAI(
-    api_key=<span style="color:var(--green)">"sk-..."</span>,
-    base_url=<span style="color:var(--green)">"https://api.openai.com/v1"</span>
-)
-
-<span style="color:var(--text-dim)"># After (through AIR Gateway)</span>
-client = OpenAI(
-    api_key=<span style="color:var(--green)">"sk-..."</span>,
-    base_url=<span style="color:var(--accent)">"http://localhost:8080/v1"</span>,
-    default_headers={<span style="color:var(--green)">"X-Gateway-Key"</span>: <span style="color:var(--green)">"your-gateway-key"</span>}
-)
-            </div>
-        </div>
-    </div></section>
-
-    <!-- By The Numbers -->
-    <section id="stats"><div class="container">
-        <div class="section-label">By The Numbers</div>
-        <h2 class="section-title">Lightweight. Auditable. Open.</h2>
-        <div class="stats-bar">
-            <div class="stat">
-                <div class="num" style="color:var(--accent)">6</div>
-<div class="label">Languages the scanner reads<br>(Python, notebooks, TypeScript, JavaScript, Java, Kotlin)</div>
-            </div>
-            <div class="stat">
-                <div class="num" style="color:var(--accent)">50+</div>
-                <div class="label">Automated gap analysis checks<br>(static checks on the code, plus runtime checks)</div>
-            </div>
-            <div class="stat">
-                <div class="num" style="color:var(--green)">6</div>
-                <div class="label">EU AI Act articles covered<br>(9, 10, 11, 12, 14, 15)</div>
-            </div>
-            <div class="stat">
-                <div class="num" style="color:var(--text-primary)">7</div>
-                <div class="label">Framework trust layers<br>(LangChain, CrewAI, OpenAI, Claude, ADK, AutoGen, Haystack)</div>
-            </div>
-        </div>
-    </div></section>
-
-    <!-- See It In Action -->
-    <section id="commands"><div class="container">
-        <div class="section-label">See It In Action</div>
-        <h2 class="section-title">Four commands. Full coverage.</h2>
-        <p class="section-desc">Run this on any AI project in Python, TypeScript, JavaScript, Java and Kotlin (or a folder of notebooks) and get a gap analysis report, shadow AI scan, replayable audit trail, and signed evidence package - in under 60 seconds.</p>
-        <div class="commands-grid">
-            <div class="cmd-card">
-                <div class="cmd-name">air-blackbox comply</div>
-                <div class="cmd-desc">Scans your project against 6 EU AI Act articles, GDPR and US state AI laws. Reads Python, notebooks, TypeScript, JavaScript, Java and Kotlin; equivalent code gets the same verdict in each. Flags HIGH and MEDIUM severity gaps with exact file references.</div>
-            </div>
-            <div class="cmd-card">
-                <div class="cmd-name">air-blackbox discover</div>
-                <div class="cmd-desc">Finds undeclared model calls hiding in utility functions and helpers - your shadow AI inventory.</div>
-            </div>
-            <div class="cmd-card">
-                <div class="cmd-name">air-blackbox replay</div>
-                <div class="cmd-desc">Loads any past episode from the audit chain, verifies the HMAC-SHA256 signature, and replays every step with timestamps.</div>
-            </div>
-            <div class="cmd-card">
-                <div class="cmd-name">air-blackbox export</div>
-                <div class="cmd-desc">Generates a cryptographically signed evidence package with AI-BOM, gap analysis report, and audit chain - structured for regulator review.</div>
-            </div>
-        </div>
-    </div></section>
-
-    <!-- Pricing -->
-    <section id="pricing"><div class="container">
-        <div class="section-label">Pricing</div>
-        <h2 class="section-title">Prove your AI's decisions to an auditor.</h2>
-        <p class="section-desc">Same gap analysis engine at every tier. Enterprise gets air-gapped isolation - zero data leaves your network.</p>
-
-        <!-- Social proof stats -->
-        <div style="display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;margin:2rem 0;padding:1.2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
-            <div style="text-align:center"><span style="font-size:1.4rem;font-weight:800;color:var(--green)">50+</span><div style="font-size:0.72rem;color:var(--text-dim);margin-top:0.2rem">Gap Analysis Checks</div></div>
-            <div style="text-align:center"><span style="font-size:1.4rem;font-weight:800;color:var(--yellow)">6</span><div style="font-size:0.72rem;color:var(--text-dim);margin-top:0.2rem">EU AI Act Articles</div></div>
-        </div>
-
-        <!-- Pricing cards -->
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2rem">
-            <!-- Free -->
-            <div style="background:var(--bg-card);border:1px solid var(--border);padding:2rem;position:relative">
-                <div style="font-family:var(--mono);font-size:0.75rem;color:var(--green);text-transform:uppercase;letter-spacing:2px;margin-bottom:0.5rem">Free</div>
-                <div style="font-size:2.2rem;font-weight:800;margin-bottom:0.3rem">$0</div>
-                <div style="color:var(--text-dim);font-size:0.85rem;margin-bottom:1.5rem">forever</div>
-                <div style="border-top:1px solid var(--border);padding-top:1.2rem;font-size:0.85rem;color:var(--text-secondary);line-height:2.2">
-                    <div><span style="color:var(--green)">&#x2713;</span> CLI scanner: 50+ checks (EU AI Act, GDPR, US state laws)</div>
-                    <div><span style="color:var(--green)">&#x2713;</span> AI-powered deep scan (local Ollama)</div>
-                    <div><span style="color:var(--green)">&#x2713;</span> PDF gap analysis reports (the <code>[pdf]</code> extra)</div>
-                    <div><span style="color:var(--green)">&#x2713;</span> AI-BOM generation (CycloneDX)</div>
-                    <div><span style="color:var(--green)">&#x2713;</span> HMAC-SHA256 audit chain</div>
-                    <div><span style="color:var(--green)">&#x2713;</span> All framework trust layers</div>
-                    <div style="color:var(--text-dim)"><span>&#x2197;</span> Anonymous usage ping (opt out: AIR_BLACKBOX_TELEMETRY=off)</div>
-                </div>
-                <a href="https://pypi.org/project/air-blackbox/" style="display:block;text-align:center;margin-top:1.5rem;padding:0.7rem;border:1px solid var(--border);font-weight:600;font-size:0.85rem;color:var(--text-primary);text-decoration:none">pip install air-blackbox</a>
-            </div>
-            <!-- Pro -->
-            <div style="background:var(--bg-card);border:2px solid var(--accent);padding:2rem;position:relative">
-                <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:0.5rem">Pro</div>
-                <div style="font-size:2.2rem;font-weight:800;margin-bottom:0.3rem">$299<span style="font-size:1rem;font-weight:400;color:var(--text-dim)">/mo</span></div>
-                <div style="color:var(--text-dim);font-size:0.85rem;margin-bottom:1.5rem">hosted VPS - we manage it</div>
-                <div style="border-top:1px solid var(--border);padding-top:1.2rem;font-size:0.85rem;color:var(--text-secondary);line-height:2.2">
-                    <div><span style="color:var(--green)">&#x2713;</span> Everything in Free</div>
-                    <div><span style="color:var(--accent)">&#x2605;</span> Dedicated server, set up and run by us</div>
-                    <div><span style="color:var(--accent)">&#x2605;</span> Fine-tuned compliance model on your server</div>
-                    <div><span style="color:var(--accent)">&#x2605;</span> HTTPS access for your team, behind a key</div>
-                    <div><span style="color:var(--accent)">&#x2605;</span> Jaeger trace dashboard</div>
-                    <div><span style="color:var(--accent)">&#x2605;</span> Records and traces stay on your server</div>
-                    <div><span style="color:var(--accent)">&#x2605;</span> We apply updates</div>
-                </div>
-                <a href="mailto:jason@airblackbox.ai?subject=AIR%20Blackbox%20Pro%20%E2%80%94%20setup%20call" style="display:block;text-align:center;margin-top:1.5rem;padding:0.7rem;background:var(--accent);font-weight:600;font-size:0.85rem;color:var(--bg-deep);text-decoration:none">Book a setup call &#x2192;</a>
-            </div>
-            <!-- Enterprise -->
-            <div style="background:var(--bg-card);border:1px solid var(--border);padding:2rem;position:relative">
-                <div style="font-family:var(--mono);font-size:0.75rem;color:var(--yellow);text-transform:uppercase;letter-spacing:2px;margin-bottom:0.5rem">Enterprise</div>
-                <div style="font-size:2.2rem;font-weight:800;margin-bottom:0.3rem">Custom</div>
-                <div style="color:var(--text-dim);font-size:0.85rem;margin-bottom:1.5rem">air-gapped - your infrastructure</div>
-                <div style="border-top:1px solid var(--border);padding-top:1.2rem;font-size:0.85rem;color:var(--text-secondary);line-height:2.2">
-                    <div><span style="color:var(--green)">&#x2713;</span> Everything in Pro</div>
-                    <div><span style="color:var(--yellow)">&#x1F512;</span> Air-gapped VPS - zero data leaves</div>
-                    <div><span style="color:var(--yellow)">&#x1F512;</span> On-prem / private cloud deploy</div>
-                    <div><span style="color:var(--yellow)">&#x1F512;</span> Model baked into Docker image</div>
-                    <div><span style="color:var(--yellow)">&#x1F512;</span> SOC 2 + ISO 27001:2022 mapping</div>
-                    <div><span style="color:var(--yellow)">&#x1F512;</span> Dedicated support + SLA</div>
-                    <div><span style="color:var(--yellow)">&#x1F512;</span> Custom compliance frameworks</div>
-                </div>
-                <a href="mailto:jason@airblackbox.ai?subject=AIR%20Blackbox%20Enterprise" style="display:block;text-align:center;margin-top:1.5rem;padding:0.7rem;border:1px solid var(--yellow);font-weight:600;font-size:0.85rem;color:var(--yellow);text-decoration:none">Contact Sales &#x2192;</a>
-            </div>
-        </div>
-    </div></section>
-
-    <!-- Deployment / VPS -->
-    <section id="deploy"><div class="container">
-        <div class="section-label">Deployment</div>
-        <h2 class="section-title">How it gets into your infrastructure.</h2>
-        <p class="section-desc">Free runs on your laptop. Pro and Enterprise run on dedicated servers - yours or ours.</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-top:2rem">
-            <!-- Free deploy -->
-            <div style="background:var(--bg-card);border:1px solid var(--border);padding:2rem">
-                <div style="font-family:var(--mono);font-size:0.75rem;color:var(--green);text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem">Free - Your Laptop</div>
-                <div class="terminal" style="margin:0;max-width:100%"><div class="terminal-bar"><div class="terminal-dot" style="background:#f85149"></div><div class="terminal-dot" style="background:#d29922"></div><div class="terminal-dot" style="background:#3fb950"></div></div><div class="terminal-body" style="font-size:0.78rem;white-space:pre-wrap"><span class="t-prompt">$</span> <span class="t-cmd">pip install "air-blackbox[pdf]"</span>
-<span class="t-prompt">$</span> <span class="t-cmd">air-blackbox comply --scan .</span>
-<span class="t-dim">  50+ checks: EU AI Act, GDPR, US state laws</span>
-<span class="t-prompt">$</span> <span class="t-cmd">air-blackbox export --format pdf</span>
-<span class="t-pass">  &#x2705; Report saved</span></div></div>
-                <p style="color:var(--text-secondary);font-size:0.82rem;margin-top:1rem;line-height:1.7">One pip install. The deep scan uses the fine-tuned model on a local Ollama if you have one. The CLI sends an anonymous usage ping (command and check counts, never code); <code>AIR_BLACKBOX_TELEMETRY=off</code> turns it off.</p>
-            </div>
-            <!-- Pro deploy -->
-            <div style="background:var(--bg-card);border:1px solid var(--border);padding:2rem">
-                <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem">Pro - We Manage It</div>
-                <div class="terminal" style="margin:0;max-width:100%"><div class="terminal-bar"><div class="terminal-dot" style="background:#f85149"></div><div class="terminal-dot" style="background:#d29922"></div><div class="terminal-dot" style="background:#3fb950"></div></div><div class="terminal-body" style="font-size:0.78rem;white-space:pre-wrap"><span class="t-comment"># We set up a server for your team</span>
-<span class="t-prompt">$</span> <span class="t-cmd">export AIR_GATEWAY_URL=https://your-co.airblackbox.ai</span>
-<span class="t-prompt">$</span> <span class="t-cmd">export AIR_MODEL_SERVER=https://your-co.airblackbox.ai</span>
-<span class="t-prompt">$</span> <span class="t-cmd">export AIR_GATEWAY_KEY=&lt;your team key&gt;</span>
-<span class="t-prompt">$</span> <span class="t-cmd">air-blackbox comply --scan .</span>
-<span class="t-dim">  Runtime checks + model on your server</span>
-<span class="t-pass">  &#x2705; Traces: your-co.airblackbox.ai/jaeger</span></div></div>
-                <p style="color:var(--text-secondary);font-size:0.82rem;margin-top:1rem;line-height:1.7">We set up a dedicated server with the fine-tuned compliance model, the gateway and Jaeger traces. Your team sets three variables once; then the runtime checks read the server&#x27;s records and the deep scan runs on its model. We apply updates.</p>
-            </div>
-            <!-- Enterprise deploy -->
-            <div style="background:var(--bg-card);border:1px solid var(--border);padding:2rem">
-                <div style="font-family:var(--mono);font-size:0.75rem;color:var(--yellow);text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem">Enterprise - Your Infrastructure</div>
-                <div class="terminal" style="margin:0;max-width:100%"><div class="terminal-bar"><div class="terminal-dot" style="background:#f85149"></div><div class="terminal-dot" style="background:#d29922"></div><div class="terminal-dot" style="background:#3fb950"></div></div><div class="terminal-body" style="font-size:0.78rem;white-space:pre-wrap"><span class="t-comment"># Your DevOps runs one script</span>
-<span class="t-prompt">$</span> <span class="t-cmd">bash deploy-enterprise.sh</span>
-<span class="t-dim">  &#x2192; Ollama + model baked in (no download)</span>
-<span class="t-dim">  &#x2192; Gateway + collector + Jaeger + vault</span>
-<span class="t-dim">  &#x2192; All ports bound to 127.0.0.1</span>
-<span class="t-pass">  &#x2705; Air-gapped. Zero external connections.</span></div></div>
-                <p style="color:var(--text-secondary);font-size:0.82rem;margin-top:1rem;line-height:1.7">Everything ships inside Docker - including the fine-tuned LLM. Deploy on-prem, in your VPC, or on an air-gapped server. No code or data ever leaves your network.</p>
-            </div>
-        </div>
-        <!-- Deploy stats -->
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)">
-            <div style="text-align:center">
-                <div style="font-size:1.8rem;font-weight:800;color:var(--accent)">5</div>
-                <div style="color:var(--text-secondary);font-size:0.82rem">Docker containers<br><span style="color:var(--text-dim)">gateway · ollama · collector · jaeger · vault</span></div>
-            </div>
-            <div style="text-align:center">
-                <div style="font-size:1.8rem;font-weight:800;color:var(--green)">1</div>
-                <div style="color:var(--text-secondary);font-size:0.82rem">deploy script<br><span style="color:var(--text-dim)">fresh Ubuntu VPS; run it again to update</span></div>
-            </div>
-            <div style="text-align:center">
-                <div style="font-size:1.8rem;font-weight:800;color:var(--yellow)">0</div>
-                <div style="color:var(--text-secondary);font-size:0.82rem">external connections<br><span style="color:var(--text-dim)">enterprise air-gapped mode</span></div>
-            </div>
-            <div style="text-align:center">
-                <div style="font-size:1.8rem;font-weight:800;color:var(--accent)">50+</div>
-                <div style="color:var(--text-secondary);font-size:0.82rem">gap analysis checks<br><span style="color:var(--text-dim)">same engine at every tier</span></div>
-            </div>
-        </div>
-    </div></section>
-
-    <!-- FAQ -->
-    <section id="faq"><div class="container">
-        <div class="section-label">FAQ</div>
-        <h2 class="section-title">Everything you need to know about AIR Blackbox.</h2>
-        <div style="max-width:750px;margin-top:2rem">
-            <div class="faq-item">
-                <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What is AIR Blackbox?</div>
-                <div class="faq-a">AIR Blackbox is an open-source EU AI Act compliance scanner for AI agents written in Python, TypeScript, JavaScript, Java and Kotlin (Jupyter notebooks too). It runs 50+ automated checks: about 40 across 6 EU AI Act articles (9, 10, 11, 12, 14, 15) and the rest for GDPR and US state AI laws, plus bias/fairness scanning to identify compliance gaps in your source code and runtime configuration. It does not certify or guarantee compliance. v1.12.0 adds the A2A Transaction Layer for signed, tamper-evident agent-to-agent compliance auditing with bilateral proof, ML-DSA-65 (FIPS 204) quantum-safe digital signatures, self-verifying <code>.air-evidence</code> bundles, and trust layers for 7 frameworks: LangChain, CrewAI, OpenAI Agents SDK, Google ADK, Claude Agent SDK, AutoGen, and Haystack. Install with <code>pip install air-blackbox</code> and scan with <code>air-blackbox comply --scan . -v</code>. The entire tool runs locally.</div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What EU AI Act articles does it check?</div>
-                <div class="faq-a">AIR Blackbox checks 6 articles: Article 9 (Risk Management), Article 10 (Data Governance), Article 11 (Technical Documentation), Article 12 (Record-Keeping), Article 14 (Human Oversight), and Article 15 (Accuracy &amp; Security). Each check is classified as static (verifiable from source code) or runtime (requires gateway/trust layer).</div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How does two-tier scoring work?</div>
-                <div class="faq-a">Two-tier scoring separates the checks into two categories: static checks analyze code patterns, documentation, and configuration that can be verified from source code alone, and runtime checks need a running gateway or trust layer to verify. This gives teams a realistic compliance score even without the full gateway deployed -- you can pass all static checks immediately and work toward runtime compliance incrementally.</div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">When is the EU AI Act deadline?</div>
-                <div class="faq-a">The Digital Omnibus on AI, Regulation (EU) 2026/1744, has been in force since July 27, 2026. It defers high-risk obligations for standalone Annex III systems, which include employment and recruiting AI, to December 2, 2027, and for AI embedded in regulated products under Annex I to August 2, 2028. Article 50 transparency obligations were not postponed and have applied since August 2, 2026. Prohibited AI practices have been enforced since February 2, 2025, and GPAI obligations since August 2, 2025. Penalties reach 15 million euros or 3% of global annual turnover for high-risk obligations, and 35 million euros or 7% for prohibited practices.</div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What frameworks does AIR Blackbox support?</div>
-                <div class="faq-a">AIR Blackbox has trust layer integrations for 7 frameworks: LangChain, CrewAI, OpenAI Agents SDK, Google ADK, Claude Agent SDK, AutoGen, and Haystack - plus a standalone air-openai-trust SDK. 4 PyPI packages: air-blackbox, air-trust, air-openai-trust, and air-blackbox-mcp. The compliance scanner works on any AI code in Python, TypeScript, JavaScript, Java or Kotlin (and Jupyter notebooks) regardless of framework, with the same verdict for equivalent code in each. There's also an MCP server for Claude Desktop and Cursor integration.</div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How does it compare to Credo AI, Holistic AI, or OneTrust?</div>
-                <div class="faq-a">Enterprise AI governance platforms typically cost $50,000+/year and require sending code to their cloud. AIR Blackbox is free, open source (Apache 2.0), and runs 100% locally. It focuses specifically on EU AI Act technical requirements for AI agents, in Python, TypeScript, JavaScript, Java and Kotlin. The developer experience is fundamentally different: <code>pip install</code> and scan in 10 seconds, versus weeks of procurement and enterprise deployment.</div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is AIR Blackbox free?</div>
-                <div class="faq-a">The core scanner and all PyPI packages are 100% free and open source under the Apache 2.0 license. For teams that need managed infrastructure, we offer a Pro tier ($299/mo managed VPS) and an Enterprise tier (custom pricing, air-gapped deployment) with the same gap analysis engine plus dedicated infrastructure, fine-tuned models, and support.</div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What is the HMAC-SHA256 audit chain?</div>
-                <div class="faq-a">Every AI action logged through the AIR gateway or trust layers is written as a tamper-evident <code>.air.json</code> record. Each record is linked to the previous one via HMAC-SHA256 cryptographic hashes - creating a blockchain-style chain without the blockchain. If anyone modifies a record after the fact, the hash chain breaks and the tampering is detectable.</div>
-            </div>
-        </div>
-    </div></section>
-
-    <!-- CTA -->
-    <section style="text-align:center; padding:5rem 0"><div class="container">
-        <h2 class="section-title">The high-risk deadline moved. The preparation did not.</h2>
-        <p style="color:var(--text-secondary); margin-bottom:2rem">50+ gap analysis checks. 6 EU AI Act articles, GDPR and US state laws. ML-DSA-65 signing. Self-verifying evidence bundles. 7 framework trust layers. GDPR + bias scanning. One pip install. Find out where your AI agents stand today, whatever language they are written in.</p>
-        <div class="install" onclick="navigator.clipboard.writeText('pip install air-blackbox').then(()=>this.textContent='Copied!')" style="font-family:var(--mono);background:var(--bg-card);border:1px solid var(--border);padding:0.8rem 1.5rem;font-size:1rem;display:inline-block;margin-bottom:1.5rem;color:var(--green);cursor:pointer">pip install air-blackbox</div>
-        <div class="hero-links" style="margin-top:1.5rem">
-            <a href="https://github.com/airblackbox/airblackbox" class="btn-primary">Star on GitHub</a>
-            <a href="https://pypi.org/project/air-blackbox/" class="btn-secondary">View on PyPI</a>
-        </div>
-        <p style="color:var(--text-dim);font-size:0.72rem;margin-top:2rem">AIR Blackbox identifies potential compliance gaps. It does not certify or guarantee regulatory compliance. <a href="/terms.html" style="color:var(--text-dim)">Terms of Service</a></p>
-    </div></section>
-
-    <!-- Footer -->
-    <footer><div class="container">
-        <div class="footer-grid">
-            <div class="footer-col">
-                <div class="logo" style="margin-bottom:0.8rem;letter-spacing:-0.02em"><svg width="24" height="24" viewBox="0 0 96 96" fill="none" style="vertical-align:-5px;margin-right:9px"><path d="M48 8 L82.6 28 L82.6 68 L48 88 L13.4 68 L13.4 28 Z" stroke="#201e1d" stroke-width="9"/><circle cx="48" cy="48" r="11" fill="#201e1d"/></svg>airblackbox</div>
-                <p style="color:var(--text-dim); font-size:0.85rem;">EU AI Act gap analysis scanner.<br>Identifies gaps. Does not certify.<br>Open source. Apache 2.0.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Product</h4>
-                <a href="https://github.com/airblackbox/airblackbox">Main Repo</a>
-                <a href="https://pypi.org/project/air-blackbox/">PyPI Package</a>
-                <a href="https://github.com/airblackbox/airblackbox/blob/main/docs/quickstart.html">Quickstart</a>
-            </div>
-            <div class="footer-col">
-                <h4>Ecosystem</h4>
-                <a href="https://github.com/airblackbox/VaultMind">VaultMind</a>
-                <a href="https://github.com/airblackbox/air-blackbox-mcp">MCP Server</a>
-                <a href="https://github.com/airblackbox">GitHub Org</a>
-                <a href="https://sourcingnav.com">SourcingNav</a>
-            </div>
-            <div class="footer-col">
-                <h4>Community</h4>
-                <a href="https://github.com/airblackbox/airblackbox/discussions">Discussions</a>
-                <a href="https://github.com/airblackbox/airblackbox/issues">Issues</a>
-                <a href="https://github.com/airblackbox/airblackbox/blob/main/CONTRIBUTING.md">Contribute</a>
-                <a href="mailto:jason@airblackbox.ai" style="margin-top:0.5rem">jason@airblackbox.ai</a>
-                <a href="/terms.html" style="margin-top:0.5rem">Terms of Service</a>
-            </div>
-        </div>
-        <div class="footer-bottom">&#xA9; 2026 AIR Blackbox. Open-source AI governance. Built on OpenTelemetry.</div>
-    </div></footer>
+<style>
+.seal{position:fixed;inset:auto 0 0;z-index:30;height:60px;background:#fffffff7;color:var(--ink);display:flex;align-items:center;gap:clamp(12px,2vw,30px);padding:0 var(--gut);border-top:1px solid #0b1f3a26;transition:background-color .4s}.seal.caution{background:#ffc24afa}.seal ol{position:relative;display:flex}.seal ol::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--ink);opacity:.3}.seal li a{display:grid;place-items:center;width:clamp(12px,2.7vw,38px);height:44px}.seal li i{width:7px;height:7px;border-radius:50%;background:var(--ink);transition:scale .4s var(--ease),translate .8s var(--ease)}.seal li a:hover i{scale:1.8}.seal .x i{translate:0 calc((var(--o) - .5)*26px)}
+#mini{position:absolute;left:0;top:50%;width:26px;height:26px;margin:-13px;background:var(--sky);clip-path:polygon(0 38%,62% 38%,38% 0,52% 0,86% 38%,100% 50%,86% 62%,52% 100%,38% 100%,62% 62%,0 62%,8% 50%);will-change:transform}.caution #mini{background:var(--ink)}
+.seal p{font-weight:700;font-size:.95rem;margin-right:auto;line-height:1.3}.seal p span{font-weight:400;margin-left:12px}.seal button{border:0;border-radius:4px;background:var(--ink);color:#fff;min-height:44px;padding:0 20px;font-weight:700;cursor:pointer;transition:background .4s,color .4s,translate .4s var(--ease)}.seal button:hover{background:#a9cdf4;color:var(--ink);translate:0 -3px}
+@media(max-width:900px){.seal p span{display:none}.seal p{font-size:.86rem}.seal button{padding:0 15px}}
+</style>
+<aside class="seal" id="seal" aria-label="Page seal" data-live><ol id="ticks"><li id="mini" aria-hidden="true" role="presentation"></li></ol><p id="state" role="status">Sealing</p><button id="toggle">Alter</button></aside>
 
 <script src="/verify-engine.js"></script>
 <script>
-/* The hero panel runs the real verifier from /verify-engine.js against a real
-   signed bundle. Results are revealed on a stagger for legibility, but every
-   line is the genuine output of the same checks /verify runs - nothing here is
-   a scripted animation of a result we decided in advance. */
-(function(){
-  "use strict";
-  var body=document.getElementById("hvBody"), dot=document.getElementById("hvDot"),
-      title=document.getElementById("hvTitle"), foot=document.getElementById("hvFoot"),
-      panel=document.getElementById("hv");
-  if(!body||typeof verify!=="function") return;
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], enc = new TextEncoder();
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches, secs = $$('main section'), edits = $$('[data-edit]'), mini = $('#mini'); mini.remove();
+let stage = null, tornFrom = -1, base = null, seq = 0, seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const path = h => [...h].map((c, i) => `${i ? 'L' : 'M'}${i} ${15 - parseInt(c, 16)}`).join('');
 
-  function esc(s){ return String(s).replace(/[&<>]/g, function(c){
-    return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); }
+/* 1. The page chain. Each section's words are hashed together with the seal before it. */
+const words = s => { const c = s.cloneNode(true); c.querySelectorAll('[data-live],style,script').forEach(e => e.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); };
+const keyP = crypto.subtle.importKey('raw', enc.encode('airblackbox.ai public demo key'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+async function sealAll() { const key = await keyP, out = []; let prev = 'genesis'; for (const t of secs.map(words)) { const b = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(prev + '\n' + t))); out.push(prev = [...b].map(x => x.toString(16).padStart(2, '0')).join('')); } return out; }
+secs.forEach((s, i) => {
+  if (i < secs.length - 1) { const t = document.createElement('div'); t.className = 'trace'; t.dataset.live = ''; t.innerHTML = '<svg viewBox="0 0 63 15" preserveAspectRatio="none" aria-hidden="true"><path class="rec"/><path class="new"/></svg><p></p>'; s.append(t); }
+  const li = document.createElement('li'); li.style.setProperty('--o', rnd()); li.innerHTML = `<a href="#${s.id}" aria-label="Record ${i + 1}: ${s.dataset.name}"><i></i></a>`; $('#ticks').append(li);
+}); $('#ticks').append(mini);
+function paint(now) {
+  const n = secs.length, at = now.findIndex((h, i) => h !== base[i]), broken = at >= 0; tornFrom = at; $('#seal').classList.toggle('caution', broken);
+  secs.forEach((s, i) => { const bad = broken && i >= at; s.classList.toggle('torn', bad); $('#ticks').children[i].classList.toggle('x', bad);
+    const t = s.querySelector('.trace'); if (t) { t.querySelector('.rec').setAttribute('d', path(base[i])); t.querySelector('.new').setAttribute('d', path(now[i])); t.querySelector('p').textContent = bad ? `Record ${i + 1} doesn’t match its seal` : `Record ${i + 1} of ${n}, sealed ${now[i].slice(0, 8)}`; } });
+  $('#state').innerHTML = broken ? `${n - at} seal${n - at > 1 ? 's' : ''} broken<span>Record ${at + 1} was altered. Edit any headline to try another.</span>` : `Page intact<span>${n} records, sealed in your browser</span>`;
+  $('#toggle').textContent = broken || document.body.dataset.editing ? 'Restore' : 'Alter'; $('#alter').textContent = broken ? 'Restore the page' : 'Alter one word';
+  $('#fstate').textContent = broken ? 'This page was altered.' : 'This page is intact.'; $('#hash').textContent = now[n - 1]; $('#full path').setAttribute('d', path(now[n - 1])); stage?.burst(broken ? 1 : 0, Math.max(0, at));
+}
+const check = async () => { const my = ++seq, now = await sealAll(); if (my === seq) paint(now); };
+const original = edits.map(e => e.innerHTML);
+const editing = on => { document.body.dataset.editing = on ? '1' : ''; edits.forEach(e => { if (on) { e.contentEditable = 'plaintext-only'; if (e.contentEditable !== 'plaintext-only') e.contentEditable = 'true'; e.spellcheck = false; } else e.removeAttribute('contenteditable'); }); };
+const flip = () => { if (tornFrom >= 0 || document.body.dataset.editing) { edits.forEach((e, i) => { if (e.innerHTML !== original[i]) e.innerHTML = original[i]; }); editing(false); } else { edits[0].textContent = 'Just trust our\u00a0logs.'; editing(true); } check(); };
+$('#toggle').onclick = flip; $('#alter').onclick = flip;
+edits.forEach(e => { e.addEventListener('input', check); e.addEventListener('keydown', k => { if (k.key === 'Enter') { k.preventDefault(); e.blur(); } }); });
 
-  function paint(R, label){
-    body.innerHTML="";
-    var d=0;
-    R.checks.forEach(function(c){
-      var row=document.createElement("div");
-      row.className="hv-row"; row.style.animationDelay=d+"ms"; d+=110;
-      row.innerHTML='<span class="hv-mark '+c.mark+'">'+
-        (c.mark==="ok"?"&#10003;":c.mark==="warn"?"!":"&#10007;")+
-        '</span><span class="hv-t">'+esc(c.t)+'</span>';
-      body.appendChild(row);
-    });
-    var v=document.createElement("div");
-    v.className="hv-verdict "+R.level; v.style.animationDelay=d+"ms";
-    /* R.unchecked means a signature check could not RUN in this browser. That is
-       neither a pass nor a failure, and must never render as "VERIFIED". */
-    v.textContent = R.level==="bad" ? "TAMPERED - do not rely on this file"
-                  : R.unchecked     ? "COULD NOT VERIFY IN THIS BROWSER"
-                  : R.level==="warn" ? "VERIFIED, with things to ask about"
-                  : "VERIFIED - unaltered since signing";
-    body.appendChild(v);
-    var s=document.createElement("div");
-    s.className="hv-sub"; s.style.animationDelay=(d+110)+"ms";
-    s.textContent = R.unchecked
-      ? "This browser cannot run Ed25519 checks, so nothing here is established either way. "
-        + "Try a current Chrome, Edge, Firefox or Safari - or run air-evidence verify."
-      : label;
-    body.appendChild(s);
-    dot.className="hv-dot "+(R.unchecked ? "warn" : R.level);
-    title.textContent = R.level==="bad" ? "Verification failed"
-                      : R.unchecked ? "Verification could not run"
-                      : "Verification complete";
-    foot.innerHTML='Checked in <strong>your</strong> browser - nothing uploaded. '+
-      '<a href="/verify">Check your own file &#8594;</a>';
-  }
+/* 2. Scroll: which section are we in, where is the plane, which pose is the camera in */
+let marks = [], tops = [], tx = [];
+const measure = () => { const y = scrollY, mid = e => { const b = e.getBoundingClientRect(); return b.top + y + b.height / 2; }; marks = [mid($('#start')), ...$$('[data-pose]').map(mid)]; tops = secs.map(s => s.getBoundingClientRect().top + y); tx = [...$('#ticks').querySelectorAll('a')].map(a => a.offsetLeft + a.offsetWidth / 2); onScroll(); };
+function onScroll() {
+  const c = scrollY + innerHeight / 2; let p = 0; for (let i = 0; i < marks.length - 1; i++) if (c > marks[i]) p = i + Math.min(1, (c - marks[i]) / (marks[i + 1] - marks[i])); stage?.pose(p);
+  let a = 0; tops.forEach((t, i) => { if (t <= c) a = i; }); const end = tops[a + 1] ?? document.documentElement.scrollHeight, k = Math.min(1, Math.max(0, (c - tops[a]) / (end - tops[a]))), f = a === 0 && scrollY < 4 ? 0 : k; if (tx.length) mini.style.transform = `translateX(${tx[a] + ((tx[a + 1] ?? tx[a]) - tx[a]) * f}px)`;
+  $$('#ticks a').forEach((l, i) => i === a ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+}
+addEventListener('scroll', onScroll, { passive: true });
 
-  function fail(msg){
-    body.innerHTML='<div class="hv-boot">'+esc(msg)+'</div>';
-    dot.className="hv-dot"; title.textContent="Evidence verification";
-    foot.innerHTML='<a href="/verify">Open the full verifier &#8594;</a>';
-  }
+/* 3. The real verifier, on the real sample file */
+const ICON = { ok: '<path d="M4 14l6 6L22 6"/>', warn: '<path d="M13 3v13M13 20v3"/>', bad: '<path d="M5 5l16 16M21 5L5 21"/>' };
+let sample = null, forged = false, asked = 0;
+async function show(buf, fact) {
+  const my = ++asked; let R; try { R = await verify(buf, ''); } catch (e) { R = { level: 'bad', checks: [{ mark: 'bad', t: 'This file could not be read', d: String(e.message || e) }] }; }
+  if (my !== asked) return; // a newer file was chosen while this one was being checked
+  $('#bench').classList.toggle('bad', R.level === 'bad'); $('#verdict').textContent = R.level === 'bad' ? 'Tampered' : R.unchecked ? 'Unknown' : 'Verified';
+  const notes = R.checks.filter(c => c.mark === 'warn').length; $('#fact').textContent = fact + (R.level === 'bad' ? '' : R.unchecked ? ' Your browser can’t run the signature check, so this proves nothing either way.' : notes ? ` It also names ${notes} thing${notes > 1 ? 's' : ''} this file can’t prove.` : '');
+  $('#checks').replaceChildren(...R.checks.map((c, i) => { const li = document.createElement('li'); li.className = c.mark; li.style.setProperty('--i', i); li.innerHTML = `<svg viewBox="0 0 26 26" fill="none" stroke="${c.mark === 'ok' ? '#1d5fae' : '#8a5200'}" stroke-width="4" role="img" aria-label="${{ ok: 'Pass', warn: 'Note', bad: 'Fail' }[c.mark]}">${ICON[c.mark]}</svg>`; const s = document.createElement('strong'), d = document.createElement('small'); s.textContent = c.t; d.textContent = c.d.replace(/\s*—\s*/g, ', ').replace('paste it below', 'compare it on the full verifier'); li.append(s, d); return li; })); 
+}
+// Rebuild the archive with one score changed, the way someone covering their tracks would.
+async function forge(buf) {
+  const parts = []; for (const e of await readZip(buf)) { let d = await readMember(buf, e); if (e.name === 'records/actions.jsonl') d = enc.encode(new TextDecoder().decode(d).replace('candidate=Tobias Lund; score=0.42', 'candidate=Tobias Lund; score=0.92')); parts.push([enc.encode(e.name), d]); }
+  const out = [], dir = []; let off = 0; const head = (sig, n, d, extra) => { const L = extra === undefined, v = new DataView(new ArrayBuffer(L ? 30 : 46)), o = L ? 0 : 2; v.setUint32(0, sig, true); v.setUint16(4, 20, true); if (!L) v.setUint16(6, 20, true); v.setUint32(18 + o, d.length, true); v.setUint32(22 + o, d.length, true); v.setUint16(26 + o, n.length, true); if (!L) v.setUint32(42, extra, true); return new Uint8Array(v.buffer); };
+  for (const [n, d] of parts) { dir.push(head(0x02014b50, n, d, off), n); const h = head(0x04034b50, n, d); out.push(h, n, d); off += h.length + n.length + d.length; }
+  const dl = dir.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, parts.length, true); e.setUint16(10, parts.length, true); e.setUint32(12, dl, true); e.setUint32(16, off, true);
+  return new Blob([...out, ...dir, new Uint8Array(e.buffer)]).arrayBuffer();
+}
+$('#forge').onclick = async () => {
+  if (!sample) return; const was = forged; forged = !was; $('#forge').textContent = forged ? 'Put it back' : 'Change one digit';
+  await show(forged ? await forge(sample) : sample, forged ? 'We changed Tobias Lund’s score from 0.42 to 0.92, then saved the file. One digit was enough.' : 'Ten decisions, unaltered since they were signed.');
+};
+const own = async f => { if (f) { asked++; forged = false; $('#forge').textContent = 'Change one digit'; await show(await f.arrayBuffer(), 'Your file, checked on this device.'); } };
+$('#file').onchange = e => own(e.target.files[0]); const bench = $('#bench');
+for (const k of ['dragover', 'dragleave', 'drop']) bench.addEventListener(k, e => { e.preventDefault(); bench.classList.toggle('over', k === 'dragover'); if (k === 'drop') own(e.dataTransfer.files[0]); });
+fetch('/demo/sample.air-evidence').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { sample = b; if (!asked) return show(sample, 'Ten decisions, unaltered since they were signed.'); }).catch(() => { if (asked) return; $('#verdict').textContent = 'Verify'; $('#fact').textContent = 'The sample didn’t load. You can still check your own file.'; });
 
-  async function run(buf, label){
-    body.innerHTML='<div class="hv-boot">Running checks&hellip;</div>';
-    dot.className="hv-dot"; title.textContent="Verifying&hellip;";
-    try{ paint(await verify(buf, ""), label); }
-    catch(e){ fail("Could not check this file: "+(e && e.message ? e.message : e)); }
-  }
+/* 4. The runway: 25 rows of 18 lights, in perspective. The departures board counts its own days. */
+{ let o = '<defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#101f38" stop-opacity="0"/><stop offset=".25" stop-color="#101f38"/><stop offset="1" stop-color="#14264a"/></linearGradient><radialGradient id="hz" cx=".5" cy=".5" r=".5"><stop stop-color="#2c5488" stop-opacity=".75"/><stop offset="1" stop-color="#2c5488" stop-opacity="0"/></radialGradient></defs><ellipse cx="700" cy="70" rx="640" ry="62" fill="url(#hz)"/><path d="M672 72H728L1290 640H110Z" fill="url(#rg)"/>'; const W = 1400, Y0 = 72, n = [];
+  for (let r = 0; r < 25; r++) { const z = 1 + r * r * .042 + r * .30, y = Y0 + 545 / z, s = 1 / z; for (let c = 0; c < 18; c++) { const u = (c - 8.5) / 8.5, x = W / 2 + u * 660 * s; n.push([x, y, Math.max(1.1, 6.4 * s), r]); } }
+  o += n.map(([x, y, q, r], i) => { const c = i < 93 ? '#ffc24a' : '#eaf3ff'; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${q.toFixed(2)}" fill="${c}" stroke="${c}" stroke-opacity=".22" stroke-width="${(q * 1.5).toFixed(1)}" style="--r:${24 - r}"/>`; }).join(''); $('#runway').setAttribute('viewBox', '0 0 1400 640'); $('#runway').innerHTML = o; }
+$$('#board li').forEach((l, i) => { l.style.setProperty('--i', i); const b = l.querySelector('b'); if (b.textContent) return; const d = Math.ceil((new Date(l.querySelector('time').dateTime + 'T00:00') - new Date()) / 864e5); b.textContent = d <= 0 ? 'In force' : d === 1 ? 'Tomorrow' : `In ${d.toLocaleString('en-US')} days`; if (d > 0 && d < 60) l.classList.add('soon'); });
+if (!still) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { $('#board').classList.add('go'); o.disconnect(); } }, { threshold: .25 }).observe($('#board'));
 
-  /* Visitors can drop their own bundle straight onto the hero. */
-  ["dragenter","dragover"].forEach(function(ev){
-    panel.addEventListener(ev, function(e){ e.preventDefault(); panel.classList.add("over"); }); });
-  ["dragleave","drop"].forEach(function(ev){
-    panel.addEventListener(ev, function(e){ e.preventDefault(); panel.classList.remove("over"); }); });
-  panel.addEventListener("drop", async function(e){
-    var f=e.dataTransfer && e.dataTransfer.files[0];
-    if(f) run(await f.arrayBuffer(), "Your file, checked locally. Nothing left this browser.");
-  });
+/* 5. Small things */
+$('#pip').onclick = async () => { try { await navigator.clipboard.writeText('pip install air-blackbox'); $('#copied').textContent = 'Copied'; } catch { $('#copied').textContent = 'Copy didn’t work here. Type: pip install air-blackbox'; } setTimeout(() => $('#copied').textContent = 'Tap to copy', 2600); };
+const sheet = $('#sheet'); $('#open').onclick = () => sheet.showModal(); $('#close').onclick = () => sheet.close(); sheet.querySelector('[data-close]').onclick = () => sheet.close();
 
-  fetch("/demo/sample.air-evidence").then(function(r){
-    if(!r.ok) throw new Error("HTTP "+r.status);
-    return r.arrayBuffer();
-  }).then(function(buf){
-    run(buf, "Sample bundle: 10 decisions about fictional candidates, one deliberately left without a human reviewer so a real finding is visible. Drop your own file here to check it.");
-  }).catch(function(){
-    fail("Drop an .air-evidence file here to verify it in your browser.");
-  });
-})();
+sealAll().then(h => { base = h; paint(h); });
+new ResizeObserver(measure).observe(document.body); document.fonts.ready.then(measure);
+const boot = () => import('/home/stage.js').then(async m => { await document.fonts.load('700 40px B612'); stage = window.__stage = m.start($('#gl'), { still, onReady: () => $('#gl').classList.add('on') }); measure(); if (tornFrom >= 0) stage.burst(1, tornFrom); }).catch(e => { console.warn('3D off:', e.message); $('#flight').classList.add('nogl'); $('.track').style.background = 'none'; });
+requestAnimationFrame(() => setTimeout(boot, 60));
+}
 </script>
 </body>
 </html>

@@ -47,6 +47,10 @@ def launch_chromium(p):
     return p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
 
 
+# The homepage says "Checking" until the real verifier has returned.
+HERO_READY = "() => ['Verified','Tampered','Unknown'].includes(document.querySelector('#verdict').textContent)"
+
+
 def main():
     httpd = serve(); base = f"http://127.0.0.1:{PORT}"; failures = []
     with sync_playwright() as p:
@@ -56,9 +60,9 @@ def main():
         pg = b.new_page()
         pg.add_init_script(NO_ED25519)
         pg.goto(f"{base}/index.html")
-        pg.wait_for_selector(".hv-verdict", timeout=20000)
-        verdict = pg.inner_text(".hv-verdict").strip()
-        rows = pg.eval_on_selector_all(".hv-row", "e=>e.map(x=>x.innerText.replace(/\\s+/g,' ').trim())")
+        pg.wait_for_function(HERO_READY, timeout=20000)
+        verdict = pg.text_content("#verdict").strip()
+        rows = pg.eval_on_selector_all("#checks li", "e=>e.map(x=>x.innerText.replace(/\\s+/g,' ').trim())")
         print("\n[A] no-Ed25519 browser")
         print(f"    verdict: {verdict}")
         for r in rows: print(f"    {r}")
@@ -89,21 +93,23 @@ def main():
         pg.route("**/demo/sample.air-evidence", lambda r: r.abort())
         pg.goto(f"{base}/index.html")
         time.sleep(2.5)
-        body = pg.inner_text("#hvBody").strip()
-        foot_html = pg.inner_html("#hvFoot")
+        body = pg.inner_text("#bench").strip()
+        can_check = pg.evaluate("() => !!document.querySelector('#bench #file') && !!document.querySelector('a[href=\"/verify\"]')")
         print(f"\n[B] sample fetch blocked -> body: {body[:90]!r}")
         if not body:
             failures.append("[B] panel left empty when the sample could not be fetched")
         if "undefined" in body.lower() or "[object" in body.lower():
             failures.append(f"[B] leaked a raw JS value: {body[:80]}")
-        if '/verify' not in foot_html:
-            failures.append(f"[B] no route to the verifier after fetch failure: {foot_html[:80]}")
+        if "verified" in body.lower():
+            failures.append(f"[B] claims a verdict with no file loaded: {body[:80]}")
+        if not can_check:
+            failures.append("[B] no way to check a file after the sample failed to load")
         pg.close()
 
         # --- C. garbage file dropped -> refuses, does not crash ---
         pg = b.new_page()
         pg.goto(f"{base}/index.html")
-        pg.wait_for_selector(".hv-verdict", timeout=20000)
+        pg.wait_for_function(HERO_READY, timeout=20000)
         res = pg.evaluate("""async () => {
             const buf = new TextEncoder().encode("this is definitely not a zip file").buffer;
             try { const R = await verify(buf, ""); return {level: R.level, first: R.checks[0] && R.checks[0].t}; }
@@ -119,10 +125,10 @@ def main():
         # --- D. mobile layout: no horizontal overflow, panel visible ---
         pg = b.new_page(viewport={'width': 375, 'height': 812})
         pg.goto(f"{base}/index.html")
-        pg.wait_for_selector(".hv-verdict", timeout=20000)
+        pg.wait_for_function(HERO_READY, timeout=20000)
         ov = pg.evaluate("() => ({doc: document.documentElement.scrollWidth, win: window.innerWidth})")
-        vis = pg.is_visible("#hv")
-        h1 = pg.evaluate("() => { const e=document.querySelector('.hero-copy h1'); const r=e.getBoundingClientRect(); return {right: Math.round(r.right), w: window.innerWidth}; }")
+        vis = pg.is_visible("#bench")
+        h1 = pg.evaluate("() => { const e=document.querySelector('.hero h1'); const r=e.getBoundingClientRect(); return {right: Math.round(r.right), w: window.innerWidth}; }")
         print(f"\n[D] mobile 375px -> scrollWidth {ov['doc']} vs viewport {ov['win']}, panel visible={vis}, h1 right={h1['right']}")
         if ov['doc'] > ov['win'] + 1:
             failures.append(f"[D] horizontal overflow on mobile: {ov['doc']}px > {ov['win']}px")
