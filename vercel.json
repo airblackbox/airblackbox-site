@@ -126,6 +126,10 @@
       "destination": "/terms.html"
     },
     {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
       "source": "/blog",
       "destination": "/blog/index.html"
     },

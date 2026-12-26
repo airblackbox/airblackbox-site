@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy | AIR Blackbox</title>
-    <meta name="description" content="Privacy policy for AIR Blackbox. Open-source EU AI Act compliance scanner. No data collection, no tracking, no analytics.">
+    <meta name="description" content="Privacy policy for AIR Blackbox. Open-source EU AI Act compliance scanner. What the scanner, website and API send and store, and how to turn the usage ping off.">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="canonical" href="https://airblackbox.ai/privacy">
     <style>
@@ -154,43 +154,60 @@
     <div class="container">
         <header>
             <h1>Privacy Policy</h1>
-            <p class="last-updated">Last updated: April 8, 2026</p>
+            <p class="last-updated">Last updated: December 26, 2026</p>
         </header>
 
         <main>
             <h2>Overview</h2>
             <p>AIR Blackbox is an open-source EU AI Act compliance scanner for Python AI agents. This privacy policy explains what data we collect, how we process it, and what safeguards we have in place.</p>
 
-            <p><strong>TL;DR: We don't collect any data. No tracking, no analytics, no cookies.</strong></p>
+            <p><strong>In short: the command line scanner never sends your code. It sends an anonymous usage ping, which you can turn off. The web scanner sends the code you paste to our server to check it, and does not keep it. We don't use cookies or ads.</strong></p>
 
-            <h2>What Data We Collect</h2>
-            <p>AIR Blackbox does not collect, store, or transmit any personal data about you or your code.</p>
+            <h2>What We Collect</h2>
 
-            <h3>Scanner (pip install air-blackbox)</h3>
-            <p>The open-source scanner runs entirely on your machine. Your code is never sent to our servers:</p>
+            <h3>Command line scanner (pip install air-blackbox)</h3>
+            <p>Scans run entirely on your machine. Some commands, such as <code>comply</code>, <code>replay</code>, <code>export</code> and <code>demo</code>, send us an anonymous usage ping containing:</p>
             <ul>
-                <li>No telemetry is sent</li>
-                <li>No diagnostics are collected</li>
-                <li>No usage data is tracked</li>
-                <li>Your code stays on your machine</li>
+                <li>A random installation ID, created on your machine and saved in <code>~/.air-blackbox/telemetry.json</code></li>
+                <li>The command name</li>
+                <li>The number of files scanned, and how many checks passed, warned or failed</li>
+                <li>Your Python version, operating system, system version and processor type</li>
+                <li>The air-blackbox version</li>
+            </ul>
+            <p>The ping never contains your code, file paths or project names. It is not sent from CI systems.</p>
+            <p><strong>To turn it off</strong>, set <code>AIR_BLACKBOX_TELEMETRY=off</code> in your environment.</p>
+
+            <h3>Web scanner (airblackbox.ai/console/scan)</h3>
+            <ul>
+                <li>Code you paste or upload is sent to our server, checked there, and not stored after the scan</li>
+                <li>To count free scans, we store your IP address with a monthly scan count for up to 45 days</li>
+                <li>If you enter an API key, it is saved in your own browser so you don't have to type it again</li>
+            </ul>
+            <p>If your code must not leave your machine, use the command line scanner instead.</p>
+
+            <h3>AI text detector (airblackbox.ai/shadow-ai)</h3>
+            <p>Text you submit is sent to our server, checked there, and not stored. Free checks are counted by IP address in the same way as the web scanner.</p>
+
+            <h3>Evidence file verifier (airblackbox.ai/verify)</h3>
+            <p>Files you check are opened in your browser and are not uploaded.</p>
+
+            <h3>API keys, attestations and payments</h3>
+            <ul>
+                <li>If you ask for an API key, we store your email address, a scrambled (hashed) copy of the key, and your usage counts</li>
+                <li>If you publish an attestation, it is stored for two years and anyone with its ID can view it</li>
+                <li>Payments are handled by Stripe. Emails about Pro accounts are sent through Resend</li>
             </ul>
 
-            <h3>Browser Scanner (airblackbox.ai/scan)</h3>
-            <p>The browser-based scanner runs in your browser using WebAssembly (WASM). Your code is analyzed locally:</p>
-            <ul>
-                <li>No code is uploaded to our servers</li>
-                <li>No tracking pixels or analytics</li>
-                <li>No cookies are set</li>
-                <li>Analysis happens entirely in your browser</li>
-            </ul>
+            <h3>Website</h3>
+            <p>This site is hosted by Vercel, which receives your IP address in order to deliver pages. Many of our pages load fonts from Google, which also receives your IP address when that happens. Two pages, the compliance mapping and the format specification, use Vercel Web Analytics to count visits. It does not use cookies.</p>
 
             <h2>What We Don't Do</h2>
             <ul>
                 <li>We don't use cookies</li>
-                <li>We don't use third-party analytics (no Google Analytics, Mixpanel, Segment, etc.)</li>
+                <li>We don't use Google Analytics, Mixpanel, Segment or similar tracking services</li>
                 <li>We don't embed tracking pixels</li>
                 <li>We don't use advertising networks</li>
-                <li>We don't sell or share your data</li>
+                <li>We don't sell your data</li>
                 <li>We don't require an account to use the scanner</li>
             </ul>
 
