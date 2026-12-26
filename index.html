@@ -128,7 +128,7 @@ h2,.l1,.l2{transition:translate .9s var(--ease)}.torn h2{translate:1.1vw 0}
    "name": "Does my code or data leave my machine?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Scanning runs locally and never sends your code anywhere. The command line tool sends an anonymous usage ping with command and check counts. Set AIR_BLACKBOX_TELEMETRY=off to stop it."
+    "text": "Not with the command line scanner. It runs on your machine and never sends your code anywhere. It does send an anonymous usage ping with command and check counts. Set AIR_BLACKBOX_TELEMETRY=off to stop it. The web scanner is different: it sends the code you paste to our server, checks it, and doesn’t keep it."
    }
   },
   {
@@ -310,7 +310,7 @@ h2,.l1,.l2{transition:translate .9s var(--ease)}.torn h2{translate:1.1vw 0}
 </style>
 <section class="dark" id="questions" data-name="Arrival"><div class="in"><div class="qa"><h2 data-edit>Fair questions.</h2><div><details><summary>Does a verified file prove who made it?</summary><p>No. It proves the file is intact and consistent since it was signed. To confirm the sender, compare their key fingerprint with one they gave you some other way. The verifier tells you this every time.</p></details>
     <details><summary>What if the company rewrites its own history?</summary><p>That is what the outside timestamp is for. When a chain is anchored, an authority whose key we don’t hold countersigns it, so a rewritten history no longer matches. The sample file above is not anchored, and the verifier says so.</p></details>
-    <details><summary>Does my code or data leave my machine?</summary><p>Scanning runs locally and never sends your code anywhere. The command line tool sends an anonymous usage ping with command and check counts. Set AIR_BLACKBOX_TELEMETRY=off to stop it.</p></details>
+    <details><summary>Does my code or data leave my machine?</summary><p>Not with the command line scanner. It runs on your machine and never sends your code anywhere. It does send an anonymous usage ping with command and check counts. Set AIR_BLACKBOX_TELEMETRY=off to stop it. The web scanner is different: it sends the code you paste to our server, checks it, and doesn’t keep it.</p></details>
     <details><summary>Will this make us compliant?</summary><p>No tool can promise that. AIR Blackbox finds gaps and produces evidence your auditor or lawyer can work with.</p></details>
     <details><summary>Is it really open source?</summary><p>Yes, under Apache 2.0. The scanner, the chain, the verifier and the evidence format can all be read, run and forked.</p></details>
 </div></div></div>
