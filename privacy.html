@@ -174,7 +174,8 @@
                 <li>Your Python version, operating system, system version and processor type</li>
                 <li>The air-blackbox version</li>
             </ul>
-            <p>The ping never contains your code, file paths or project names. It is not sent from CI systems.</p>
+            <p>The ping never contains your code, file paths or project names. It is not sent from CI systems. We do not store the IP address it came from.</p>
+            <p>We delete individual pings after 90 days. We keep running totals, such as runs per day, for longer. They contain no installation IDs.</p>
             <p><strong>To turn it off</strong>, set <code>AIR_BLACKBOX_TELEMETRY=off</code> in your environment.</p>
 
             <h3>Web scanner (airblackbox.ai/console/scan)</h3>
