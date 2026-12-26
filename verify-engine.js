@@ -312,14 +312,23 @@ async function verify(buf, expectKey){
   const reviewer = r => (r.screening || {}).human_reviewer || "";
   const adverse = scr.filter(r => r.action === "reject_candidate" ||
                                   (r.screening || {}).decision_type === "reject");
-  const gaps = adverse.filter(r => !reviewer(r)).length;
+  // A rejection policy held for a person is oversight working, so it is shown
+  // apart from one nobody reviewed. Mirrors adverse_review_counts() in the exporter.
+  const unreviewed = adverse.filter(r => !reviewer(r));
+  const held = unreviewed.filter(r => r.covenant_decision === "require_approval").length;
+  const gaps = unreviewed.length - held;
+  const noReason = adverse.filter(r => reviewer(r) && !(r.screening || {}).review_reason).length;
   R.facts.decisions = scr.length;
   R.facts.adverse = adverse.length;
   R.facts.gaps = gaps;
+  R.facts.held = held;
+  R.facts.noReason = noReason;
 
   const declared = manifest.counts || {};
   const actual = {actions: records.length, screening_decisions: scr.length,
-    adverse_decisions: adverse.length, adverse_decisions_missing_reviewer: gaps};
+    adverse_decisions: adverse.length, adverse_decisions_missing_reviewer: unreviewed.length,
+    adverse_decisions_final_without_reviewer: gaps, adverse_decisions_awaiting_approval: held,
+    reviewed_adverse_decisions_without_reason: noReason};
   const bad = Object.entries(actual).filter(([k,v]) => k in declared && declared[k] !== v);
   if (bad.length) add("bad", "The summary does not match the records",
     "It claims " + bad.map(([k,v]) => k + " = " + declared[k] + " but the records show " + v).join("; ") + ".");
