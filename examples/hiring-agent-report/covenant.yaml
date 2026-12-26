@@ -1,0 +1,23 @@
+# Covenant - hiring assistant
+# The rules, written before the agent runs. The hash of this file is stamped
+# into every signed record, so the evidence shows which rules were in force.
+
+agent: hiring-assistant
+version: "1.0"
+description: "What a hiring assistant may do with job applications"
+
+rules:
+  - permit: run_started
+  - permit: run_finished
+
+  # What the agent may do on its own.
+  - permit: read_application
+  - permit: send_message
+  - permit: suggest_outcome
+
+  # Only a person decides. The record must name them.
+  - permit: advance_candidate
+  - permit: reject_candidate
+
+  # Anything the gate stopped is recorded as blocked.
+  - forbid: blocked_tool_call

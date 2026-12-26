@@ -46,6 +46,14 @@
       "destination": "/demo/index.html"
     },
     {
+      "source": "/demo/officer-report",
+      "destination": "/demo/officer-report.html"
+    },
+    {
+      "source": "/demo/officer-report-gap",
+      "destination": "/demo/officer-report-gap.html"
+    },
+    {
       "source": "/demo/signed-handoff",
       "destination": "/demo/signed-handoff.html"
     },
