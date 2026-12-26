@@ -341,7 +341,7 @@ const keyP = crypto.subtle.importKey('raw', enc.encode('airblackbox.ai public de
 async function sealAll() { const key = await keyP, out = []; let prev = 'genesis'; for (const t of secs.map(words)) { const b = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(prev + '\n' + t))); out.push(prev = [...b].map(x => x.toString(16).padStart(2, '0')).join('')); } return out; }
 secs.forEach((s, i) => {
   if (i < secs.length - 1) { const t = document.createElement('div'); t.className = 'trace'; t.dataset.live = ''; t.innerHTML = '<svg viewBox="0 0 63 15" preserveAspectRatio="none" aria-hidden="true"><path class="rec"/><path class="new"/></svg><p></p>'; s.append(t); }
-  const li = document.createElement('li'); li.style.setProperty('--o', rnd()); li.innerHTML = `<a href="#${s.id}" aria-label="Record ${i + 1}: ${s.dataset.name}"><i></i></a>`; $('#ticks').append(li);
+  const li = document.createElement('li'); li.style.setProperty('--o', rnd()); const a = document.createElement('a'); a.href = '#' + s.id; a.setAttribute('aria-label', `Record ${i + 1}: ${s.dataset.name}`); a.append(document.createElement('i')); li.append(a); $('#ticks').append(li);
 }); $('#ticks').append(mini);
 function paint(now) {
   const n = secs.length, at = now.findIndex((h, i) => h !== base[i]), broken = at >= 0; tornFrom = at; $('#seal').classList.toggle('caution', broken);
