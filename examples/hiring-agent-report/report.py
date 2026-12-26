@@ -114,10 +114,10 @@ h1{font-size:31px;letter-spacing:-.035em;line-height:1.1}h2{font-size:18px;lette
 .ask{border:2px solid #c98a00;padding:12px 18px 14px}.ask ol{padding:0 0 0 20px}.ask li{margin-top:5px}.none{color:#1d5f3a}
 table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;font-size:12.5px;color:#4a5a70;font-weight:400}
 th,td{padding:7px 12px 7px 0;border-bottom:1px solid #ccd6e2;vertical-align:top}td:last-child,th:last-child{padding-right:0}
-.bad{background:#ffe9bd;font-weight:700}.num{text-align:right;white-space:nowrap}.num+td:not(.num),.num+th:not(.num){padding-left:28px}ul.plain{padding:0 0 0 18px;font-size:13.5px}ul.plain li{margin-top:4px}
+.bad{background:#ffe9bd;font-weight:700}.num{text-align:right;white-space:nowrap}.ref{white-space:nowrap}.num+td:not(.num),.num+th:not(.num){padding-left:28px}ul.plain{padding:0 0 0 18px;font-size:13.5px}ul.plain li{margin-top:4px}
 code{font:12px/1.5 "B612 Mono",ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .sign{display:grid;grid-template-columns:2fr 1fr;gap:28px;margin-top:34px;font-size:12.5px;color:#4a5a70}.sign div{border-top:1.5px solid #0b1f3a;padding-top:5px}
-@media(max-width:640px){.page{margin:0 0 12px;padding:26px 18px}table{font-size:12.5px}th{font-size:11.5px}th,td{padding-right:8px;overflow-wrap:anywhere}.num{white-space:normal}.num+td:not(.num),.num+th:not(.num){padding-left:12px}h1{font-size:26px}.answer{font-size:16.5px}}
+@media(max-width:640px){.page{margin:0 0 12px;padding:26px 18px}table{font-size:12.5px}th{font-size:11.5px}th,td{padding-right:8px}.num{white-space:normal}.num+td:not(.num),.num+th:not(.num){padding-left:12px}h1{font-size:26px}.answer{font-size:16.5px}}
 @media print{body{background:#fff;font-size:10pt}.answer{font-size:12.5pt;margin-top:14px;padding:12px 16px}th,td{padding-top:5px;padding-bottom:5px}.demo{margin-bottom:16px}.sign{margin-top:44px}.page{margin:0;padding:0;max-width:none}.page+.page{break-before:page}h2{margin-top:18px}tr{break-inside:avoid}}
 """
 
@@ -131,7 +131,7 @@ def render(s: dict, digest: str, fingerprint: str) -> str:
     stopped = "".join(f"<tr><td>{e(r['detail'])}</td><td>{e(ctx(r)['why'])}</td><td>{e(ctx(r)['stopped_by'])}</td></tr>"
                       for r in s["blocked"])
     people = "".join(
-        f"<tr><td>{e(ctx(r).get('ref', ''))}</td><td>{'Moved forward' if r['action'] == 'advance_candidate' else 'Rejected'}</td>"
+        f"<tr><td class=ref>{e(ctx(r).get('ref', ''))}</td><td>{'Moved forward' if r['action'] == 'advance_candidate' else 'Rejected'}</td>"
         f"<td>{e(who(r)) or 'Nobody named'}</td><td{'' if ctx(r).get('reason') else ' class=bad'}>{e(ctx(r).get('reason') or 'None recorded')}</td></tr>"
         for r in s["people"])
     rows = "".join(
