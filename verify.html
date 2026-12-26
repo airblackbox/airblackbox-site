@@ -141,9 +141,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c =>
 
 function headline(R){
   const bad = R.level === "bad";
-  const gapText = R.facts.gaps > 0
-    ? ` It reports ${R.facts.gaps} decision${R.facts.gaps>1?"s":""} that ended a candidacy with no human reviewer recorded — that is a finding to raise with the sender, not a problem with the file.`
+  const heldText = R.facts.held > 0
+    ? ` ${R.facts.held} proposed rejection${R.facts.held>1?"s were":" was"} held for a person to approve, with no reviewer on that record. Ask whether each was approved or dropped.`
     : "";
+  const gapText = (R.facts.gaps > 0
+    ? ` It reports ${R.facts.gaps} decision${R.facts.gaps>1?"s":""} that ended a candidacy with no human reviewer recorded — that is a finding to raise with the sender, not a problem with the file.`
+    : "") + heldText;
   if (bad) return {cls:"bad", h:"Do not rely on this file",
     p:"It failed at least one check below. Either it was altered after it was signed, or it was not produced by the sender it claims."};
   if (R.unchecked) return {cls:"warn", h:"This browser could not check the signatures",
@@ -161,8 +164,9 @@ function render(R){
   const f = R.facts;
   const facts = [
     ["records","Actions recorded"], ["decisions","Decisions about people"],
-    ["adverse","Rejections"], ["gaps","Rejections with no reviewer"], ["witness","Independent witness"],
-  ].filter(([k]) => f[k] !== undefined)
+    ["adverse","Rejections"], ["gaps","Rejections with no reviewer"],
+    ["held","Rejections held for approval"], ["noReason","Reviewed, no reason given"], ["witness","Independent witness"],
+  ].filter(([k]) => f[k] !== undefined && !((k==="held"||k==="noReason") && !f[k]))
    .map(([k,l]) => `<div class="fact${k==="gaps"&&f.gaps>0?" flag":""}">
       <div class="n">${esc(f[k])}</div><div class="l">${l}</div></div>`).join("");
 
