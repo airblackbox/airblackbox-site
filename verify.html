@@ -132,6 +132,13 @@
 /* ---------- rendering ---------- */
 const out = document.getElementById("out");
 
+/* Everything this page displays about a file comes from the file: key names,
+   member names, recorded reasons, error messages. Its author controls all of
+   it, so it is text, never markup. A script that ran here could repaint a
+   failed file as a pass. */
+const esc = s => String(s).replace(/[&<>"']/g, c =>
+  ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]));
+
 function headline(R){
   const bad = R.level === "bad";
   const gapText = R.facts.gaps > 0
@@ -157,7 +164,7 @@ function render(R){
     ["adverse","Rejections"], ["gaps","Rejections with no reviewer"], ["witness","Independent witness"],
   ].filter(([k]) => f[k] !== undefined)
    .map(([k,l]) => `<div class="fact${k==="gaps"&&f.gaps>0?" flag":""}">
-      <div class="n">${f[k]}</div><div class="l">${l}</div></div>`).join("");
+      <div class="n">${esc(f[k])}</div><div class="l">${l}</div></div>`).join("");
 
   out.innerHTML = `
     <div class="verdict ${hd.cls}"><h2>${hd.h}</h2><p>${hd.p}</p></div>
@@ -165,9 +172,9 @@ function render(R){
     <h3>What was checked</h3>
     ${R.checks.map(c => `<div class="check"><div class="mark ${c.mark}">${
       c.mark==="ok"?"✓":c.mark==="warn"?"!":"✕"}</div>
-      <div><div class="t">${c.t}</div><div class="d">${c.d}</div></div></div>`).join("")}
+      <div><div class="t">${esc(c.t)}</div><div class="d">${esc(c.d)}</div></div></div>`).join("")}
     ${f.fingerprint ? `<div class="note"><strong>Signed by</strong>
-      <div class="fp">${f.fingerprint}</div>
+      <div class="fp">${esc(f.fingerprint)}</div>
       ${f.pinned ? "" : `<div class="pinrow">
         <input id="pin" placeholder="Paste the sender's fingerprint to confirm identity">
         <button id="pinbtn">Check identity</button></div>`}</div>` : ""}
@@ -185,7 +192,7 @@ async function run(buf, expectKey){
   out.innerHTML = `<div class="verdict"><h2>Checking…</h2><p>Running the checks in your browser.</p></div>`;
   try { render(await verify(buf, expectKey)); }
   catch(e){ out.innerHTML =
-    `<div class="verdict bad"><h2>Could not check this file</h2><p>${String(e.message || e)}</p></div>`; }
+    `<div class="verdict bad"><h2>Could not check this file</h2><p>${esc(e.message || e)}</p></div>`; }
 }
 
 const drop = document.getElementById("drop"), input = document.getElementById("file");

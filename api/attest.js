@@ -1,11 +1,47 @@
 // Vercel Serverless Function: /api/attest
-// POST: Publish an attestation record to the public registry
+// POST: Publish an attestation record to the public registry (API key required)
 // GET:  Verify/retrieve an attestation by ID (?id=air-att-...)
 //
 // Storage: Redis (via REDIS_URL env var)
 // Key format: att:<attestation_id> -> JSON string
+//             att:owner:<attestation_id> -> SHA-256 of the publishing API key
+//
+// The registry cannot check an HMAC signature (it never holds the signer's
+// secret), so the signature is only checked for shape. What keeps the
+// registry honest is that only a holder of a live API key can publish, and
+// every record is tied to the key that published it.
 
+import { createHash } from 'node:crypto';
 import Redis from 'ioredis';
+
+const KEY_PREFIX = 'airbb_sk_';
+
+// The frameworks the verify page knows how to name. Anything else is refused,
+// so a record cannot carry arbitrary text into the page.
+export const KNOWN_FRAMEWORKS = new Set([
+  'eu_ai_act', 'eu', 'iso_42001', 'iso42001', 'nist_rmf', 'nist',
+  'colorado_sb205', 'colorado',
+]);
+
+function isCount(n) {
+  return n === undefined || (Number.isInteger(n) && n >= 0);
+}
+
+// Same scheme as api/keys.py: keys are stored as apikey:<sha256(key)>.
+export async function checkApiKey(db, authHeader) {
+  const m = /^Bearer\s+(\S+)$/.exec(authHeader || '');
+  const key = m ? m[1] : '';
+  if (!key.startsWith(KEY_PREFIX)) return null;
+  const keyHash = createHash('sha256').update(key, 'utf8').digest('hex');
+  const raw = await db.get(`apikey:${keyHash}`);
+  if (!raw) return null;
+  try {
+    const meta = JSON.parse(raw);
+    return meta && meta.active ? keyHash : null;
+  } catch {
+    return null;
+  }
+}
 
 let redis;
 function getRedis() {
@@ -25,7 +61,7 @@ const ATT_ID_REGEX = /^air-att-\d{4}-\d{2}-\d{2}-[0-9a-f]{8}$/;
 // Maximum attestation record size (100KB -- generous for JSON)
 const MAX_BODY_SIZE = 100_000;
 
-function validateRecord(record) {
+export function validateRecord(record) {
   const issues = [];
 
   if (!record.attestation_id || !ATT_ID_REGEX.test(record.attestation_id)) {
@@ -52,6 +88,14 @@ function validateRecord(record) {
     }
     if (!Array.isArray(record.scan.frameworks) || record.scan.frameworks.length === 0) {
       issues.push('Missing or empty scan.frameworks');
+    } else if (!record.scan.frameworks.every(
+      fw => typeof fw === 'string' && KNOWN_FRAMEWORKS.has(fw.toLowerCase()))) {
+      issues.push('scan.frameworks may only contain: ' + [...KNOWN_FRAMEWORKS].join(', '));
+    }
+    for (const k of ['checks_passed', 'checks_warned', 'checks_failed', 'checks_total']) {
+      if (!isCount(record.scan[k])) {
+        issues.push(`scan.${k} must be a whole number of 0 or more`);
+      }
     }
     const p = record.scan.checks_passed || 0;
     const w = record.scan.checks_warned || 0;
@@ -175,6 +219,14 @@ export default async function handler(req, res) {
 
     try {
       const db = getRedis();
+
+      const keyHash = await checkApiKey(db, req.headers.authorization);
+      if (!keyHash) {
+        return res.status(401).json({
+          error: 'A valid API key is required to publish. Send: Authorization: Bearer airbb_sk_...',
+        });
+      }
+
       const key = `att:${record.attestation_id}`;
 
       // Check for duplicate
@@ -197,6 +249,8 @@ export default async function handler(req, res) {
       // Store with 2-year TTL (attestations expire after the EU AI Act cycle)
       const ttl = 2 * 365 * 24 * 60 * 60; // 2 years in seconds
       await db.set(key, JSON.stringify(record), 'EX', ttl);
+      // Who published it, kept out of the public record.
+      await db.set(`att:owner:${record.attestation_id}`, keyHash, 'EX', ttl);
 
       // Also add to the attestation index (sorted set by timestamp)
       const timestamp = new Date(record.created_at).getTime() || Date.now();
