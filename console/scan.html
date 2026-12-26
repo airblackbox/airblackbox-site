@@ -61,6 +61,8 @@
         .input-panel h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; }
         .input-panel p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 2rem; }
 
+        .input-panel .privacy-note { border-left: 3px solid var(--accent); padding: 0.2rem 0 0.2rem 1rem; line-height: 1.6; }
+        .privacy-note a { color: inherit; text-decoration: underline; }
         .input-tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
         .input-tab { padding: 0.7rem 1.5rem; font-size: 0.85rem; font-weight: 600; color: var(--text-dim); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; }
         .input-tab:hover { color: var(--text-secondary); }
@@ -218,6 +220,7 @@
         <div class="input-panel" id="panel-input">
             <h2>Scan Your AI Code</h2>
             <p>Paste code in Python, TypeScript, JavaScript, Java or Kotlin (or a Jupyter notebook), or upload a file. The scanner runs the same checks as the <code>air-blackbox</code> CLI: EU AI Act articles 9&ndash;15, GDPR and US state AI laws.</p>
+            <p class="privacy-note"><strong>Your code is sent to our server to be scanned.</strong> We don't store it after the scan. To keep it on your own machine, run <code>pip install air-blackbox</code> and scan there. <a href="/privacy">Privacy policy</a></p>
 
             <div class="input-tabs">
                 <div class="input-tab active" data-tab="paste">Paste Code</div>
