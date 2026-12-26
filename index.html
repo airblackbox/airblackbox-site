@@ -26,7 +26,7 @@
       "description": "Open-source EU AI Act compliance scanner for AI agents written in Python, TypeScript, JavaScript, Java and Kotlin (Jupyter notebooks too). 50+ checks across Articles 9-12 and 14-15, GDPR and US state laws, plus bias detection, prompt injection detection, ISO 42001 and NIST AI RMF crosswalk. ML-DSA-65 quantum-safe signing. Self-verifying evidence bundles. Trust layers for 7 frameworks.",
       "url": "https://airblackbox.ai",
       "downloadUrl": "https://pypi.org/project/air-blackbox/",
-      "softwareVersion": "1.14.0",
+      "softwareVersion": "1.19.0",
       "license": "https://opensource.org/licenses/Apache-2.0",
       "offers": [
         {
@@ -165,7 +165,7 @@
         {
           "@type": "HowToStep",
           "name": "Gateway Authenticates & Proxies",
-          "text": "The gateway checks your gateway key, forwards the request to the upstream provider, and streams the response back in real-time. Sub-millisecond overhead."
+          "text": "The gateway checks your gateway key, forwards the request to the upstream provider, and streams the response back in real-time. It adds about 3 ms per call."
         },
         {
           "@type": "HowToStep",
@@ -433,7 +433,7 @@
     <section id="in-production" style="padding:3rem 0"><div class="container">
         <div class="section-label">In Production</div>
         <h2 class="section-title">Running today on a real recruiting desk.</h2>
-        <p class="section-desc" style="margin-bottom:0"><a href="https://sourcingnav.com" style="text-decoration:underline">SourcingNav</a>, a recruiting desk for technical recruiters, records every screening decision it makes as an AIR Blackbox record in a tamper-evident, append-only chain. A recruiter can download the audit evidence bundle from Settings, and anyone can check it at <a href="/verify" style="text-decoration:underline">airblackbox.ai/verify</a>.</p>
+        <p class="section-desc" style="margin-bottom:0"><a href="https://sourcingnav.com" style="text-decoration:underline">SourcingNav</a>, a recruiting desk for technical recruiters built by the same founder as AIR Blackbox, records every screening decision it makes as an AIR Blackbox record in a tamper-evident, append-only chain. A recruiter can download the audit evidence bundle from Settings, and anyone can check it at <a href="/verify" style="text-decoration:underline">airblackbox.ai/verify</a>.</p>
     </div></section>
 
     <!-- The Real Problem -->
@@ -550,7 +550,7 @@
             <div class="step">
                 <div class="step-num">2</div>
                 <h3>Gateway Authenticates &amp; Proxies</h3>
-                <p>The gateway checks your gateway key, forwards the request to the upstream provider, and streams the response back in real-time. Sub-millisecond overhead.</p>
+                <p>The gateway checks your gateway key, forwards the request to the upstream provider, and streams the response back in real-time. It adds about 3 ms per call.</p>
             </div>
             <div class="step">
                 <div class="step-num">3</div>
@@ -603,7 +603,7 @@
             <div class="feature-card">
                 <div class="feature-category cat-trust">Trust Layer</div>
                 <h3>Cryptographic Audit Chain</h3>
-                <p>Every AIR record is linked via HMAC-SHA256 into a tamper-proof chain. Modify any record and the chain breaks. Blockchain-grade integrity without the blockchain.</p>
+                <p>Every AIR record is linked via HMAC-SHA256 into a tamper-evident chain. Modify any record and the chain breaks.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-category cat-trust">Trust Layer</div>
@@ -760,7 +760,7 @@
 
     <!-- Validation -->
     <section id="validation"><div class="container">
-        <div class="section-label">Independent Validation</div>
+        <div class="section-label">Why this matters now</div>
         <h2 class="section-title">The market is confirming this category.</h2>
         <p class="section-desc">Three independent signals - academic research, analyst coverage, and market data - all point to the same conclusion.</p>
         <div class="problem-grid">
@@ -870,10 +870,6 @@ client = OpenAI(
                 <div class="label">EU AI Act articles covered<br>(9, 10, 11, 12, 14, 15)</div>
             </div>
             <div class="stat">
-                <div class="num" style="color:var(--yellow)">4</div>
-                <div class="label">PyPI packages<br>in the ecosystem</div>
-            </div>
-            <div class="stat">
                 <div class="num" style="color:var(--text-primary)">7</div>
                 <div class="label">Framework trust layers<br>(LangChain, CrewAI, OpenAI, Claude, ADK, AutoGen, Haystack)</div>
             </div>
@@ -913,10 +909,8 @@ client = OpenAI(
 
         <!-- Social proof stats -->
         <div style="display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;margin:2rem 0;padding:1.2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
-            <div style="text-align:center"><span style="font-size:1.4rem;font-weight:800;color:var(--accent)">1,012</span><div style="font-size:0.72rem;color:var(--text-dim);margin-top:0.2rem">PyPI Downloads (30d)</div></div>
             <div style="text-align:center"><span style="font-size:1.4rem;font-weight:800;color:var(--green)">50+</span><div style="font-size:0.72rem;color:var(--text-dim);margin-top:0.2rem">Gap Analysis Checks</div></div>
             <div style="text-align:center"><span style="font-size:1.4rem;font-weight:800;color:var(--yellow)">6</span><div style="font-size:0.72rem;color:var(--text-dim);margin-top:0.2rem">EU AI Act Articles</div></div>
-            <div style="text-align:center"><span style="font-size:1.4rem;font-weight:800;color:var(--text-primary)">12+</span><div style="font-size:0.72rem;color:var(--text-dim);margin-top:0.2rem">PyPI Packages</div></div>
         </div>
 
         <!-- Pricing cards -->
@@ -939,7 +933,6 @@ client = OpenAI(
             </div>
             <!-- Pro -->
             <div style="background:var(--bg-card);border:2px solid var(--accent);padding:2rem;position:relative">
-                <div style="position:absolute;top:-10px;right:1.5rem;background:var(--accent);color:var(--bg-deep);font-size:0.7rem;font-weight:700;padding:0.2rem 0.8rem;text-transform:uppercase">Popular</div>
                 <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:0.5rem">Pro</div>
                 <div style="font-size:2.2rem;font-weight:800;margin-bottom:0.3rem">$299<span style="font-size:1rem;font-weight:400;color:var(--text-dim)">/mo</span></div>
                 <div style="color:var(--text-dim);font-size:0.85rem;margin-bottom:1.5rem">hosted VPS - we manage it</div>

@@ -1,9 +1,7 @@
 """
 AIR Blackbox - Stripe Checkout
 
-Supports two products:
-  1. Pro plan subscription ($49/month) - GET /api/checkout
-  2. Scan credit packs (one-time) - GET /api/checkout?pack=500|2000|10000&key=airbb_sk_...
+Sells scan credit packs (one-time): GET /api/checkout?pack=500|2000|10000&key=airbb_sk_...
 
 Uses stdlib only (no stripe package) for maximum compatibility.
 """
@@ -18,7 +16,6 @@ import urllib.error
 from http.server import BaseHTTPRequestHandler
 
 STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY", "")
-STRIPE_PRICE_ID = os.environ.get("STRIPE_PRICE_ID", "")
 BASE_URL = "https://airblackbox.ai"
 
 # API credit packs: pack_size -> (price_cents, display_name, per_call_price)
@@ -32,10 +29,6 @@ SCAN_PACKS = {
 class handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
-        if not STRIPE_SECRET_KEY:
-            self._json(500, {"error": "STRIPE_SECRET_KEY not set in environment"})
-            return
-
         # Parse query string
         parsed = urllib.parse.urlparse(self.path)
         qs = urllib.parse.parse_qs(parsed.query)
@@ -44,9 +37,16 @@ class handler(BaseHTTPRequestHandler):
         api_key = qs.get("key", [None])[0]
 
         if pack:
+            if not STRIPE_SECRET_KEY:
+                self._json(500, {"error": "STRIPE_SECRET_KEY not set in environment"})
+                return
             self._handle_scan_pack(pack, api_key)
         else:
-            self._handle_pro_subscription()
+            # The $49 console subscription is withdrawn: what it listed was never
+            # built. Old links and bookmarks go to the current offer.
+            self.send_response(303)
+            self.send_header("Location", BASE_URL + "/#pricing")
+            self.end_headers()
 
     def _handle_scan_pack(self, pack, api_key):
         """Create Stripe Checkout for a scan credit pack."""
@@ -107,49 +107,6 @@ class handler(BaseHTTPRequestHandler):
             self._json(400, {"error": "Stripe error: " + error_body[:200]})
         except Exception as e:
             self._json(500, {"error": "Checkout failed: " + str(e)[:200]})
-
-    def _handle_pro_subscription(self):
-        """Create Stripe Checkout for the Pro plan subscription."""
-        if not STRIPE_PRICE_ID:
-            self._json(500, {"error": "STRIPE_PRICE_ID not set"})
-            return
-
-        try:
-            params = {
-                "mode": "subscription",
-                "line_items[0][price]": STRIPE_PRICE_ID,
-                "line_items[0][quantity]": "1",
-                "success_url": BASE_URL + "/console/success?session_id={CHECKOUT_SESSION_ID}",
-                "cancel_url": BASE_URL + "/console/scan",
-            }
-            data = urllib.parse.urlencode(params).encode("utf-8")
-            ctx = ssl.create_default_context()
-
-            req = urllib.request.Request(
-                "https://api.stripe.com/v1/checkout/sessions",
-                data=data,
-                method="POST",
-            )
-            req.add_header("Authorization", "Bearer " + STRIPE_SECRET_KEY)
-            req.add_header("Content-Type", "application/x-www-form-urlencoded")
-
-            with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
-                session = json.loads(resp.read().decode("utf-8"))
-
-            checkout_url = session.get("url", "")
-            if not checkout_url:
-                self._json(500, {"error": "Stripe returned no checkout URL"})
-                return
-
-            self.send_response(303)
-            self.send_header("Location", checkout_url)
-            self.end_headers()
-
-        except urllib.error.HTTPError as e:
-            error_body = e.read().decode("utf-8", errors="replace")[:500]
-            self._json(400, {"error": "Stripe API returned " + str(e.code), "detail": error_body})
-        except Exception as e:
-            self._json(500, {"error": "Checkout failed: " + str(e)[:300]})
 
     def do_OPTIONS(self):
         self.send_response(200)
