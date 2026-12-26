@@ -224,6 +224,13 @@ async function verify(buf, expectKey){
   try {
     const lines = text(await read("records/actions.jsonl")).trim().split("\n").filter(Boolean);
     records = lines.map((l, i) => strictJSON(l, "record " + (i + 1)));
+    // Every check below reads fields off a record. A string, number, null or
+    // array parses as valid JSON and is not one. The message is fixed text:
+    // it must never quote the value, which the file's author controls.
+    records.forEach((r, i) => {
+      if (r === null || typeof r !== "object" || Array.isArray(r))
+        throw new Error("record " + (i + 1) + " is not a JSON object");
+    });
     chainDoc = strictJSON(text(await read("verification/chain.json")), "verification/chain.json");
     strictJSON(text(await read("verification/receipts.json")), "verification/receipts.json");
   } catch(e){
@@ -293,7 +300,15 @@ async function verify(buf, expectKey){
       `${uncheckable} receipt(s) use a method this page cannot verify. Run air-evidence verify.`);
   }
 
-  const scr = records.filter(r => r.screening);
+  // Same precedence as categorize_record() in the exporter and in air-evidence:
+  // a blocked action or a human approval is its own category even when it
+  // names a reviewer. Counting those as screening decisions made this page
+  // reject a genuine bundle whose summary the exporter had counted correctly.
+  const SCREENING_ACTIONS = new Set(["advance_candidate", "reject_candidate",
+    "score_candidate", "rank_candidates", "schedule_interview"]);
+  const isScreening = r => r.status !== "blocked" && r.action !== "human_approval" &&
+    ("screening" in r || SCREENING_ACTIONS.has(r.action));
+  const scr = records.filter(isScreening);
   const reviewer = r => (r.screening || {}).human_reviewer || "";
   const adverse = scr.filter(r => r.action === "reject_candidate" ||
                                   (r.screening || {}).decision_type === "reject");
