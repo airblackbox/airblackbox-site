@@ -146,12 +146,12 @@
         <div class="benefit-card">
             <div class="icon">🚫</div>
             <h4>Block Violations</h4>
-            <p>Fail the build when HIGH-severity gaps are detected. Catch issues before merge.</p>
+            <p>Choose to fail the build when a check fails. Catch issues before merge.</p>
         </div>
         <div class="benefit-card">
             <div class="icon">📋</div>
-            <h4>Audit Trail</h4>
-            <p>Every scan generates <code>.air.json</code> records with HMAC-SHA256 chain hashes.</p>
+            <h4>Saved Report</h4>
+            <p>Every run keeps its results as a JSON file you can download.</p>
         </div>
         <div class="benefit-card">
             <div class="icon">⚡</div>
@@ -187,28 +187,14 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
-      - name: Install AIR Compliance Scanner
+      - name: Install AIR Blackbox
         run: pip install air-blackbox
 
+      # Change "never" to "fail" once you have worked through the first report
       - name: Run compliance scan
-        run: air-blackbox comply --scan . --format json --output compliance-report.json
-
-      - name: Check for HIGH severity gaps
-        run: |
-          HIGH_COUNT=$(python3 -c "
-          import json
-          with open('compliance-report.json') as f:
-              report = json.load(f)
-          highs = [g for g in report.get('gaps', []) if g.get('severity') == 'HIGH']
-          print(len(highs))
-          ")
-          echo "HIGH severity gaps found: $HIGH_COUNT"
-          if [ "$HIGH_COUNT" -gt 0 ]; then
-            echo "::error::Found $HIGH_COUNT HIGH severity compliance gaps"
-            exit 1
-          fi
+        run: air-blackbox comply --scan . --no-llm --format json --fail-on never &gt; compliance-report.json
 
       - name: Upload compliance report
         if: always()
@@ -219,7 +205,7 @@ jobs:
     </div>
 
     <h3>What This Does</h3>
-    <p>On every push to <code>main</code> or <code>develop</code> (and every PR into <code>main</code>), this workflow installs the scanner, runs 50+ gap analysis checks against your AI code (Python, notebooks, TypeScript, JavaScript, Java and Kotlin), and fails the build if any HIGH-severity issues are found. The full report is uploaded as a build artifact you can download anytime.</p>
+    <p>On every push to <code>main</code> or <code>develop</code> (and every PR into <code>main</code>), this workflow installs the scanner, runs 50+ gap analysis checks against your AI code (Python, notebooks, TypeScript, JavaScript, Java and Kotlin), and saves the report as a build artifact. It starts in report-only mode, because most projects have gaps on day one. Set <code>--fail-on fail</code> to stop the build when any check fails.</p>
 
     <h3>PR Status Check (Optional)</h3>
     <p>To require compliance scans to pass before merging, go to your repo's Settings → Branches → Branch protection rules → Require status checks, and add <strong>"EU AI Act Compliance"</strong> as a required check.</p>
@@ -235,15 +221,10 @@ jobs:
             <button class="copy-btn" onclick="copyCode(this)">Copy</button>
         </div>
         <pre><code>repos:
-  - repo: local
+  - repo: https://github.com/airblackbox/airblackbox
+    rev: v1.19.0
     hooks:
-      - id: air-blackbox
-        name: EU AI Act Compliance Scan
-        entry: air-blackbox comply --scan
-        language: system
-        types_or: [python, jupyter, ts, tsx, javascript, jsx, java, kotlin]
-        pass_filenames: true
-        always_run: false</code></pre>
+      - id: air-blackbox-comply</code></pre>
     </div>
 
     <h3>Setup</h3>
@@ -253,17 +234,17 @@ jobs:
             <span class="code-filename">Terminal</span>
             <button class="copy-btn" onclick="copyCode(this)">Copy</button>
         </div>
-        <pre><code># Install pre-commit and the scanner
-pip install pre-commit air-blackbox
+        <pre><code># Install pre-commit. It fetches the scanner itself.
+pip install pre-commit
 
 # Install the hooks into your repo
 pre-commit install
 
 # Test it manually
-pre-commit run air-blackbox --all-files</code></pre>
+pre-commit run air-blackbox-comply</code></pre>
     </div>
 
-    <p>Now every <code>git commit</code> that touches Python, notebook, TypeScript, JavaScript, Java or Kotlin files will run the compliance scan first. If HIGH-severity gaps are found, the commit is blocked until you fix them.</p>
+    <p>Now every <code>git commit</code> that touches Python, notebook, TypeScript, JavaScript, Java or Kotlin files is compared with the last commit. If your change makes a check fail, the commit is blocked. Problems that were already there do not block you.</p>
 
     <!-- GitLab CI -->
     <h2 id="gitlab-ci">GitLab CI</h2>
@@ -275,30 +256,17 @@ pre-commit run air-blackbox --all-files</code></pre>
         </div>
         <pre><code>compliance-scan:
   stage: test
-  image: python:3.11-slim
+  image: python:3.12-slim
   script:
     - pip install air-blackbox
-    - air-blackbox comply --scan . --format json --output compliance-report.json
-    - |
-      HIGH_COUNT=$(python3 -c "
-      import json
-      with open('compliance-report.json') as f:
-          report = json.load(f)
-      highs = [g for g in report.get('gaps', []) if g.get('severity') == 'HIGH']
-      print(len(highs))
-      ")
-      echo "HIGH severity gaps: $HIGH_COUNT"
-      if [ "$HIGH_COUNT" -gt 0 ]; then
-        echo "FAILED: $HIGH_COUNT HIGH severity compliance gaps"
-        exit 1
-      fi
+    - air-blackbox comply --scan . --no-llm --format json --fail-on never &gt; compliance-report.json
   artifacts:
     paths:
       - compliance-report.json
     when: always
-  only:
-    - main
-    - merge_requests</code></pre>
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"</code></pre>
     </div>
 
     <!-- Configuration -->
@@ -309,23 +277,22 @@ pre-commit run air-blackbox --all-files</code></pre>
             <span class="code-filename">Terminal - common flags</span>
             <button class="copy-btn" onclick="copyCode(this)">Copy</button>
         </div>
-        <pre><code># Scan entire project
-air-blackbox comply --scan .
+        <pre><code># Scan the whole project, with a fix for each gap
+air-blackbox comply --scan . -v
 
-# Scan specific files
-air-blackbox comply --scan agent.py pipeline.py
+# Save the report as JSON
+air-blackbox comply --scan . --format json &gt; report.json
 
-# JSON output for CI parsing
-air-blackbox comply --scan . --format json --output report.json
+# Exit with 1 if any check fails, or on warnings too
+air-blackbox comply --scan . --fail-on fail
+air-blackbox comply --scan . --fail-on warn
 
-# Only fail on HIGH severity (skip MEDIUM/LOW)
-air-blackbox comply --scan . --min-severity HIGH
+# Only EU rules, or only US state rules. The default covers both.
+air-blackbox comply --scan . --standard eu
+air-blackbox comply --scan . --standard us
 
-# Include GDPR and bias checks
-air-blackbox comply --scan . --gdpr --bias
-
-# Scan with trust layer verification
-air-blackbox comply --scan . --verify-trust-layers</code></pre>
+# Skip the local AI model, which CI machines don't have
+air-blackbox comply --scan . --no-llm</code></pre>
     </div>
 
     <h3>Environment Variables</h3>
@@ -334,14 +301,11 @@ air-blackbox comply --scan . --verify-trust-layers</code></pre>
             <span class="code-filename">Supported environment variables</span>
             <button class="copy-btn" onclick="copyCode(this)">Copy</button>
         </div>
-        <pre><code># Custom audit chain signing key (for tamper-evident logs)
+        <pre><code># Your own signing key for the audit chain
 TRUST_SIGNING_KEY=your-secret-key
 
-# Custom output directory for .air.json audit records
-AIR_RUNS_DIR=./audit-logs
-
-# Skip specific checks
-AIR_SKIP_CHECKS=art9_risk_categorization,art15_prompt_injection</code></pre>
+# Turn off the anonymous usage ping
+AIR_BLACKBOX_TELEMETRY=off</code></pre>
     </div>
 
     <!-- What Gets Checked -->
@@ -376,7 +340,7 @@ AIR_SKIP_CHECKS=art9_risk_categorization,art15_prompt_injection</code></pre>
         </div>
     </div>
 
-    <p>Plus optional GDPR data flow scanning, bias/fairness checks, and ISO 42001 + NIST AI RMF crosswalk mapping.</p>
+    <p>GDPR and bias checks are always included. See the <a href="/compliance-mapping">compliance mapping</a> for ISO 42001 and the NIST AI RMF.</p>
 
     <!-- CTA -->
     <div class="cta-box">

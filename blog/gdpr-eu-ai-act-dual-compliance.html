@@ -576,18 +576,10 @@
 
             <p>Use the AIR Blackbox GDPR scanner to verify:</p>
 
-            <pre><code>from air_compliance import GDPRScanner
+            <pre><code>pip install air-blackbox
+air-blackbox comply --scan ./src -v</code></pre>
 
-scanner = GDPRScanner()
-findings = scanner.check_consent_mechanisms(
-    code_path="./src",
-    focus_on=["training_data_loading", "preprocessing"]
-)
-
-for finding in findings:
-    if finding.severity == "HIGH":
-        print(f"Consent gap: {finding.description}")
-        print(f"Location: {finding.file}:{finding.line}")</code></pre>
+            <p>The GDPR section of the report looks for signs of consent handling, data minimization, erasure and retention in your code. It can tell you a pattern is missing. It cannot tell you whether your consent wording is valid.</p>
 
             <h3>2. Data Minimization in Training Data</h3>
 
@@ -931,42 +923,14 @@ print(json.dumps(decision, indent=2))</code></pre>
 
             <h3>Generating Evidence Bundles</h3>
 
-            <p>Regulators expect evidence. The AIR Blackbox suite generates compliance evidence bundles automatically:</p>
+            <p>Regulators expect evidence. Once your system is recording to <code>./runs</code>, turn those records into a signed file:</p>
 
-            <pre><code>from air_compliance import ComplianceReporter
+            <pre><code>air-blackbox export --runs-dir ./runs --format air-evidence -o decisions.air-evidence
 
-reporter = ComplianceReporter(
-    code_path="./src",
-    dpia_path="./compliance/dpia.md",
-    evidence_path="./compliance_evidence"
-)
+# Anyone can check it, without your secrets
+air-evidence verify decisions.air-evidence</code></pre>
 
-# Generate GDPR-specific evidence
-gdpr_bundle = reporter.generate_gdpr_bundle(
-    focus_on=[
-        "lawful_basis_verification",
-        "data_minimization",
-        "retention_policies",
-        "dpia_completeness"
-    ]
-)
-
-# Generate AI Act-specific evidence
-ai_act_bundle = reporter.generate_ai_act_bundle(
-    system_name="credit_scoring_model",
-    risk_level="high_risk",
-    focus_on=[
-        "training_data_documentation",
-        "human_oversight",
-        "transparency_measures",
-        "performance_monitoring"
-    ]
-)
-
-print("Compliance Evidence Generated:")
-print(f"  GDPR Bundle: {gdpr_bundle.file_path}")
-print(f"  AI Act Bundle: {ai_act_bundle.file_path}")
-print(f"  Combined Report: {reporter.combined_report_path}")</code></pre>
+            <p>The file covers what your system recorded. Your DPIA, lawful basis and technical documentation are separate documents you still have to write.</p>
 
             <!-- Common Pitfalls -->
             <h2 id="common-pitfalls">Common Pitfalls</h2>

@@ -877,69 +877,48 @@
 
             <h3>Scanning Your Code</h3>
             <p>AIR Blackbox analyzes your AI code against all six articles. Here's how to run a basic scan:</p>
-            <pre><code><span class="token keyword">from</span> air_blackbox <span class="token keyword">import</span> <span class="token function">scan_code</span>
-
-code_sample = <span class="token string">"""
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.model_selection import train_test_split
-import numpy as np
-
-# Training code
-X = np.random.rand(1000, 10)
-y = np.random.randint(0, 2, 1000)
-X_train, X_test, y_train, y_test = train_test_split(X, y)
-
-model = RandomForestClassifier()
-model.fit(X_train, y_train)
-accuracy = model.score(X_test, y_test)
-"""
-
-findings = <span class="token function">scan_code</span>(code_sample)
-<span class="token keyword">for</span> article, issues <span class="token keyword">in</span> findings.items():
-    <span class="token keyword">print</span>(<span class="token string">f"Article {article}: {len(issues)} issues"</span>)
-    <span class="token keyword">for</span> issue <span class="token keyword">in</span> issues:
-        <span class="token keyword">print</span>(<span class="token string">f"  - {issue['severity']}: {issue['message']}"</span>)</span></code></pre>
+            <pre><code>air-blackbox comply --scan . -v</code></pre>
 
             <h3>Integrating into CI/CD</h3>
             <p>Add compliance checks to your GitHub Actions workflow:</p>
-            <pre><code><span class="token keyword">name</span>: <span class="token string">Compliance Check</span>
-<span class="token keyword">on</span>: [push, pull_request]
-<span class="token keyword">jobs</span>:
-  <span class="token keyword">compliance</span>:
-    <span class="token keyword">runs-on</span>: ubuntu-latest
-    <span class="token keyword">steps</span>:
-      - <span class="token keyword">uses</span>: actions/checkout@v3
-      - <span class="token keyword">uses</span>: actions/setup-python@v4
-      - <span class="token keyword">run</span>: pip install air-blackbox
-      - <span class="token keyword">run</span>: air-blackbox scan . --severity HIGH,CRITICAL</span></code></pre>
+            <pre><code>name: Compliance Check
+on: [push, pull_request]
+jobs:
+  compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install air-blackbox
+      - run: air-blackbox comply --scan . --no-llm --fail-on fail</code></pre>
 
             <h3>Trust Layers for Continuous Monitoring</h3>
-            <p>For Article 12 and 14 compliance (logging and human oversight), use AIR Blackbox trust layers:</p>
-            <pre><code><span class="token keyword">from</span> air_blackbox <span class="token keyword">import</span> <span class="token function">ComplianceLayer</span>
-<span class="token keyword">from</span> sklearn.ensemble <span class="token keyword">import</span> RandomForestClassifier
+            <p>For Article 12 and 14 compliance (logging and human oversight), record each decision along with the person who reviewed it:</p>
+            <pre data-run="record"><code>import air_blackbox as air
+from your_model import YourAIModel
 
-model = RandomForestClassifier()
+model = YourAIModel()
 
-<span class="token comment"># Wrap model with compliance logging</span>
-monitored_model = <span class="token function">ComplianceLayer</span>(
-    model,
-    log_predictions=True,
-    log_path=<span class="token string">"/var/log/ai-compliance/predictions.log"</span>,
-    require_human_review=True,
-    override_callback=log_override
-)
+with air.record("credit-model") as rec:
+    prediction = model.predict(user_data)
+    rec.action(
+        "credit_decision",
+        f"model said: {prediction}",
+        human_reviewer="dana@company.com",
+        review_reason="Income verified by phone",
+    )
 
-<span class="token comment"># Predictions are now automatically logged and tracked</span>
-prediction = monitored_model.predict(X_new)</span></code></pre>
+print(rec.bundle_path)   # a signed file an auditor can check without you</code></pre>
 
-            <p>The trust layer handles:</p>
+            <p>This gives you:</p>
             <ul>
-                <li>Append-only prediction logging with timestamps</li>
-                <li>Model version tracking linked to each prediction</li>
-                <li>Automatic detection of out-of-distribution inputs</li>
-                <li>Integration with human review workflows</li>
-                <li>Audit trail generation for regulators</li>
+                <li>A timestamped record of each decision, in a chain that shows later edits</li>
+                <li>The reviewer's name and reason, when you supply them</li>
+                <li>A signed evidence file, with an outside timestamp when one is reachable</li>
             </ul>
+            <p>It does not detect unusual inputs or track model versions. Add the model version to the text you record if you need it.</p>
 
             <p>For more advanced use cases, check the <a href="/quickstart">QuickStart guide</a> and our <a href="/spec">API specification</a>.</p>
         </section>

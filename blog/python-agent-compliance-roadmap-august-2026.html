@@ -176,7 +176,7 @@
 <p>Install <a href="https://pypi.org/project/air-compliance/">air-compliance</a> and scan every Python agent file in your codebase:</p>
 
 <pre><code>pip install air-compliance
-python -m air_compliance scan --path . --output report.json</code></pre>
+python -m air_compliance . --json &gt; report.json</code></pre>
 
 <p>This reads your LangChain, CrewAI, AutoGen, or custom agent code and scores you against all six articles. The output JSON shows exactly which articles are failing and why. Most teams will see something like:</p>
 
@@ -289,7 +289,7 @@ DATA ACCESS:
 
 <p>Put this in <code>compliance/data_governance.md</code>. Total time: 4-6 hours per agent.</p>
 
-<p><strong>May Deliverable:</strong> Completed risk management plans and data governance policies for all production agents. Second <code>air-compliance scan</code> should show improvement in Articles 9 and 10.</p>
+<p><strong>May Deliverable:</strong> Completed risk management plans and data governance policies for all production agents. Second <code>air-compliance</code> scan should show improvement in Articles 9 and 10.</p>
 
 <h3>June 2026 - Technical Documentation & Transparency</h3>
 
@@ -436,7 +436,7 @@ result = crew.kickoff()</code></pre>
 <p>One week before the deadline, do final verification:</p>
 
 <ol>
-  <li><strong>Run final compliance scan:</strong> <code>python -m air_compliance scan --strict</code>. Must pass 6/6.</li>
+  <li><strong>Run final compliance scan:</strong> <code>python -m air_compliance . --strict</code>. Must pass 6/6.</li>
   <li><strong>Verify audit trail integrity:</strong> <code>python -m air_trust verify</code>. Chain must be unbroken.</li>
   <li><strong>Export audit trail for regulators:</strong> <code>python -m air_trust export --format json &gt; audit_export.json</code></li>
   <li><strong>Compile compliance package:</strong> Create a single PDF with all documentation (risk mgmt, data governance, technical docs, transparency, oversight workflow, audit trail export).</li>
@@ -451,7 +451,7 @@ result = crew.kickoff()</code></pre>
 <p>Right now, this minute, run air-compliance and see where you stand:</p>
 
 <pre><code>pip install air-compliance
-python -m air_compliance scan --path /path/to/agents --output report.json
+python -m air_compliance /path/to/agents --json &gt; report.json
 cat report.json</code></pre>
 
 <p>You'll get a JSON report like this:</p>
@@ -569,7 +569,7 @@ crew = air_trust.trust(crew)
 <p>Not without modification. Most frameworks score 1/6 on baseline compliance. They lack audit trails, human oversight, technical documentation, and risk management infrastructure. You must add air-trust for audit logging, build approval workflows, and generate all six documentation packages. This is 60% of your total compliance effort.</p>
 
 <h3>How do I know when I'm done?</h3>
-<p>Run <code>python -m air_compliance scan --strict</code>. A 6/6 score means the scanner found no gaps it can detect. It does not mean you are compliant, so have a lawyer or auditor review the result. Verify your audit trail is unbroken (<code>python -m air_trust verify</code>). Export your audit trail for regulators. Compile all documentation into a single compliance package. You should be able to hand this package to a regulator and show how you meet each requirement.</p>
+<p>Run <code>python -m air_compliance . --strict</code>. A 6/6 score means the scanner found no gaps it can detect. It does not mean you are compliant, so have a lawyer or auditor review the result. Verify your audit trail is unbroken (<code>python -m air_trust verify</code>). Export your audit trail for regulators. Compile all documentation into a single compliance package. You should be able to hand this package to a regulator and show how you meet each requirement.</p>
 
 <div class="cta">
   <p><strong>Start your compliance roadmap today:</strong></p>

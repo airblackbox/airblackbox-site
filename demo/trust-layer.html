@@ -595,12 +595,12 @@
           </h3>
           <div class="code-block">
             <span class="code-line"><span class="code-keyword">from</span> crewai <span class="code-keyword">import</span> Agent</span>
-            <span class="code-line"><span class="code-keyword">from</span> air_blackbox <span class="code-keyword">import</span> AIRTrustLayer</span>
+            <span class="code-line"><span class="code-keyword">from</span> air_blackbox <span class="code-keyword">import</span> AirTrust</span>
             <span class="code-line"></span>
             <span class="code-line">agent = Agent(model=<span class="code-string">"gpt-4"</span>)</span>
             <span class="code-line"></span>
             <span class="code-line highlight"><span class="code-comment"># Add trust layer in 1 line</span></span>
-            <span class="code-line highlight">agent = AIRTrustLayer(agent)</span>
+            <span class="code-line highlight">agent = AirTrust().attach(agent)</span>
             <span class="code-line"></span>
             <span class="code-line"><span class="code-function">result</span> = agent.<span class="code-function">execute</span>(</span>
             <span class="code-line">  <span class="code-string">"Find all EU customers with email addresses"</span></span>
