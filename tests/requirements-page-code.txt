@@ -1,0 +1,9 @@
+# Unpinned on purpose for the air packages: the site should match what
+# `pip install` gives a reader today.
+air-blackbox[langchain]
+air-trust[handoffs]
+air-compliance
+air-langchain-trust
+langchain>=1,<2
+numpy
+pytest

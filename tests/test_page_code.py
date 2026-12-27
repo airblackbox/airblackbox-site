@@ -1,6 +1,6 @@
 """Code shown on the site has to work with the released package.
 
-    pip install "air-blackbox[langchain]" air-trust air-compliance langchain numpy pytest cryptography
+    pip install -r tests/requirements-page-code.txt
     python -m pytest tests/test_page_code.py
 
 Three checks:
