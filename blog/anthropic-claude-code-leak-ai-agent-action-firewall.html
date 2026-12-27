@@ -114,55 +114,46 @@
 }
 </script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Archivo', system-ui, sans-serif; line-height: 1.7; color: #201e1d; background: #f3f2f2; }
+  body { font-family: B612, system-ui, sans-serif; line-height: 1.7; color: #0b1f3a; background: #f4f6f8; }
   .container { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
-  h1 { font-size: 2.2em; line-height: 1.2; margin-bottom: 16px; letter-spacing: -0.02em; color: #201e1d; }
-  h2 { font-size: 1.4em; margin-top: 48px; margin-bottom: 16px; color: #201e1d; }
-  h3 { font-size: 1.1em; margin-top: 32px; margin-bottom: 12px; color: #201e1d; }
-  p { margin-bottom: 20px; color: #201e1d; }
-  .meta { color: #6b6866; font-size: 14px; margin-bottom: 40px; }
-  a { color: #ec3013; }
-  code { background: #eae9e9; padding: 2px 6px; border-radius: 0; font-size: 0.9em; color: #201e1d; }
-  pre { background: #201e1d; color: #d7d3d3; padding: 20px; border-radius: 0; overflow-x: auto; margin: 20px 0; font-size: 14px; line-height: 1.6; }
+  h1 { font-size: 2.2em; line-height: 1.2; margin-bottom: 16px; letter-spacing: -0.02em; color: #0b1f3a; }
+  h2 { font-size: 1.4em; margin-top: 48px; margin-bottom: 16px; color: #0b1f3a; }
+  h3 { font-size: 1.1em; margin-top: 32px; margin-bottom: 12px; color: #0b1f3a; }
+  p { margin-bottom: 20px; color: #0b1f3a; }
+  .meta { color: #46566c; font-size: 14px; margin-bottom: 40px; }
+  a { color: #1d5fae; }
+  code { background: #e7eef6; padding: 2px 6px; border-radius: 0; font-size: 0.9em; color: #0b1f3a; }
+  pre { background: #0b1f3a; color: #cbd6e3; padding: 20px; border-radius: 0; overflow-x: auto; margin: 20px 0; font-size: 14px; line-height: 1.6; }
   pre code { background: none; padding: 0; color: inherit; }
   table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
-  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(32,30,29,0.35); color: #201e1d; }
-  th { font-weight: 600; background: #eae9e9; color: #201e1d; }
-  blockquote { border-left: 3px solid #b45309; padding-left: 16px; margin: 24px 0; font-style: italic; color: #6b6866; }
-  .cta { background: #eae9e9; color: #201e1d; padding: 24px; border-radius: 0; margin: 40px 0; text-align: center; border: 1px solid rgba(32,30,29,0.35); }
-  .cta code { background: #201e1d; color: #f3f2f2; }
-  .cta a { color: #ec3013; }
-  footer { border-top: 1px solid rgba(32,30,29,0.35); padding-top: 20px; margin-top: 60px; color: #6b6866; font-size: 13px; }
-  footer a { color: #ec3013; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(11, 31, 58,0.35); color: #0b1f3a; }
+  th { font-weight: 600; background: #e7eef6; color: #0b1f3a; }
+  blockquote { border-left: 3px solid #8a5200; padding-left: 16px; margin: 24px 0; font-style: italic; color: #46566c; }
+  .cta { background: #e7eef6; color: #0b1f3a; padding: 24px; border-radius: 0; margin: 40px 0; text-align: center; border: 1px solid rgba(11, 31, 58,0.35); }
+  .cta code { background: #0b1f3a; color: #f4f6f8; }
+  .cta a { color: #1d5fae; }
+  footer { border-top: 1px solid rgba(11, 31, 58,0.35); padding-top: 20px; margin-top: 60px; color: #46566c; font-size: 13px; }
+  footer a { color: #1d5fae; }
   .comment { color: #6a9955; }
   .keyword { color: #569cd6; }
   .string { color: #ce9178; }
-  .pass { color: #1a7f37; }
-  .fail { color: #ec3013; }
-  .warn { color: #b45309; }
-  ul { margin: 0 0 20px 24px; color: #201e1d; }
+  .pass { color: #17692f; }
+  .fail { color: #9a4a00; }
+  .warn { color: #8a5200; }
+  ul { margin: 0 0 20px 24px; color: #0b1f3a; }
   li { margin-bottom: 8px; }
-  .timeline { border-left: 2px solid rgba(32,30,29,0.35); padding-left: 20px; margin: 24px 0; }
+  .timeline { border-left: 2px solid rgba(11, 31, 58,0.35); padding-left: 20px; margin: 24px 0; }
   .timeline-item { margin-bottom: 20px; position: relative; }
-  .timeline-item::before { content: ''; position: absolute; left: -25px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: #b45309; }
-  .timeline-date { color: #6b6866; font-size: 13px; font-weight: 600; }
+  .timeline-item::before { content: ''; position: absolute; left: -25px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: #8a5200; }
+  .timeline-date { color: #46566c; font-size: 13px; font-weight: 600; }
 </style>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
 </head>
 <body>
-<nav style="background:#f3f2f2;border-bottom:1px solid rgba(32,30,29,0.35);padding:16px 0;">
-  <div style="max-width:900px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;">
-    <a href="/" style="color:#201e1d;font-weight:700;font-size:18px;text-decoration:none;">AIR <span style="color:#b45309;">Blackbox</span></a>
-    <span style="display:flex;gap:20px;">
-      <a href="/" style="color:#6b6866;text-decoration:none;">Home</a>
-      <a href="/compliance-mapping" style="color:#6b6866;text-decoration:none;">Docs</a>
-      <a href="/blog/" style="color:#b45309;text-decoration:none;">Blog</a>
-      <a href="https://github.com/airblackbox/airblackbox" style="color:#6b6866;text-decoration:none;">GitHub</a>
-      <a href="https://pypi.org/project/air-blackbox/" style="color:#6b6866;text-decoration:none;">PyPI</a>
-    </span>
-  </div>
-</nav>
+<!-- site-top --><div class="fr-top" role="banner"><div class="fr-in"><a class="fr-logo" href="/"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 12 79 30v36L48 84 17 66V30Z" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="48" cy="48" r="11" fill="currentColor"/></svg>AIR Blackbox</a><div class="fr-links" role="navigation" aria-label="Main"><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping">Docs</a><a href="/blog/" aria-current="true">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a></div><details class="fr-menu"><summary>Menu</summary><div><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping">Docs</a><a href="/blog/" aria-current="true">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="/quickstart">Quickstart</a><a href="/spec">Spec</a><a href="/guides">Guides</a></div></details></div></div><div class="fr-trace" aria-hidden="true"><svg viewBox="0 0 63 15" preserveAspectRatio="none"><path/></svg></div><!-- /site-top -->
+
 <div class="container">
 
 <h1>Anthropic Leaked 500K Lines of Claude Code. Here's the AI Agent Security Pattern That Would Have Stopped It.</h1>
@@ -219,13 +210,13 @@
     <tr><td><span class="pass">Low</span></td><td>auto_allow</td><td>Action proceeds immediately. Read operations, local file writes.</td></tr>
     <tr><td><span class="warn">Medium</span></td><td>scan_and_allow</td><td>PII redactor and secrets scanner run first. Then allow.</td></tr>
     <tr><td><span class="fail">High</span></td><td>require_approval</td><td>Human must review and approve before action executes.</td></tr>
-    <tr><td style="color:#6b6866">Prohibited</td><td>block</td><td>Action never executes. Logged and flagged.</td></tr>
+    <tr><td style="color:#46566c">Prohibited</td><td>block</td><td>Action never executes. Logged and flagged.</td></tr>
   </tbody>
 </table>
 
 <p>If the Claude Code NPM publish had run through this pattern:</p>
 
-<ol style="margin: 0 0 20px 24px; color: #201e1d;">
+<ol style="margin: 0 0 20px 24px; color: #0b1f3a;">
   <li style="margin-bottom:8px"><strong>Policy engine</strong> classifies "publish to public NPM registry" as <span class="fail">high-risk</span></li>
   <li style="margin-bottom:8px"><strong>Secrets scanner</strong> detects internal source patterns - debug comments, internal URLs, unreleased API references, raw TypeScript instead of compiled JS</li>
   <li style="margin-bottom:8px"><strong>Action routes to human</strong> for review before publish</li>
@@ -369,11 +360,9 @@ policies:
 <h3>Does the EU AI Act require action firewalls?</h3>
 <p>Not by name, but Article 14 (Human Oversight) and Article 12 (Record-Keeping) point at the same pattern: human review of high-risk AI actions and automatic logging of AI decisions. Tamper-evidence is not required by Article 12; it is how you make those logs hold up when someone disputes them. The high-risk obligations apply from December 2, 2027 for Annex III systems and August 2, 2028 for Annex I systems (Regulation (EU) 2026/1744).</p>
 
-<footer>
-  <p><a href="/blog/">← Back to Blog</a></p>
-  <p style="margin-top: 12px;">AIR Blackbox is open-source compliance infrastructure for AI agents. Apache 2.0 license. <a href="https://github.com/airblackbox">GitHub</a> · <a href="https://airblackbox.ai">airblackbox.ai</a></p>
-</footer>
+
 
 </div>
+<!-- site-foot --><div class="fr-foot" role="contentinfo"><div class="fr-in"><a href="/verify">Verify a file</a><a href="/compliance-mapping">Compliance mapping</a><a href="/spec">Spec</a><a href="/blog/">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="https://pypi.org/project/air-blackbox/">PyPI</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:jason@airblackbox.ai">Contact</a><p>AIR Blackbox helps you gather evidence. It does not certify compliance. Apache 2.0. © 2026 AIR Blackbox</p></div></div><!-- /site-foot -->
 </body>
 </html>

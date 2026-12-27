@@ -6,32 +6,31 @@
 <title>AIR Trust - Signed Handoff Demo</title>
 <meta name="description" content="Interactive demo: Ed25519 signed handoffs between AI agents with tamper-evident audit chain verification.">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap');
   :root {
-    --bg: #f3f2f2;
-    --surface: #eae9e9;
-    --surface2: #e0dfdf;
-    --border: rgba(32,30,29,0.35);
-    --text: #201e1d;
-    --dim: #6b6866;
-    --green: #1a7f37;
+    --bg: #f4f6f8;
+    --surface: #e7eef6;
+    --surface2: #dce6f1;
+    --border: rgba(11, 31, 58,0.35);
+    --text: #0b1f3a;
+    --dim: #46566c;
+    --green: #17692f;
     --green-dim: #9fd7b0;
-    --red: #ec3013;
-    --red-dim: #ffe0d9;
-    --yellow: #b45309;
+    --red: #9a4a00;
+    --red-dim: #d8e7f8;
+    --yellow: #8a5200;
     --yellow-dim: #f3d9bd;
-    --blue: #ec3013;
-    --purple: #6b6866;
-    --cyan: #6b6866;
-    --agent-a: #201e1d;
-    --agent-b: #ec3013;
-    --mono: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+    --blue: #1d5fae;
+    --purple: #46566c;
+    --cyan: #46566c;
+    --agent-a: #0b1f3a;
+    --agent-b: #1d5fae;
+    --mono: 'SF Mono', 'Fira Code', B612Mono, monospace;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0 !important; }
 
   body {
-    font-family: 'Archivo', system-ui, sans-serif;
+    font-family: B612, system-ui, sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
@@ -40,8 +39,8 @@
 
   /* Site navigation */
   .site-nav {
-    background: #f3f2f2;
-    border-bottom: 2px solid #201e1d;
+    background: #f4f6f8;
+    border-bottom: 2px solid #0b1f3a;
     padding: 14px 0;
     position: sticky;
     top: 0;
@@ -58,14 +57,14 @@
   }
 
   .site-nav-logo {
-    color: #201e1d;
+    color: #0b1f3a;
     font-weight: 700;
     font-size: 16px;
     text-decoration: none;
-    font-family: 'JetBrains Mono', 'SF Mono', monospace;
+    font-family: B612Mono, 'SF Mono', monospace;
   }
 
-  .site-nav-logo span { color: #201e1d; }
+  .site-nav-logo span { color: #0b1f3a; }
 
   .site-nav-links {
     display: flex;
@@ -75,28 +74,28 @@
   }
 
   .site-nav-links a {
-    color: #6b6866;
+    color: #46566c;
     text-decoration: none;
     font-size: 13px;
-    font-family: 'Archivo', system-ui, sans-serif;
+    font-family: B612, system-ui, sans-serif;
     transition: color 0.2s;
   }
 
-  .site-nav-links a:hover { color: #201e1d; }
-  .site-nav-links a.active { color: #ec3013; }
+  .site-nav-links a:hover { color: #0b1f3a; }
+  .site-nav-links a.active { color: #1d5fae; }
 
   .site-nav-links .nav-cta {
-    background: #ec3013;
+    background: #1d5fae;
     color: #fff;
     padding: 5px 12px;
     font-weight: 600;
     font-size: 12px;
   }
 
-  .site-nav-links .nav-cta:hover { background: #ae1800; color: #fff; }
+  .site-nav-links .nav-cta:hover { background: #0b1f3a; color: #fff; }
 
   /* Hamburger for mobile */
-  .nav-toggle { display: none; background: none; border: none; color: #6b6866; font-size: 22px; cursor: pointer; }
+  .nav-toggle { display: none; background: none; border: none; color: #46566c; font-size: 22px; cursor: pointer; }
 
   @media (max-width: 700px) {
     .nav-toggle { display: block; }
@@ -124,7 +123,7 @@
     letter-spacing: -0.02em;
   }
 
-  header h1 span { color: var(--text); border-bottom: 4px solid #ec3013; }
+  header h1 span { color: var(--text); border-bottom: 4px solid #1d5fae; }
 
   header p {
     color: var(--dim);
@@ -179,7 +178,7 @@
   }
 
   .key-label { color: var(--dim); }
-  .key-value { color: #ae1800; }
+  .key-value { color: #0b1f3a; }
   .key-private { color: var(--yellow); }
 
   /* Arrow between agents */
@@ -242,23 +241,23 @@
   }
 
   .chain-container {
-    background: #201e1d;
-    border: 2px solid #201e1d;
+    background: #0b1f3a;
+    border: 2px solid #0b1f3a;
     padding: 16px;
     min-height: 120px;
     position: relative;
-    --bg: #171514;
-    --border: #3a3735;
-    --text: #f3f2f2;
+    --bg: #07142a;
+    --border: #1c3457;
+    --text: #f4f6f8;
     --dim: #a3a09e;
     --green: #6fcf8f;
-    --red: #ff9783;
+    --red: #8fc0f5;
     --red-dim: #4a231c;
     --yellow: #e0b56a;
-    --cyan: #c9c6c4;
-    --agent-a: #f3f2f2;
-    --agent-b: #ff9783;
-    color: #d7d3d3;
+    --cyan: #b9c7d8;
+    --agent-a: #f4f6f8;
+    --agent-b: #8fc0f5;
+    color: #cbd6e3;
   }
 
   .chain-records {
@@ -286,7 +285,7 @@
   }
 
   .chain-record.tampered {
-    border-color: var(--red) !important;
+    border-color: #9a4a00 !important;
     background: var(--red-dim) !important;
     animation: tamperShake 0.5s ease-in-out;
   }
@@ -337,18 +336,18 @@
 
   /* Verification panel — stays dark (terminal output) */
   .verify-panel {
-    background: #201e1d;
-    border: 2px solid #201e1d;
+    background: #0b1f3a;
+    border: 2px solid #0b1f3a;
     padding: 20px;
     margin: 20px 0;
     font-size: 13px;
     line-height: 1.8;
     font-family: var(--mono);
     --green: #6fcf8f;
-    --red: #ff9783;
+    --red: #8fc0f5;
     --yellow: #e0b56a;
     --dim: #a3a09e;
-    color: #d7d3d3;
+    color: #cbd6e3;
   }
 
   .verify-line {
@@ -364,7 +363,7 @@
   }
 
   .verify-pass { color: var(--green); }
-  .verify-fail { color: var(--red); }
+  .verify-fail { color: #9a4a00; }
   .verify-warn { color: var(--yellow); }
   .verify-info { color: var(--dim); }
   .verify-header { color: var(--yellow); font-weight: 600; }
@@ -392,20 +391,20 @@
   button:active { transform: translateY(0); }
 
   .btn-primary {
-    background: #ec3013;
+    background: #1d5fae;
     color: #fff;
-    border-color: #ec3013;
+    border-color: #1d5fae;
   }
 
-  .btn-primary:hover { background: #ae1800; border-color: #ae1800; }
+  .btn-primary:hover { background: #0b1f3a; border-color: #0b1f3a; }
 
   .btn-danger {
     background: transparent;
-    color: var(--red);
-    border-color: var(--red);
+    color: #9a4a00;
+    border-color: #9a4a00;
   }
 
-  .btn-danger:hover { background: #ffe0d9; }
+  .btn-danger:hover { background: #d8e7f8; }
 
   .btn-secondary {
     background: transparent;
@@ -432,12 +431,12 @@
   .step-dot {
     width: 8px;
     height: 8px;
-    background: rgba(32,30,29,0.25);
+    background: rgba(11, 31, 58,0.25);
     transition: background 0.3s;
   }
 
-  .step-dot.active { background: #ec3013; }
-  .step-dot.done { background: #201e1d; }
+  .step-dot.active { background: #1d5fae; }
+  .step-dot.done { background: #0b1f3a; }
 
   /* Narrative text */
   .narrative {
@@ -449,9 +448,9 @@
     line-height: 1.6;
   }
 
-  .narrative strong { color: #201e1d; font-weight: 700; }
-  .narrative em { color: #b45309; font-style: normal; }
-  .narrative .bad { color: #ec3013; }
+  .narrative strong { color: #0b1f3a; font-weight: 700; }
+  .narrative em { color: #8a5200; font-style: normal; }
+  .narrative .bad { color: #9a4a00; }
 
   /* Footer */
   footer {
@@ -463,15 +462,15 @@
   }
 
   footer a {
-    color: #ec3013;
+    color: #1d5fae;
     text-decoration: none;
   }
 
   footer a:hover { text-decoration: underline; }
 
   .install-box {
-    background: #201e1d;
-    border: 1px solid #201e1d;
+    background: #0b1f3a;
+    border: 1px solid #0b1f3a;
     padding: 12px 20px;
     display: inline-block;
     margin: 12px 0;
@@ -479,7 +478,7 @@
   }
 
   .install-box code {
-    color: #d7d3d3;
+    color: #cbd6e3;
     font-family: var(--mono);
   }
 
@@ -493,25 +492,13 @@
     header h1 { font-size: 22px; }
   }
 </style>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
 </head>
 <body>
+<!-- site-top --><div class="fr-top" role="banner"><div class="fr-in"><a class="fr-logo" href="/"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 12 79 30v36L48 84 17 66V30Z" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="48" cy="48" r="11" fill="currentColor"/></svg>AIR Blackbox</a><div class="fr-links" role="navigation" aria-label="Main"><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping">Docs</a><a href="/blog/">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a></div><details class="fr-menu"><summary>Menu</summary><div><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping">Docs</a><a href="/blog/">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="/quickstart">Quickstart</a><a href="/spec">Spec</a><a href="/guides">Guides</a></div></details></div></div><div class="fr-trace" aria-hidden="true"><svg viewBox="0 0 63 15" preserveAspectRatio="none"><path/></svg></div><!-- /site-top -->
 
-<nav class="site-nav">
-  <div class="site-nav-inner">
-    <a href="/" class="site-nav-logo">AIR <span>Blackbox</span></a>
-    <button class="nav-toggle" onclick="document.querySelector('.site-nav-links').classList.toggle('open')" aria-label="Menu">☰</button>
-    <div class="site-nav-links">
-      <a href="/">Home</a>
-      <a href="/scan">Scan</a>
-      <a href="/which-product">Products</a>
-      <a href="/blog/">Blog</a>
-      <a href="/demo/signed-handoff" class="active">Demo</a>
-      <a href="/compliance-mapping">Docs</a>
-      <a href="https://github.com/airblackbox/airblackbox" target="_blank">GitHub</a>
-      <a href="https://pypi.org/project/air-blackbox/" class="nav-cta" target="_blank">PyPI</a>
-    </div>
-  </div>
-</nav>
+
 
 <div class="container">
   <header>
@@ -871,5 +858,6 @@ function resetDemo() {
 updateStepDots();
 </script>
 
+<!-- site-foot --><div class="fr-foot" role="contentinfo"><div class="fr-in"><a href="/verify">Verify a file</a><a href="/compliance-mapping">Compliance mapping</a><a href="/spec">Spec</a><a href="/blog/">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="https://pypi.org/project/air-blackbox/">PyPI</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:jason@airblackbox.ai">Contact</a><p>AIR Blackbox helps you gather evidence. It does not certify compliance. Apache 2.0. © 2026 AIR Blackbox</p></div></div><!-- /site-foot -->
 </body>
 </html>

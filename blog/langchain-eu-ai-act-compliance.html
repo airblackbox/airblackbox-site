@@ -56,7 +56,6 @@
     </script>
 
     <style>
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap');
         * {
             margin: 0;
             padding: 0;
@@ -64,16 +63,16 @@
         }
 
         :root {
-            --bg-primary: #f3f2f2;
-            --bg-secondary: #eae9e9;
-            --bg-tertiary: #eae9e9;
-            --accent: #ec3013;
-            --accent-dark: #ae1800;
-            --text-primary: #201e1d;
-            --text-secondary: #6b6866;
-            --border: rgba(32,30,29,0.35);
-            --success: #1a7f37;
-            --warning: #b45309;
+            --bg-primary: #f4f6f8;
+            --bg-secondary: #e7eef6;
+            --bg-tertiary: #e7eef6;
+            --accent: #1d5fae;
+            --accent-dark: #0b1f3a;
+            --text-primary: #0b1f3a;
+            --text-secondary: #46566c;
+            --border: rgba(11, 31, 58,0.35);
+            --success: #17692f;
+            --warning: #8a5200;
         }
 
         html {
@@ -83,7 +82,7 @@
         body {
             background-color: var(--bg-primary);
             color: var(--text-primary);
-            font-family: 'Archivo', system-ui, sans-serif;
+            font-family: B612, system-ui, sans-serif;
             line-height: 1.6;
         }
 
@@ -141,7 +140,7 @@
 
         /* Hero Section */
         .hero {
-            background: #eae9e9;
+            background: #e7eef6;
             border-bottom: 1px solid var(--border);
             padding: 4rem 1.5rem;
         }
@@ -207,12 +206,12 @@
             background-color: var(--bg-tertiary);
             padding: 0.2em 0.4em;
             border-radius: 0;
-            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            font-family: B612Mono, B612Mono, monospace;
             font-size: 0.9em;
         }
 
         pre {
-            background-color: #201e1d;
+            background-color: #0b1f3a;
             border: 1px solid var(--border);
             border-radius: 0;
             padding: 1.5rem;
@@ -225,7 +224,7 @@
             background: none;
             padding: 0;
             font-size: 0.85rem;
-            color: #d7d3d3;
+            color: #cbd6e3;
         }
 
         /* Lists */
@@ -343,21 +342,13 @@
             }
         }
     </style>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
 </head>
 <body>
+<!-- site-top --><div class="fr-top" role="banner"><div class="fr-in"><a class="fr-logo" href="/"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 12 79 30v36L48 84 17 66V30Z" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="48" cy="48" r="11" fill="currentColor"/></svg>AIR Blackbox</a><div class="fr-links" role="navigation" aria-label="Main"><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping">Docs</a><a href="/blog/" aria-current="true">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a></div><details class="fr-menu"><summary>Menu</summary><div><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping">Docs</a><a href="/blog/" aria-current="true">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="/quickstart">Quickstart</a><a href="/spec">Spec</a><a href="/guides">Guides</a></div></details></div></div><div class="fr-trace" aria-hidden="true"><svg viewBox="0 0 63 15" preserveAspectRatio="none"><path/></svg></div><!-- /site-top -->
     <!-- Navigation -->
-    <nav style="background:#f3f2f2;border-bottom:1px solid rgba(32,30,29,0.35);padding:16px 0;">
-      <div style="max-width:900px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;">
-        <a href="/" style="color:#201e1d;font-weight:700;font-size:18px;text-decoration:none;">AIR <span style="color:#ec3013;">Blackbox</span></a>
-        <span class="links" style="display:flex;gap:20px;">
-          <a href="/" style="color:#6b6866;text-decoration:none;">Home</a>
-          <a href="/compliance-mapping" style="color:#6b6866;text-decoration:none;">Docs</a>
-          <a href="/blog/" style="color:#ec3013;text-decoration:none;">Blog</a>
-          <a href="https://github.com/airblackbox/airblackbox" style="color:#6b6866;text-decoration:none;">GitHub</a>
-          <a href="https://pypi.org/project/air-blackbox/" style="color:#6b6866;text-decoration:none;">PyPI</a>
-        </span>
-      </div>
-    </nav>
+    
 
     <!-- Hero Section -->
     <section class="hero">
@@ -634,7 +625,7 @@ Recommendations:
 executor = AgentExecutor(agent=agent, tools=tools)
 result = executor.invoke({"input": "What is 2+2?"})
 
-# AFTER: Full compliance
+# AFTER: With an audit trail and oversight
 from air_blackbox import AIRBlackbox, AuditConfig
 
 config = AuditConfig(risk_level="high")
@@ -793,9 +784,9 @@ try:
 except Exception as e:
     print(f"Injection detected and blocked: {e}")</code></pre>
 
-        <h2>Real-World Architecture: A Compliant LangChain Setup</h2>
+        <h2>Real-World Architecture: A LangChain Setup with Audit Trails and Oversight</h2>
 
-        <p>Here is what a production-ready, EU AI Act compliant LangChain architecture looks like:</p>
+        <p>Here is what a production-ready, LangChain architecture built with the EU AI Act in mind looks like:</p>
 
         <pre><code>#!/usr/bin/env python3
 from langchain.agents import AgentExecutor, create_openai_tools_agent
@@ -874,7 +865,7 @@ config = AuditConfig(
 
 blackbox = AIRBlackbox(executor, config=config)
 
-# Step 8: Execute agent with full compliance
+# Step 8: Execute agent with recording on
 result = blackbox.invoke({"input": "Delete record 123"})
 
 # Step 9: Export compliance evidence
@@ -945,7 +936,7 @@ pdf = blackbox.export_evidence(format="pdf")
 with open("evidence.pdf", "wb") as f:
     f.write(pdf)</code></pre>
 
-        <p>Done. You now have EU AI Act compliant LangChain agents with full audit trails, human oversight, and exportable evidence for auditors.</p>
+        <p>Done. You now have LangChain agents with full audit trails, human oversight, and exportable evidence for auditors. That supports your compliance work. It does not certify it.</p>
 
         <h2>Conclusion</h2>
 
@@ -982,13 +973,4 @@ with open("evidence.pdf", "wb") as f:
     </article>
 
     <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p class="copyright">&copy; 2026 AIR Blackbox. All rights reserved.</p>
-            <div class="links">
-                <a href="https://github.com/airblackbox/airblackbox">GitHub</a>
-                <a href="https://pypi.org/project/air-blackbox">PyPI</a>
-                <a href="/terms">Terms</a>
-            </div>
-        </div>
-    </footer>
+    

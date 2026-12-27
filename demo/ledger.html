@@ -5,19 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AIR Blackbox - Live Tamper-Evidence Demo</title>
 <meta name="description" content="Watch a real HMAC-SHA256 audit chain break when you tamper with an AI transaction. The cryptography runs live in your browser - the same algorithm the shipped package writes.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap');
   :root{
-    --bg:#f3f2f2; --panel:#eae9e9; --panel-2:#eae9e9; --line:rgba(32,30,29,0.35);
-    --ink:#201e1d; --dim:#6b6866; --faint:#8a8785;
-    --amber:#ec3013; --amber-soft:#ae1800; --green:#1a7f37; --red:#ec3013;
-    --cyan:#6b6866;
-    --mono:'JetBrains Mono',ui-monospace,monospace;
-    --disp:'Archivo',system-ui,sans-serif;
-    --body:'Archivo',system-ui,sans-serif;
+    --bg:#f4f6f8; --panel:#e7eef6; --panel-2:#e7eef6; --line:rgba(11, 31, 58,0.35);
+    --ink:#0b1f3a; --dim:#46566c; --faint:#a3b4ca;
+    --amber:#1d5fae; --amber-soft:#0b1f3a; --green:#17692f; --red:#ffc24a;
+    --cyan:#46566c;
+    --mono:B612Mono,ui-monospace,monospace;
+    --disp:B612,system-ui,sans-serif;
+    --body:B612,system-ui,sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box;border-radius:0!important}
   html{scroll-behavior:smooth}
@@ -30,11 +26,11 @@
   code,kbd{font-family:var(--mono)}
 
   /* topbar */
-  .top{border-top:2px solid #201e1d;border-bottom:2px solid #201e1d;position:sticky;top:0;background:#f3f2f2;z-index:50}
+  .top{border-top:2px solid #0b1f3a;border-bottom:2px solid #0b1f3a;position:sticky;top:0;background:#f4f6f8;z-index:50}
   .top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-  .brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;letter-spacing:0.5px;color:#201e1d}
-  .brand .rec{width:10px;height:10px;background:#ec3013;box-shadow:0 0 0 0 rgba(236,48,19,0.6);animation:pulse 2.4s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(236,48,19,0.5)}70%{box-shadow:0 0 0 7px rgba(236,48,19,0)}100%{box-shadow:0 0 0 0 rgba(236,48,19,0)}}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;letter-spacing:0.5px;color:#0b1f3a}
+  .brand .rec{width:10px;height:10px;background:#1d5fae;box-shadow:0 0 0 0 rgba(29, 95, 174,0.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(29, 95, 174,0.5)}70%{box-shadow:0 0 0 7px rgba(29, 95, 174,0)}100%{box-shadow:0 0 0 0 rgba(29, 95, 174,0)}}
   .top nav{display:flex;gap:22px;font-size:13px;font-family:var(--mono)}
   .top nav a{color:var(--dim)}.top nav a:hover{color:var(--ink)}
   @media(max-width:680px){.top nav{display:none}}
@@ -50,10 +46,10 @@
   .badge b{color:var(--green);font-weight:500}
 
   /* instrument panel — stays dark (brand ink) */
-  .panel{background:#201e1d;border:2px solid #201e1d;margin-top:38px;overflow:hidden;
-    --bg:#171514; --panel:#171514; --panel-2:#201e1d; --line:#3a3735;
-    --ink:#f3f2f2; --dim:#b8b5b3; --faint:#8a8785;
-    --amber:#ff9783; --amber-soft:#ffb3a3; --green:#6fcf8f; --red:#ff9783; --cyan:#c9c6c4;
+  .panel{background:#0b1f3a;border:2px solid #0b1f3a;margin-top:38px;overflow:hidden;
+    --bg:#07142a; --panel:#07142a; --panel-2:#0b1f3a; --line:#1c3457;
+    --ink:#f4f6f8; --dim:#a9b9cf; --faint:#a3b4ca;
+    --amber:#8fc0f5; --amber-soft:#b4d3f5; --green:#6fcf8f; --red:#8fc0f5; --cyan:#b9c7d8;
     color:var(--ink);
   }
   .panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(0,0,0,0.25)}
@@ -61,7 +57,7 @@
   .dot{width:11px;height:11px}
   .verdict{font-family:var(--disp);font-weight:700;font-size:14px;letter-spacing:1px;padding:6px 14px;transition:all .25s;display:flex;align-items:center;gap:8px}
   .verdict.ok{color:var(--green);background:rgba(111,207,143,0.1);border:1px solid rgba(111,207,143,0.3)}
-  .verdict.fail{color:var(--red);background:rgba(255,151,131,0.1);border:1px solid rgba(255,151,131,0.35)}
+  .verdict.fail{color:#ffc24a;background:rgba(255,151,131,0.1);border:1px solid rgba(255,151,131,0.35)}
   .verdict.idle{color:var(--dim);background:rgba(255,255,255,0.03);border:1px solid var(--line)}
 
   .ledger{padding:8px 18px 18px}
@@ -70,9 +66,9 @@
   .rec-card{position:relative;border:1px solid var(--line);background:var(--bg);margin-top:18px;transition:border-color .25s, box-shadow .25s}
   .rec-card.broken{border-color:rgba(255,151,131,0.65)}
   .link{height:18px;margin:0 auto;width:2px;background:linear-gradient(var(--green),rgba(111,207,143,0.15));position:relative}
-  .link.broken{background:linear-gradient(var(--red),rgba(255,151,131,0.1))}
+  .link.broken{background:linear-gradient(#ffc24a,rgba(255,151,131,0.1))}
   .link::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:7px;height:7px;background:var(--green)}
-  .link.broken::after{background:var(--red)}
+  .link.broken::after{background:#ffc24a}
   .genesis{font-family:var(--mono);font-size:11px;color:var(--faint);text-align:center;padding-top:6px}
 
   .rc-head{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;border-bottom:1px solid var(--line)}
@@ -90,19 +86,19 @@
   .rc-hash{padding:10px 15px;border-top:1px solid var(--line);background:rgba(0,0,0,0.22);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .rc-hash .lab{font-family:var(--mono);font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:0.5px}
   .rc-hash .hash{font-family:var(--mono);font-size:12px;color:var(--green);word-break:break-all;flex:1;min-width:200px}
-  .rc-hash .hash.broken{color:var(--red)}
+  .rc-hash .hash.broken{color:#ffc24a}
   .chip{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.5px;padding:3px 8px}
   .chip.ok{color:var(--green);background:rgba(111,207,143,0.12)}
-  .chip.fail{color:var(--red);background:rgba(255,151,131,0.12)}
+  .chip.fail{color:#ffc24a;background:rgba(255,151,131,0.12)}
 
   /* controls */
   .controls{display:flex;gap:11px;flex-wrap:wrap;padding:16px 18px;border-top:1px solid var(--line);background:rgba(0,0,0,0.18)}
   button{font-family:var(--disp);font-weight:600;font-size:14px;letter-spacing:0.4px;border:none;padding:11px 20px;cursor:pointer;transition:all .18s}
-  .btn-primary{background:#ec3013;color:#fff}
-  .btn-primary:hover{background:#ae1800}
+  .btn-primary{background:#1d5fae;color:#fff}
+  .btn-primary:hover{background:#0b1f3a}
   .btn-ghost{background:transparent;color:var(--dim);border:1px solid var(--line)}
   .btn-ghost:hover{color:var(--ink);border-color:var(--faint)}
-  .btn-danger{background:transparent;color:var(--red);border:1px solid rgba(255,151,131,0.4)}
+  .btn-danger{background:transparent;color:#ffc24a;border:1px solid rgba(255,151,131,0.4)}
   .btn-danger:hover{background:rgba(255,151,131,0.1)}
   .key-row{display:flex;align-items:center;gap:9px;margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--faint)}
   .key-row input{font-family:var(--mono);font-size:12px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink);padding:8px 10px;width:150px}
@@ -119,7 +115,7 @@
   .sig-verdict{font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:0.8px;padding:5px 11px}
   .sig-verdict.idle{color:var(--dim);background:rgba(255,255,255,0.03);border:1px solid var(--line)}
   .sig-verdict.ok{color:var(--green);background:rgba(111,207,143,0.1);border:1px solid rgba(111,207,143,0.35)}
-  .sig-verdict.fail{color:var(--red);background:rgba(255,151,131,0.1);border:1px solid rgba(255,151,131,0.35)}
+  .sig-verdict.fail{color:#ffc24a;background:rgba(255,151,131,0.1);border:1px solid rgba(255,151,131,0.35)}
   .sig-body{margin:12px 0 0}
   .sig-row{display:flex;gap:10px;margin-bottom:5px;flex-wrap:wrap}
   .sig-lbl{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:0.5px;color:var(--faint);min-width:200px}
@@ -150,29 +146,30 @@
   .card .ic{font-family:var(--mono);font-size:12px;color:var(--amber);margin-bottom:14px;letter-spacing:1px}
 
   /* code block — stays dark (brand ink terminal) */
-  .code{background:#201e1d;border:2px solid #201e1d;overflow:hidden;margin-top:22px;
-    --line:#3a3735; --ink:#f3f2f2; --dim:#b8b5b3; --faint:#8a8785;
-    --amber:#ff9783; --amber-soft:#ffb3a3; --green:#6fcf8f; --red:#ff9783; --cyan:#c9c6c4;
-    color:#d7d3d3;
+  .code{background:#0b1f3a;border:2px solid #0b1f3a;overflow:hidden;margin-top:22px;
+    --line:#1c3457; --ink:#f4f6f8; --dim:#a9b9cf; --faint:#a3b4ca;
+    --amber:#8fc0f5; --amber-soft:#b4d3f5; --green:#6fcf8f; --red:#8fc0f5; --cyan:#b9c7d8;
+    color:#cbd6e3;
   }
   .code-head{display:flex;align-items:center;gap:7px;padding:11px 15px;border-bottom:1px solid var(--line);background:rgba(255,255,255,0.02)}
   .code-head .t{font-family:var(--mono);font-size:12px;color:var(--faint);margin-left:8px}
   .code pre{padding:18px 16px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.75}
   .code .c{color:var(--faint)} .code .g{color:var(--green)} .code .a{color:var(--amber-soft)} .code .w{color:var(--ink)} .code .cy{color:var(--cyan)}
 
-  .formula{font-family:var(--mono);font-size:13.5px;color:#f3f2f2;background:#201e1d;border:1px solid #201e1d;border-left:3px solid #ec3013;padding:16px 18px;margin-top:18px;line-height:1.9;overflow-x:auto}
-  .formula .hl{color:#ff9783}
+  .formula{font-family:var(--mono);font-size:13.5px;color:#f4f6f8;background:#0b1f3a;border:1px solid #0b1f3a;border-left:3px solid #1d5fae;padding:16px 18px;margin-top:18px;line-height:1.9;overflow-x:auto}
+  .formula .hl{color:#8fc0f5}
 
   .note{border:1px solid var(--line);padding:18px 20px;background:var(--panel);margin-top:26px;font-size:14px;color:var(--dim);font-weight:400}
   .note b{color:var(--ink);font-weight:600}
 
-  footer{border-top:2px solid #201e1d;padding:34px 0;margin-top:30px}
+  footer{border-top:2px solid #0b1f3a;padding:34px 0;margin-top:30px}
   .foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-size:12px;color:var(--faint)}
   .foot a{color:var(--dim)}.foot a:hover{color:var(--ink)}
 
   .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
   .disclaimer{font-family:var(--mono);font-size:11.5px;color:var(--faint);text-align:center;padding:22px 0 0;line-height:1.7}
 </style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
@@ -285,7 +282,7 @@
     </div>
 
     <div class="code">
-      <div class="code-head"><span class="dot" style="background:#6b6866"></span><span class="dot" style="background:#8a8785"></span><span class="dot" style="background:#c9c6c4"></span><span class="t">your terminal</span></div>
+      <div class="code-head"><span class="dot" style="background:#46566c"></span><span class="dot" style="background:#a3b4ca"></span><span class="dot" style="background:#b9c7d8"></span><span class="t">your terminal</span></div>
 <pre><span class="c"># 1. scan your AI project for gaps (free, runs locally)</span>
 <span class="g">$</span> <span class="w">pip install air-blackbox</span>
 <span class="g">$</span> <span class="w">air-blackbox comply --scan . -v</span>
@@ -313,7 +310,7 @@
     <h2 style="font-size:clamp(20px,3vw,28px)">Reproduce the demo's hashes in your own terminal.</h2>
     <p class="lead">Two snippets. The first reproduces the genesis record. The second reproduces a <em>chained</em> record, where the previous hash feeds in as raw bytes, exactly what the inspector shows. Paste either into any Python 3.</p>
     <div class="code">
-      <div class="code-head"><span class="dot" style="background:#6b6866"></span><span class="dot" style="background:#8a8785"></span><span class="dot" style="background:#c9c6c4"></span><span class="t">record 1 of 3 &mdash; genesis</span></div>
+      <div class="code-head"><span class="dot" style="background:#46566c"></span><span class="dot" style="background:#a3b4ca"></span><span class="dot" style="background:#b9c7d8"></span><span class="t">record 1 of 3 &mdash; genesis</span></div>
 <pre><span class="g">$</span> <span class="w">python3 -c '</span>
 <span class="w">import hmac, hashlib, json</span>
 <span class="w">rec = {"action":"screen_resume","candidate":"Jos\u00e9 R\u00edos","decision":"advance",</span>
@@ -325,7 +322,7 @@
 <span class="c"># = txn-001's chain_hash on the card above. note: json escapes the unicode name.</span></pre>
     </div>
     <div class="code" style="margin-top:14px">
-      <div class="code-head"><span class="dot" style="background:#6b6866"></span><span class="dot" style="background:#8a8785"></span><span class="dot" style="background:#c9c6c4"></span><span class="t">record 2 of 3 &mdash; chained (prev_hash as raw bytes)</span></div>
+      <div class="code-head"><span class="dot" style="background:#46566c"></span><span class="dot" style="background:#a3b4ca"></span><span class="dot" style="background:#b9c7d8"></span><span class="t">record 2 of 3 &mdash; chained (prev_hash as raw bytes)</span></div>
 <pre><span class="g">$</span> <span class="w">python3 -c '</span>
 <span class="w">import hmac, hashlib, json</span>
 <span class="w">prev = bytes.fromhex(</span>            <span class="c"># the hex from record 1, as RAW bytes</span>
