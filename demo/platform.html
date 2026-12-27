@@ -151,7 +151,6 @@ header.hero p { color: var(--dim); font-size: 15px; max-width: 640px; margin: 10
     <div class="nav-links">
       <a href="https://airblackbox.ai/">Home</a>
       <a href="https://airblackbox.ai/demo/hub">Demos</a>
-      <a href="https://github.com/airblackbox/air-platform" target="_blank">air-platform</a>
       <a href="https://github.com/airblackbox/airblackbox" target="_blank">GitHub</a>
       <a href="https://pypi.org/project/air-blackbox/" class="cta" target="_blank">PyPI</a>
     </div>
@@ -196,7 +195,7 @@ header.hero p { color: var(--dim); font-size: 15px; max-width: 640px; margin: 10
         <div class="dot" style="background:#6b6866"></div>
         <div class="dot" style="background:#8a8785"></div>
         <div class="dot" style="background:#c9c6c4"></div>
-        <span class="term-title">air-platform — zsh</span>
+        <span class="term-title">airblackbox — zsh</span>
       </div>
       <div class="term-body" id="term"><span class="d">Click </span><span class="y">1 · Boot the stack</span><span class="d"> to begin.</span>
 <span class="cursor"></span></div>
@@ -226,7 +225,7 @@ header.hero p { color: var(--dim); font-size: 15px; max-width: 640px; margin: 10
   <div class="cta-box">
     <h2>Run the real thing</h2>
     <p>Same stack, your machine, one command. Nothing leaves your infrastructure.</p>
-    <code>git clone https://github.com/airblackbox/air-platform && cd air-platform && make up</code>
+    <code>git clone https://github.com/airblackbox/airblackbox && cd airblackbox && make up</code>
   </div>
 
   <div class="foot">
@@ -254,7 +253,7 @@ async function tline(html, delay = 60) { tprint(html); await sleep(delay); }
 async function tcmd(cmd) {
   const cur = term.querySelector('.cursor');
   const span = document.createElement('span');
-  span.innerHTML = '<span class="g">➜</span> <span class="c">~/air-platform</span> <span class="d">$</span> ';
+  span.innerHTML = '<span class="g">➜</span> <span class="c">~/airblackbox</span> <span class="d">$</span> ';
   term.insertBefore(span, cur);
   const t = document.createElement('span');
   t.className = 'w';
