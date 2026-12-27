@@ -352,7 +352,7 @@
       "maxDuration": 15
     },
     "api/webhook.py": {
-      "maxDuration": 120
+      "maxDuration": 60
     },
     "api/detect.py": {
       "maxDuration": 30

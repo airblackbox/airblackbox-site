@@ -35,10 +35,9 @@ def get(monkeypatch):
     return call
 
 
-@pytest.mark.parametrize("env", [{}, {"PRO_CHECKOUT": "on"}, {"PRO_IMAGE_ID": "42"}, {"PRO_CHECKOUT": "off", "PRO_IMAGE_ID": "42"}])
-def test_pro_cannot_be_bought_before_a_server_can_be_built(get, monkeypatch, env):
-    for k in ("PRO_CHECKOUT", "PRO_IMAGE_ID"):
-        monkeypatch.delenv(k, raising=False)
+@pytest.mark.parametrize("env", [{}, {"PRO_CHECKOUT": "off"}])
+def test_pro_is_not_on_sale_until_it_is_switched_on(get, monkeypatch, env):
+    monkeypatch.delenv("PRO_CHECKOUT", raising=False)
     for k, v in env.items():
         monkeypatch.setenv(k, v)
     out, sent = get("/api/checkout?plan=pro")
@@ -47,7 +46,6 @@ def test_pro_cannot_be_bought_before_a_server_can_be_built(get, monkeypatch, env
 
 def test_pro_is_299_a_month_and_marked_for_the_webhook(get, monkeypatch):
     monkeypatch.setenv("PRO_CHECKOUT", "on")
-    monkeypatch.setenv("PRO_IMAGE_ID", "42")
     out, sent = get("/api/checkout?plan=pro")
     assert out["Location"] == "https://checkout.stripe.com/c/1"
     s = sent[0]

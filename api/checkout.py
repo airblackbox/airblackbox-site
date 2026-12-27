@@ -4,9 +4,8 @@ AIR Blackbox - Stripe Checkout
 Sells scan credit packs (one-time): GET /api/checkout?pack=500|2000|10000&key=airbb_sk_...
 Sells Pro (monthly):                GET /api/checkout?plan=pro
 
-Pro is on sale only while PRO_CHECKOUT is "on" and PRO_IMAGE_ID names the server
-image that api/webhook.py copies for each customer. Otherwise the link goes to
-the pricing section, so nobody can pay for a server we cannot build.
+Pro is on sale only while PRO_CHECKOUT is "on". Otherwise the link goes to the
+pricing section.
 
 Uses stdlib only (no stripe package) for maximum compatibility.
 """
@@ -49,7 +48,7 @@ class handler(BaseHTTPRequestHandler):
                 "line_items[0][price_data][unit_amount]": str(PRO_PRICE_CENTS),
                 "line_items[0][price_data][recurring][interval]": "month",
                 "line_items[0][price_data][product_data][name]": "AIR Blackbox Pro",
-                "line_items[0][price_data][product_data][description]": "A dedicated server for your team, set up and run by us",
+                "line_items[0][price_data][product_data][description]": "Set-up help, a test that every decision is recorded, and a monthly check",
                 "line_items[0][quantity]": "1",
                 "custom_fields[0][key]": "company",
                 "custom_fields[0][label][type]": "custom",
@@ -105,8 +104,7 @@ class handler(BaseHTTPRequestHandler):
 
     @staticmethod
     def _pro_on_sale():
-        return bool(STRIPE_SECRET_KEY and os.environ.get("PRO_IMAGE_ID")
-                    and os.environ.get("PRO_CHECKOUT", "").lower() == "on")
+        return bool(STRIPE_SECRET_KEY) and os.environ.get("PRO_CHECKOUT", "").lower() == "on"
 
     def _start_checkout(self, params):
         try:
