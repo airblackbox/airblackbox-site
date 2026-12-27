@@ -1,14 +1,21 @@
 """
-AIR Blackbox Pro - Stripe Webhook Handler
-Handles: checkout.session.completed -> provision VPS
-         customer.subscription.deleted -> tear down VPS
+AIR Blackbox - Stripe webhook, and the set-up of Pro servers.
 
-Deployed as a Vercel serverless function at /api/webhook
+  Stripe  -> checkout.session.completed      credit a scan pack, or build a Pro server
+  Stripe  -> customer.subscription.deleted   switch the server off and tell the operator
+  server  -> {"server_ready": ...}           check the server, then email the customer
+
+A customer is told their server is ready only after this function has opened it
+over HTTPS and used their key. Anything that goes wrong emails the operator.
+
+A Pro server is a copy of PRO_IMAGE_ID, a private DigitalOcean snapshot that
+already holds the software and the model.
 """
 
 from http.server import BaseHTTPRequestHandler
 import hashlib
 import hmac
+import html as html_lib
 import json
 import os
 import re
@@ -28,11 +35,12 @@ DO_API_TOKEN = os.environ.get("DO_API_TOKEN", "")
 CLOUDFLARE_API_TOKEN = os.environ.get("CLOUDFLARE_API_TOKEN", "")
 CLOUDFLARE_ZONE_ID = os.environ.get("CLOUDFLARE_ZONE_ID", "")
 RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")
+PRO_IMAGE_ID = os.environ.get("PRO_IMAGE_ID", "")
+OPERATOR_EMAIL = os.environ.get("OPERATOR_EMAIL", "jason@airblackbox.ai")
 
 # ── Config ───────────────────────────────────────────────────────
 DO_REGION = "nyc1"
-DO_SIZE = "s-2vcpu-4gb"  # 4GB RAM - enough for Ollama + gateway stack
-DO_IMAGE = "ubuntu-22-04-x64"
+DO_SIZE = os.environ.get("PRO_SIZE", "s-4vcpu-8gb")  # the setup script asks for 8 GB
 DOMAIN = "airblackbox.ai"
 
 
@@ -106,14 +114,15 @@ class handler(BaseHTTPRequestHandler):
         content_length = int(self.headers.get("Content-Length", 0))
         body = self.rfile.read(content_length)
 
+        # A Pro server reporting in. It proves itself with the token it was built with.
+        if not self.headers.get("stripe-signature"):
+            code, result = handle_server_report(body)
+            return self._reply(code, result)
+
         # Verify Stripe signature
         sig_header = self.headers.get("stripe-signature", "")
         if not verify_stripe_signature(body, sig_header, STRIPE_WEBHOOK_SECRET):
-            self.send_response(400)
-            self.send_header("Content-Type", "application/json")
-            self.end_headers()
-            self.wfile.write(json.dumps({"error": "Invalid signature"}).encode())
-            return
+            return self._reply(400, {"error": "Invalid signature"})
 
         # Parse event
         event = json.loads(body)
@@ -125,14 +134,23 @@ class handler(BaseHTTPRequestHandler):
             product = session.get("metadata", {}).get("product", "")
             if product == "scan_credits":
                 result = handle_scan_credit_purchase(session)
+            elif product == "pro":
+                result = handle_pro_purchase(session)
             else:
-                result = handle_checkout(event)
+                # Not something this site sells. Never build a server for it.
+                alert_operator("A payment this site does not recognise",
+                               f"Stripe session {session.get('id', '')} has no known product. "
+                               "Nothing was set up. Check it in Stripe.")
+                result = {"status": "ignored", "reason": "unknown product"}
         elif event_type == "customer.subscription.deleted":
             result = handle_cancellation(event)
         else:
             result = {"status": "ignored", "event": event_type}
 
-        self.send_response(200)
+        self._reply(200, result)
+
+    def _reply(self, code, result):
+        self.send_response(code)
         self.send_header("Content-Type", "application/json")
         self.end_headers()
         self.wfile.write(json.dumps(result).encode())
@@ -145,154 +163,137 @@ class handler(BaseHTTPRequestHandler):
         self.wfile.write(json.dumps({"status": "ok", "service": "air-blackbox-webhook"}).encode())
 
 
-def handle_checkout(event):
-    """New Pro subscriber - provision their VPS."""
-    session = event["data"]["object"]
+def handle_pro_purchase(session):
+    """Someone bought Pro: build their server. Its own report finishes the job."""
     customer_id = session.get("customer", "")
-    customer_email = session.get("customer_details", {}).get("email", "")
-    subscription_id = session.get("subscription", "")
+    email = (session.get("customer_details") or {}).get("email", "")
+    if session.get("payment_status") not in ("paid", "no_payment_required"):
+        alert_operator("A Pro checkout finished without a payment", f"Customer {customer_id}, {email}.")
+        return {"status": "ignored", "reason": "not paid"}
 
-    # Idempotency: check if already provisioned by reading Stripe customer metadata
-    if customer_id and STRIPE_SECRET_KEY:
-        try:
-            existing = get_stripe_customer(customer_id)
-            existing_meta = existing.get("metadata", {})
-            if existing_meta.get("provision_status") in ("provisioning", "active"):
-                print(f"[WEBHOOK] Already provisioned for {customer_id}, re-sending email only")
-                send_welcome_email(
-                    customer_email,
-                    existing_meta.get("company_slug", ""),
-                    existing_meta.get("subdomain", ""),
-                    existing_meta.get("gateway_key", ""),
-                    existing_meta.get("vps_ip", ""),
-                )
-                return {"status": "already_provisioned", "subdomain": existing_meta.get("subdomain")}
-        except Exception as e:
-            print(f"[WEBHOOK] Idempotency check failed: {e}")
+    # Stripe delivers an event more than once. The first one wins.
+    r = _get_redis()
+    if not r or not r.set(f"pro:{session.get('id', '')}", "1", nx=True, ex=90 * 86400):
+        if not r:
+            alert_operator("A Pro purchase could not start", f"Redis is not configured. Customer {customer_id}, {email}.")
+        return {"status": "duplicate" if r else "error"}
 
-    # Get company name from custom fields
-    custom_fields = session.get("custom_fields", [])
-    company_name = ""
-    for field in custom_fields:
-        if field.get("key") == "company_name" or "company" in str(field.get("label", {})).lower():
-            company_name = field.get("text", {}).get("value", "")
-            break
-
-    # Generate slug from company name
-    slug = slugify(company_name) if company_name else f"pro-{customer_id[-8:]}"
-    subdomain = f"{slug}.{DOMAIN}"
-    gateway_key = f"gw_{secrets.token_hex(16)}"
-
-    droplet_id = None
-    droplet_ip = None
-
+    company = ""
+    for field in session.get("custom_fields") or []:
+        if field.get("key") == "company":
+            company = (field.get("text") or {}).get("value") or ""
+    # The random end keeps a company called "www" or "mcp" off our own names,
+    # and two companies with one name apart.
+    slug = f"{slugify(company) or 'pro'}-{secrets.token_hex(3)}"
+    host = f"{slug}.{DOMAIN}"
+    droplet_id = ""
     try:
-        # Step 0: Mark as provisioning BEFORE creating resources (prevents duplicates on retry)
-        if customer_id and STRIPE_SECRET_KEY:
-            update_stripe_customer(customer_id, {
-                "provision_status": "provisioning",
-                "company_slug": slug,
-                "provisioned_at": str(int(time.time())),
-            })
-
-        # Step 1: Create DigitalOcean droplet
-        print(f"[WEBHOOK] Creating droplet for {slug}")
-        droplet_id, droplet_ip = create_droplet(slug, gateway_key)
-        print(f"[WEBHOOK] Droplet created: {droplet_id} at {droplet_ip}")
-
-        # Step 2: Create DNS record (slug.airblackbox.ai)
-        print(f"[WEBHOOK] Creating DNS record: {slug}.{DOMAIN}")
-        create_dns_record(slug, droplet_ip)
-
-        # Step 3: Update Stripe customer metadata (NO secrets stored here).
-        # gateway_key and vps_ip are sent via email only, not stored in Stripe.
+        droplet_id, ip = create_droplet(slug, host, customer_id)
+        create_dns_record(slug, ip)
         update_stripe_customer(customer_id, {
-            "company_slug": slug,
-            "subdomain": subdomain,
-            "droplet_id": str(droplet_id),
-            "provision_status": "active",
-        })
-
-        # Step 4: Update Stripe subscription metadata
-        if subscription_id:
-            update_stripe_subscription(subscription_id, {
-                "tier": "pro",
-                "vps_region": DO_REGION,
-            })
-
-        # Step 5: Send welcome email
-        print(f"[WEBHOOK] Sending welcome email to: {customer_email}")
-        print(f"[WEBHOOK] RESEND_API_KEY set: {bool(RESEND_API_KEY)}")
-        send_welcome_email(customer_email, slug, subdomain, gateway_key, droplet_ip)
-
-        return {
-            "status": "provisioning",
-            "subdomain": subdomain,
-            "droplet_id": droplet_id,
-        }
-
+            "company_slug": slug, "subdomain": host, "droplet_id": str(droplet_id),
+            "provision_status": "building", "provisioned_at": str(int(time.time()))})
     except Exception as e:
-        # Cleanup on partial failure: destroy orphaned resources
-        error_msg = str(e)[:200]
-        print(f"[WEBHOOK] Provisioning failed: {error_msg}")
-
-        # Try to clean up the droplet if it was created
-        try:
-            if droplet_id:
-                print(f"[WEBHOOK] Cleaning up orphaned droplet {droplet_id}")
-                destroy_droplet(droplet_id)
-        except Exception as cleanup_err:
-            print(f"[WEBHOOK] Droplet cleanup failed: {cleanup_err}")
-
-        # Try to clean up DNS if it was created
-        try:
-            if slug:
-                print(f"[WEBHOOK] Cleaning up orphaned DNS for {slug}")
-                delete_dns_record(slug)
-        except Exception as cleanup_err:
-            print(f"[WEBHOOK] DNS cleanup failed: {cleanup_err}")
-
-        # Update Stripe metadata to show failure
-        if customer_id:
+        error = str(e)[:300]
+        print(f"[PRO] build failed: {error}")
+        if droplet_id:
             try:
-                update_stripe_customer(customer_id, {
-                    "provision_status": f"failed: {error_msg[:100]}",
-                })
-            except Exception:
-                pass
-        return {"status": "error", "message": error_msg}
+                destroy_droplet(droplet_id)
+                delete_dns_record(slug)
+            except Exception as cleanup:
+                error += f" (clean-up also failed: {str(cleanup)[:150]})"
+        alert_operator("A paid Pro server failed to build",
+                       f"Customer {customer_id}, {email}, {company}. They have paid. Error: {error}")
+        send_email(email, "We are setting up your AIR Blackbox server",
+                   "<p>Thank you for buying AIR Blackbox Pro. Your server needs a hand from us, "
+                   "so we are finishing it ourselves and will email you when it is ready.</p>")
+        return {"status": "error"}
+
+    send_email(email, "Your AIR Blackbox server is being built",
+               f"<p>Thank you for buying AIR Blackbox Pro. We are building your server at "
+               f"<b>{host}</b>. We will email your key as soon as it has passed its checks.</p>")
+    alert_operator("New Pro customer", f"{company or 'No company given'}, {email}. Building {host}. "
+                   "You will get another email when it is ready. If none comes within 30 minutes, look at it.")
+    return {"status": "building", "host": host}
+
+
+def server_token(customer_id, host):
+    """What a server must show to report in. Only we can make it."""
+    return hmac.new(STRIPE_WEBHOOK_SECRET.encode(), f"pro-server:{customer_id}:{host}".encode(),
+                    hashlib.sha256).hexdigest()
+
+
+def handle_server_report(body):
+    """A server says it is ready, or that its setup failed."""
+    try:
+        d = json.loads(body)
+        customer_id, host, token = str(d["customer"]), str(d["host"]), str(d["token"])
+    except (ValueError, KeyError, TypeError):
+        return 400, {"error": "Invalid signature"}
+    if not STRIPE_WEBHOOK_SECRET or not hmac.compare_digest(token, server_token(customer_id, host)):
+        return 400, {"error": "Invalid signature"}
+
+    customer = get_stripe_customer(customer_id)
+    meta, email = customer.get("metadata") or {}, customer.get("email") or ""
+    if meta.get("subdomain") != host:
+        return 409, {"error": "unknown server"}
+    if meta.get("provision_status") == "active":
+        return 200, {"status": "active"}
+    if not d.get("server_ready"):
+        update_stripe_customer(customer_id, {"provision_status": "failed"})
+        alert_operator("A paid Pro server failed its setup",
+                       f"{host}, customer {customer_id}, {email}. Look at /var/log/air-setup.log on the server.")
+        return 200, {"status": "failed"}
+
+    key, password = str(d.get("gateway_key", "")), str(d.get("jaeger_password", ""))
+    problem = check_server(host, key)
+    if problem:
+        # 503: the server tries again. A new address and certificate take a while.
+        return 503, {"status": "not reachable yet", "problem": problem}
+    if not send_ready_email(email, host, key, password):
+        return 503, {"status": "email not sent"}
+    update_stripe_customer(customer_id, {"provision_status": "active"})
+    alert_operator("A Pro server is ready", f"{host} passed its checks and {email} has their key.")
+    return 200, {"status": "active"}
+
+
+def check_server(host, key):
+    """Use the server as the customer will. Returns what is wrong, or ""."""
+    def status(path, headers):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f"https://{host}{path}", headers=headers), timeout=15) as resp:
+                return resp.status
+        except urllib.error.HTTPError as e:
+            return e.code
+        except Exception as e:
+            return type(e).__name__
+    for path, headers, want in (("/health", {}, 200), ("/v1/audit", {}, 401),
+                                ("/v1/audit", {"X-Gateway-Key": key}, 200)):
+        got = status(path, headers)
+        if got != want:
+            return f"{path} {'with' if headers else 'without'} the key answered {got}, not {want}"
+    return ""
 
 
 def handle_cancellation(event):
-    """Subscription cancelled - tear down VPS."""
-    subscription = event["data"]["object"]
-    customer_id = subscription.get("customer", "")
-
+    """Pro ended. The server is switched off, not deleted: it holds the
+    customer's records, and deleting those cannot be undone."""
+    customer_id = event["data"]["object"].get("customer", "")
     try:
-        # Get customer metadata to find droplet
-        customer = get_stripe_customer(customer_id)
-        metadata = customer.get("metadata", {})
-        droplet_id = metadata.get("droplet_id", "")
-        slug = metadata.get("company_slug", "")
-
-        if droplet_id:
-            # Destroy the VPS
-            destroy_droplet(droplet_id)
-
-            # Remove DNS record
-            if slug:
-                delete_dns_record(slug)
-
-            # Update metadata
-            update_stripe_customer(customer_id, {
-                "provision_status": "terminated",
-                "terminated_at": str(int(time.time())),
-            })
-
-        return {"status": "terminated", "droplet_id": droplet_id}
-
+        meta = get_stripe_customer(customer_id).get("metadata") or {}
+        droplet_id = meta.get("droplet_id", "")
+        if not droplet_id:
+            return {"status": "ignored", "reason": "no server"}
+        do_request("POST", f"droplets/{droplet_id}/actions", {"type": "power_off"})
+        update_stripe_customer(customer_id, {"provision_status": "cancelled",
+                                             "cancelled_at": str(int(time.time()))})
+        alert_operator("A Pro customer cancelled",
+                       f"{meta.get('subdomain', '')} (server {droplet_id}) is switched off, and its records are "
+                       "still on it. It still costs money. Offer them a copy of their records, then delete it.")
+        return {"status": "switched off", "droplet_id": droplet_id}
     except Exception as e:
-        return {"status": "error", "message": str(e)}
+        alert_operator("A cancelled Pro server is still running", f"Customer {customer_id}. Error: {str(e)[:300]}")
+        return {"status": "error"}
 
 
 # ── Stripe helpers ───────────────────────────────────────────────
@@ -395,58 +396,44 @@ def do_request(method, path, data=None):
         raise Exception(f"DO API {method} {path}: {e.code} {error_body}")
 
 
-def create_droplet(slug, gateway_key):
-    """Create a DigitalOcean droplet with the Pro deploy script."""
-    # Generate secrets in Python so they are interpolated correctly.
-    # SECURITY: Never use quoted heredocs ('EOF') with shell variables -
-    # the quotes suppress interpolation and write literal $VAR strings.
-    trust_key = secrets.token_hex(32)
-    minio_password = secrets.token_hex(16)
-
-    user_data = f"""#!/bin/bash
-set -e
-
-# Install Docker
-curl -fsSL https://get.docker.com | sh
-
-# Clone the gateway repo
-git clone https://github.com/airblackbox/airblackbox.git /opt/airblackbox
-cd /opt/airblackbox
-
-# Write .env file with restrictive permissions (root-only read)
+def setup_script(customer_id, host):
+    """What a new server runs on its first start. Its keys are made on the
+    server and sent back once, over HTTPS. The token is only good for this host."""
+    report = json.dumps({"customer": customer_id, "host": host, "token": server_token(customer_id, host)})
+    return f"""#!/bin/bash
 umask 077
-cat > .env <<ENVEOF
-TRUST_SIGNING_KEY={trust_key}
-MINIO_ROOT_USER=airblackbox
-MINIO_ROOT_PASSWORD={minio_password}
-GATEWAY_KEY={gateway_key}
-ENVEOF
-chmod 600 .env
-
-# Start the Pro stack
-docker compose up -d
-
-# Post-boot cleanup: scrub secrets from disk after Docker has read them.
-# Docker Compose reads .env at startup and injects vars into containers.
-# Wait for containers to be running, then delete the plaintext .env.
-sleep 10
-if docker compose ps --status running | grep -q "gateway"; then
-    rm -f /opt/airblackbox/.env
-    echo "[AIR] .env scrubbed after successful container start"
-else
-    echo "[AIR] WARNING: containers not running, keeping .env for debug"
+exec > /var/log/air-setup.log 2>&1
+cd /opt/air-blackbox
+cat > /root/report.json <<'REPORT'
+{report}
+REPORT
+report() {{
+    curl -s -o /dev/null -w '%{{http_code}}' -m 90 -H 'Content-Type: application/json' -d @- https://{DOMAIN}/api/webhook
+}}
+if AIR_DOMAIN={host} bash deploy-enterprise.sh; then
+    value() {{ grep "^$1=" .env | tail -1 | cut -d= -f2-; }}
+    for try in $(seq 1 40); do
+        code=$(jq -c --arg k "$(value GATEWAY_KEY)" --arg p "$(value JAEGER_PASSWORD)" \\
+            '. + {{server_ready: true, gateway_key: $k, jaeger_password: $p}}' /root/report.json | report)
+        echo "report $try: $code"
+        [ "$code" = 200 ] && {{ rm -f /root/report.json; exit 0; }}
+        sleep 30
+    done
 fi
-
-# Scrub cloud-init log which may contain the user-data script
-sed -i '/TRUST_SIGNING_KEY\\|MINIO_ROOT_PASSWORD\\|GATEWAY_KEY/d' /var/log/cloud-init-output.log 2>/dev/null || true
+jq -c '. + {{server_ready: false}}' /root/report.json | report
 """
 
+
+def create_droplet(slug, host, customer_id):
+    """Copy the prepared server image."""
+    if not PRO_IMAGE_ID:
+        raise Exception("PRO_IMAGE_ID is not set")
     result = do_request("POST", "droplets", {
         "name": f"air-pro-{slug}",
         "region": DO_REGION,
         "size": DO_SIZE,
-        "image": DO_IMAGE,
-        "user_data": user_data,
+        "image": int(PRO_IMAGE_ID) if PRO_IMAGE_ID.isdigit() else PRO_IMAGE_ID,
+        "user_data": setup_script(customer_id, host),
         "tags": ["airblackbox-pro"],
         "monitoring": True,
     })
@@ -468,7 +455,8 @@ sed -i '/TRUST_SIGNING_KEY\\|MINIO_ROOT_PASSWORD\\|GATEWAY_KEY/d' /var/log/cloud
             break
 
     if not droplet_ip:
-        raise Exception(f"Droplet {droplet_id} created but no IP assigned after 60s")
+        destroy_droplet(droplet_id)
+        raise Exception(f"Server {droplet_id} got no address within 60 seconds, so it was deleted")
 
     return droplet_id, droplet_ip
 
@@ -518,66 +506,45 @@ def delete_dns_record(slug):
 
 # ── Email helper ─────────────────────────────────────────────────
 
-def send_welcome_email(to_email, slug, subdomain, gateway_key, ip):
-    """Send welcome email with Pro credentials via Resend."""
-    if not RESEND_API_KEY or not to_email:
-        return
-
-    html_body = f"""
-    <div style="font-family: -apple-system, sans-serif; max-width: 600px; margin: 0 auto; color: #e6edf3; background: #0d1117; padding: 2rem; border-radius: 12px;">
-        <h1 style="color: #58a6ff;">Your AIR Blackbox Pro is ready</h1>
-        <p style="color: #8b949e;">Your dedicated VPS has been provisioned. Here's everything you need to start scanning.</p>
-
-        <div style="background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0;">
-            <h3 style="color: #e6edf3; margin-top: 0;">Your Credentials</h3>
-            <p style="color: #8b949e; margin: 0.5rem 0;"><strong style="color: #e6edf3;">Gateway URL:</strong> <code style="color: #3fb950;">https://{subdomain}/v1</code></p>
-            <p style="color: #8b949e; margin: 0.5rem 0;"><strong style="color: #e6edf3;">Gateway Key:</strong> <code style="color: #3fb950;">{gateway_key}</code></p>
-            <p style="color: #8b949e; margin: 0.5rem 0;"><strong style="color: #e6edf3;">Jaeger Dashboard:</strong> <code style="color: #3fb950;">https://{subdomain}:16686</code></p>
-            <p style="color: #8b949e; margin: 0.5rem 0;"><strong style="color: #e6edf3;">Server IP:</strong> <code style="color: #3fb950;">{ip}</code></p>
-        </div>
-
-        <div style="background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0;">
-            <h3 style="color: #e6edf3; margin-top: 0;">Quick Start</h3>
-            <pre style="color: #3fb950; background: #0d1117; padding: 1rem; border-radius: 6px; overflow-x: auto; font-size: 14px;">pip install air-blackbox
-export AIR_GATEWAY=https://{subdomain}
-air-blackbox comply --scan . -v</pre>
-        </div>
-
-        <p style="color: #8b949e;">Your VPS includes the fine-tuned gap analysis model, Jaeger trace dashboard, and private telemetry. No data leaves your server.</p>
-        <p style="color: #8b949e;">Questions? Reply to this email or reach us at <a href="mailto:jason.j.shotwell@gmail.com" style="color: #58a6ff;">jason.j.shotwell@gmail.com</a></p>
-
-        <hr style="border: 1px solid #21262d; margin: 2rem 0;">
-        <p style="color: #484f58; font-size: 12px;">AIR Blackbox - EU AI Act gap analysis scanner. Identifies gaps. Does not certify compliance.<br><a href="https://airblackbox.ai/terms.html" style="color: #484f58;">Terms of Service</a></p>
-    </div>
-    """
-
-    data = json.dumps({
-        "from": "AIR Blackbox <noreply@airblackbox.ai>",
-        "to": [to_email],
-        "subject": f"Your AIR Blackbox Pro is ready - {subdomain}",
-        "html": html_body,
-    }).encode()
-
+def send_email(to, subject, html):
+    """Send one email. True when the mail service accepted it."""
+    if not RESEND_API_KEY or not to:
+        print(f"[EMAIL] not sent, no key or address: {subject}")
+        return False
     req = urllib.request.Request(
-        "https://api.resend.com/emails",
-        data=data,
-        headers={
-            "Authorization": f"Bearer {RESEND_API_KEY}",
-            "Content-Type": "application/json",
-        },
-        method="POST",
-    )
-
+        "https://api.resend.com/emails", method="POST",
+        data=json.dumps({"from": f"AIR Blackbox <noreply@{DOMAIN}>", "to": [to], "reply_to": OPERATOR_EMAIL,
+                         "subject": subject, "html": html}).encode(),
+        headers={"Authorization": f"Bearer {RESEND_API_KEY}", "Content-Type": "application/json",
+                 "User-Agent": "airblackbox-site"})
     try:
-        with urllib.request.urlopen(req) as resp:
-            result = json.loads(resp.read())
-            print(f"[RESEND] Email sent to {to_email}: {result}")
-            return result
-    except urllib.error.HTTPError as e:
-        error_body = e.read().decode() if e.fp else "no body"
-        print(f"[RESEND] ERROR {e.code}: {error_body}")
+        with urllib.request.urlopen(req, timeout=20):
+            return True
     except Exception as e:
-        print(f"[RESEND] ERROR: {e}")
+        print(f"[EMAIL] failed: {type(e).__name__}: {subject}")
+        return False
+
+
+def alert_operator(subject, text):
+    print(f"[PRO] {subject}")
+    return send_email(OPERATOR_EMAIL, f"[AIR Pro] {subject}", f"<p>{html_lib.escape(text)}</p>")
+
+
+def send_ready_email(to, host, key, jaeger_password):
+    k, p = html_lib.escape(key), html_lib.escape(jaeger_password)
+    return send_email(to, f"Your AIR Blackbox server is ready: {host}", f"""
+<h2>Your AIR Blackbox server is ready</h2>
+<p>We opened it and checked your key a moment ago. Each person on your team does this once:</p>
+<pre>pip install air-blackbox
+export AIR_GATEWAY_URL=https://{host}
+export AIR_MODEL_SERVER=https://{host}
+export AIR_GATEWAY_KEY={k}
+air-blackbox comply --scan .</pre>
+<p>To record what your AI does, send its model calls to <code>https://{host}/v1</code> with the header
+<code>X-Gateway-Key: {k}</code>.</p>
+<p>Traces: <code>https://{host}/jaeger</code>, user <code>air</code>, password <code>{p}</code></p>
+<p>Keep this email private: it holds your keys. AIR Blackbox finds gaps. It does not certify compliance.</p>
+<p>Questions? Reply to this email.</p>""")
 
 
 # ── Utilities ────────────────────────────────────────────────────
@@ -585,7 +552,7 @@ air-blackbox comply --scan . -v</pre>
 def slugify(text):
     """Convert company name to URL-safe slug."""
     text = text.lower().strip()
-    text = re.sub(r'[^\w\s-]', '', text)
+    text = re.sub(r'[^a-z0-9\s_-]', '', text)
     text = re.sub(r'[\s_]+', '-', text)
     text = re.sub(r'-+', '-', text)
     return text[:30].strip('-')
