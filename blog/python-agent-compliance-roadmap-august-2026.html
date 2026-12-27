@@ -89,51 +89,42 @@
 }
 </script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Archivo', system-ui, sans-serif; line-height: 1.7; color: #201e1d; background: #f3f2f2; }
+  body { font-family: B612, system-ui, sans-serif; line-height: 1.7; color: #0b1f3a; background: #f4f6f8; }
   .container { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
-  h1 { font-size: 2.2em; line-height: 1.2; margin-bottom: 16px; letter-spacing: -0.02em; color: #201e1d; }
-  h2 { font-size: 1.4em; margin-top: 48px; margin-bottom: 16px; color: #201e1d; }
-  h3 { font-size: 1.1em; margin-top: 32px; margin-bottom: 12px; color: #201e1d; }
-  p { margin-bottom: 20px; color: #201e1d; }
-  .meta { color: #6b6866; font-size: 14px; margin-bottom: 40px; }
-  code { background: #eae9e9; padding: 2px 6px; border-radius: 0; font-size: 0.9em; color: #201e1d; }
-  pre { background: #201e1d; color: #d7d3d3; padding: 20px; border-radius: 0; overflow-x: auto; margin: 20px 0; font-size: 14px; line-height: 1.6; }
+  h1 { font-size: 2.2em; line-height: 1.2; margin-bottom: 16px; letter-spacing: -0.02em; color: #0b1f3a; }
+  h2 { font-size: 1.4em; margin-top: 48px; margin-bottom: 16px; color: #0b1f3a; }
+  h3 { font-size: 1.1em; margin-top: 32px; margin-bottom: 12px; color: #0b1f3a; }
+  p { margin-bottom: 20px; color: #0b1f3a; }
+  .meta { color: #46566c; font-size: 14px; margin-bottom: 40px; }
+  code { background: #e7eef6; padding: 2px 6px; border-radius: 0; font-size: 0.9em; color: #0b1f3a; }
+  pre { background: #0b1f3a; color: #cbd6e3; padding: 20px; border-radius: 0; overflow-x: auto; margin: 20px 0; font-size: 14px; line-height: 1.6; }
   pre code { background: none; padding: 0; color: inherit; }
   table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
-  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(32,30,29,0.35); color: #201e1d; }
-  th { font-weight: 600; background: #eae9e9; color: #201e1d; }
-  blockquote { border-left: 3px solid #ec3013; padding-left: 16px; margin: 24px 0; font-style: italic; color: #6b6866; }
-  .cta { background: #eae9e9; color: #201e1d; padding: 24px; border-radius: 0; margin: 40px 0; text-align: center; border: 1px solid rgba(32,30,29,0.35); }
-  .cta code { background: #201e1d; color: #f3f2f2; }
-  .cta a { color: #ec3013; }
-  footer { border-top: 1px solid rgba(32,30,29,0.35); padding-top: 20px; margin-top: 60px; color: #6b6866; font-size: 13px; }
-  footer a { color: #ec3013; }
-  a { color: #ec3013; text-decoration: none; }
-  a:hover { color: #ae1800; }
-  ul, ol { margin: 0 0 20px 24px; color: #201e1d; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(11, 31, 58,0.35); color: #0b1f3a; }
+  th { font-weight: 600; background: #e7eef6; color: #0b1f3a; }
+  blockquote { border-left: 3px solid #1d5fae; padding-left: 16px; margin: 24px 0; font-style: italic; color: #46566c; }
+  .cta { background: #e7eef6; color: #0b1f3a; padding: 24px; border-radius: 0; margin: 40px 0; text-align: center; border: 1px solid rgba(11, 31, 58,0.35); }
+  .cta code { background: #0b1f3a; color: #f4f6f8; }
+  .cta a { color: #1d5fae; }
+  footer { border-top: 1px solid rgba(11, 31, 58,0.35); padding-top: 20px; margin-top: 60px; color: #46566c; font-size: 13px; }
+  footer a { color: #1d5fae; }
+  a { color: #1d5fae; text-decoration: none; }
+  a:hover { color: #0b1f3a; }
+  ul, ol { margin: 0 0 20px 24px; color: #0b1f3a; }
   li { margin-bottom: 8px; }
 </style>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
 </head>
 <body>
-<nav style="background:#f3f2f2;border-bottom:1px solid rgba(32,30,29,0.35);padding:16px 0;">
-  <div style="max-width:900px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;">
-    <a href="/" style="color:#201e1d;font-weight:700;font-size:18px;text-decoration:none;">AIR <span style="color:#ec3013;">Blackbox</span></a>
-    <span style="display:flex;gap:20px;">
-      <a href="/" style="color:#6b6866;text-decoration:none;">Home</a>
-      <a href="/compliance-mapping" style="color:#6b6866;text-decoration:none;">Docs</a>
-      <a href="/blog/" style="color:#ec3013;text-decoration:none;">Blog</a>
-      <a href="https://github.com/airblackbox/airblackbox" style="color:#6b6866;text-decoration:none;">GitHub</a>
-      <a href="https://pypi.org/project/air-blackbox/" style="color:#6b6866;text-decoration:none;">PyPI</a>
-    </span>
-  </div>
-</nav>
+<!-- site-top --><div class="fr-top" role="banner"><div class="fr-in"><a class="fr-logo" href="/"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 12 79 30v36L48 84 17 66V30Z" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="48" cy="48" r="11" fill="currentColor"/></svg>AIR Blackbox</a><div class="fr-links" role="navigation" aria-label="Main"><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping">Docs</a><a href="/blog/" aria-current="true">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a></div><details class="fr-menu"><summary>Menu</summary><div><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping">Docs</a><a href="/blog/" aria-current="true">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="/quickstart">Quickstart</a><a href="/spec">Spec</a><a href="/guides">Guides</a></div></details></div></div><div class="fr-trace" aria-hidden="true"><svg viewBox="0 0 63 15" preserveAspectRatio="none"><path/></svg></div><!-- /site-top -->
+
 
 <div class="container">
 
 <h1>Python AI Agent Compliance Roadmap: August 2026</h1>
-<div class="correction-note" style="margin:1.5rem 0 2rem;padding:1rem 1.25rem;border-left:4px solid #ec3013;background:rgba(236,48,19,0.06);font-size:0.95rem;line-height:1.6;text-align:left"><p style="margin:0 0 0.6rem"><strong>Correction, 24 September 2026.</strong> This post was written around a 2 August 2026 date for the high-risk obligations. That date is no longer current: <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj">Regulation (EU) 2026/1744</a> moved the Chapter III, Sections 1 to 3 high-risk obligations to <strong>2 December 2027</strong> for Annex III systems and <strong>2 August 2028</strong> for Annex I systems, subject to the regulation's transition rules (see the Commission's <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/when-does-enforcement-start">enforcement FAQ</a>). Countdowns and month-by-month plans below were written for the original date.</p><p style="margin:0">Where this post said Article 12 requires tamper-evident or cryptographically verifiable logs, that overstated the text. <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12">Article 12</a> requires automatic logging of relevant events in high-risk AI systems. It does not specify cryptographic signatures, an independent verifier, or a receipt format. Signed, tamper-evident records are a design choice that goes beyond the article; they matter when evidence must survive a dispute with someone who does not trust the operator.</p></div>
+<div class="correction-note" style="margin:1.5rem 0 2rem;padding:1rem 1.25rem;border-left:4px solid #1d5fae;background:rgba(29, 95, 174,0.06);font-size:0.95rem;line-height:1.6;text-align:left"><p style="margin:0 0 0.6rem"><strong>Correction, 24 September 2026.</strong> This post was written around a 2 August 2026 date for the high-risk obligations. That date is no longer current: <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj">Regulation (EU) 2026/1744</a> moved the Chapter III, Sections 1 to 3 high-risk obligations to <strong>2 December 2027</strong> for Annex III systems and <strong>2 August 2028</strong> for Annex I systems, subject to the regulation's transition rules (see the Commission's <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/when-does-enforcement-start">enforcement FAQ</a>). Countdowns and month-by-month plans below were written for the original date.</p><p style="margin:0">Where this post said Article 12 requires tamper-evident or cryptographically verifiable logs, that overstated the text. <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12">Article 12</a> requires automatic logging of relevant events in high-risk AI systems. It does not specify cryptographic signatures, an independent verifier, or a receipt format. Signed, tamper-evident records are a design choice that goes beyond the article; they matter when evidence must survive a dispute with someone who does not trust the operator.</p></div>
 <p class="meta">April 8, 2026 &middot; Jason Shotwell &middot; 14 min read</p>
 
 <p>This roadmap was written when the EU AI Act high-risk date was August 2, 2026, 116 days out. Regulation (EU) 2026/1744 has since moved that to December 2, 2027 (Annex III) and August 2, 2028 (Annex I), so the calendar below is a template, not the current countdown. It breaks down exactly what Python teams need to implement, month by month, to reach <a href="/blog/eu-ai-act-august-2026-deadline">compliance before the deadline</a>. If your team runs autonomous agents (LangChain, CrewAI, AutoGen, or custom), this is your playbook.</p>
@@ -360,7 +351,7 @@ PERFORMANCE BY GROUP
 
 <p>Write the text that appears to end users explaining how your agent works. This should be clear to a non-technical person. Example for a customer service chatbot:</p>
 
-<p style="background:#eae9e9;padding:16px;border-radius: 0;border-left:3px solid #ec3013;margin:20px 0;">
+<p style="background:#e7eef6;padding:16px;border-radius: 0;border-left:3px solid #1d5fae;margin:20px 0;">
   <strong>How This Support Agent Works</strong><br><br>
   When you ask a question, this agent uses artificial intelligence (a large language model from OpenAI) to understand your question and draft a response. A human support specialist always reviews and approves the response before it reaches you.<br><br>
   The agent cannot:<br>
@@ -453,7 +444,7 @@ result = crew.kickoff()</code></pre>
   <li><strong>Run final integration test:</strong> Full end-to-end test of agent → oversight → approval → audit trail.</li>
 </ol>
 
-<p>If all checks pass, you're done. You have 116 days from today to get here.</p>
+<p>If all checks pass, the scanner has found no gaps it can detect. Legal review comes next. You have 116 days from today to get here.</p>
 
 <h2>Quick-Start: Get Your Baseline Score Today</h2>
 
@@ -578,7 +569,7 @@ crew = air_trust.trust(crew)
 <p>Not without modification. Most frameworks score 1/6 on baseline compliance. They lack audit trails, human oversight, technical documentation, and risk management infrastructure. You must add air-trust for audit logging, build approval workflows, and generate all six documentation packages. This is 60% of your total compliance effort.</p>
 
 <h3>How do I know when I'm done?</h3>
-<p>Run <code>python -m air_compliance scan --strict</code>. If you score 6/6 on all six articles, you're done. Verify your audit trail is unbroken (<code>python -m air_trust verify</code>). Export your audit trail for regulators. Compile all documentation into a single compliance package. You should be able to hand this package to a regulator and prove full compliance.</p>
+<p>Run <code>python -m air_compliance scan --strict</code>. A 6/6 score means the scanner found no gaps it can detect. It does not mean you are compliant, so have a lawyer or auditor review the result. Verify your audit trail is unbroken (<code>python -m air_trust verify</code>). Export your audit trail for regulators. Compile all documentation into a single compliance package. You should be able to hand this package to a regulator and show how you meet each requirement.</p>
 
 <div class="cta">
   <p><strong>Start your compliance roadmap today:</strong></p>
@@ -591,21 +582,9 @@ crew = air_trust.trust(crew)
   </p>
 </div>
 
-<footer>
-  <p><strong>Related articles:</strong></p>
-  <p style="margin-top: 8px;">
-    <a href="/blog/eu-ai-act-august-2026-deadline">EU AI Act High-Risk Deadline: What Developers Need to Know</a><br>
-    <a href="/blog/eu-ai-act-compliance-checklist">EU AI Act Compliance Checklist for Python Developers</a><br>
-    <a href="/blog/6-technical-checks">The 6 Technical Checks Your AI System Needs Before the EU AI Act High-Risk Deadline</a><br>
-    <a href="/blog/audit-trails-ai-agents-python">Audit Trails for AI Agents: Python HMAC-SHA256 Guide</a><br>
-    <a href="/blog/langchain-eu-ai-act-compliance">LangChain EU AI Act Compliance Guide</a><br>
-    <a href="/blog/eu-ai-act-articles-9-15-technical-requirements">EU AI Act Articles 9-15: Technical Requirements Explained</a><br>
-    <a href="/blog/gdpr-eu-ai-act-dual-compliance">GDPR + EU AI Act: Dual Compliance for Python Teams</a><br>
-    <a href="/blog/eu-ai-act-compliance-tools-compared">EU AI Act Compliance Tools Compared: air-compliance vs. Alternatives</a><br>
-  </p>
-  <p style="margin-top: 20px;">&copy; 2026 AIR Blackbox &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p>
-</footer>
+
 
 </div>
+<!-- site-foot --><div class="fr-foot" role="contentinfo"><div class="fr-in"><a href="/verify">Verify a file</a><a href="/compliance-mapping">Compliance mapping</a><a href="/spec">Spec</a><a href="/blog/">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="https://pypi.org/project/air-blackbox/">PyPI</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:jason@airblackbox.ai">Contact</a><p>AIR Blackbox helps you gather evidence. It does not certify compliance. Apache 2.0. © 2026 AIR Blackbox</p></div></div><!-- /site-foot -->
 </body>
 </html>

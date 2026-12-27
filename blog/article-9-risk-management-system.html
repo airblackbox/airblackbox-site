@@ -63,17 +63,16 @@
     }
     </script>
     <style>
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap');
         :root{
-            --bg:#f3f2f2; --panel:#eae9e9; --border:rgba(32,30,29,0.35); --text:#201e1d;
-            --muted:#6b6866; --red:#ec3013; --green:#1a7f37; --accent:#ec3013;
+            --bg:#f4f6f8; --panel:#e7eef6; --border:rgba(11, 31, 58,0.35); --text:#0b1f3a;
+            --muted:#46566c; --red:#9a4a00; --green:#17692f; --accent:#1d5fae;
         }
         *{box-sizing:border-box;margin:0;padding:0;}
-        body{background:var(--bg);color:var(--text);font-family: 'Archivo', system-ui, sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;}
+        body{background:var(--bg);color:var(--text);font-family: B612, system-ui, sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;}
         a{color:var(--accent);text-decoration:none;}
         a:hover{text-decoration:underline;}
         .container{max-width:760px;margin:0 auto;padding:0 1.5rem;}
-        header.site{border-bottom:1px solid var(--border);padding:1.1rem 0;position:sticky;top:0;background:rgba(243,242,242,0.85);backdrop-filter:blur(8px);z-index:10;}
+        header.site{border-bottom:1px solid var(--border);padding:1.1rem 0;position:sticky;top:0;background:rgba(244, 246, 248,0.85);backdrop-filter:blur(8px);z-index:10;}
         header.site .container{display:flex;align-items:center;justify-content:space-between;}
         .brand{font-weight:700;letter-spacing:0.3px;color:var(--text);}
         .brand span{color:var(--red);}
@@ -81,23 +80,23 @@
         .crumbs{font-size:0.82rem;color:var(--muted);padding:1.6rem 0 0;}
         .crumbs a{color:var(--muted);}
         article{padding:1rem 0 3rem;}
-        .pill{display:inline-block;background:rgba(236,48,19,0.1);border:1px solid rgba(236,48,19,0.3);color:var(--red);padding:0.35rem 0.9rem;border-radius: 0;font-size:0.75rem;font-weight:600;letter-spacing:0.5px;margin:1.4rem 0 1rem;}
+        .pill{display:inline-block;background:rgba(29, 95, 174,0.1);border:1px solid rgba(29, 95, 174,0.3);color:var(--red);padding:0.35rem 0.9rem;border-radius: 0;font-size:0.75rem;font-weight:600;letter-spacing:0.5px;margin:1.4rem 0 1rem;}
         h1{font-size:2.2rem;line-height:1.2;margin:0.4rem 0 1rem;letter-spacing:-0.5px;}
         h2{font-size:1.45rem;margin:2.6rem 0 0.9rem;letter-spacing:-0.3px;}
         h3{font-size:1.1rem;margin:1.6rem 0 0.5rem;}
-        p{margin:0 0 1.1rem;color:#201e1d;}
+        p{margin:0 0 1.1rem;color:#0b1f3a;}
         .lede{font-size:1.18rem;color:var(--text);}
-        ul,ol{margin:0 0 1.2rem 1.2rem;color:#201e1d;}
+        ul,ol{margin:0 0 1.2rem 1.2rem;color:#0b1f3a;}
         li{margin:0.4rem 0;}
         strong{color:var(--text);}
-        code{background:var(--panel);border:1px solid var(--border);border-radius: 0;padding:0.15rem 0.45rem;font-size:0.9em;color:#201e1d;}
+        code{background:var(--panel);border:1px solid var(--border);border-radius: 0;padding:0.15rem 0.45rem;font-size:0.9em;color:#0b1f3a;}
         .callout{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--red);border-radius: 0;padding:1.1rem 1.3rem;margin:1.6rem 0;}
         .callout p:last-child{margin-bottom:0;}
         table{width:100%;border-collapse:collapse;margin:1.4rem 0;font-size:0.95rem;}
         th,td{border:1px solid var(--border);padding:0.7rem 0.85rem;text-align:left;vertical-align:top;}
         th{background:var(--panel);font-weight:600;}
-        .cta{background:#eae9e9;border:1px solid var(--border);border-radius: 0;padding:1.8rem;margin:2.6rem 0 1rem;text-align:center;}
-        .cmd{display:inline-block;background:#201e1d;border:1px solid var(--border);border-radius: 0;padding:0.7rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.9rem;color:#5ecf77;margin:0.6rem 0 1rem;}
+        .cta{background:#e7eef6;border:1px solid var(--border);border-radius: 0;padding:1.8rem;margin:2.6rem 0 1rem;text-align:center;}
+        .cmd{display:inline-block;background:#0b1f3a;border:1px solid var(--border);border-radius: 0;padding:0.7rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.9rem;color:#5ecf77;margin:0.6rem 0 1rem;}
         .btn{display:inline-block;background:var(--green);color:#ffffff;font-weight:700;padding:0.7rem 1.4rem;border-radius: 0;margin:0.3rem;}
         .btn.secondary{background:transparent;color:var(--text);border:1px solid var(--border);}
         .disclaimer{font-size:0.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:1.4rem;padding-top:1rem;}
@@ -106,18 +105,12 @@
         footer.site{border-top:1px solid var(--border);padding:2rem 0;color:var(--muted);font-size:0.85rem;text-align:center;}
         @media(max-width:600px){h1{font-size:1.7rem;}}
     </style>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
 </head>
 <body>
-    <header class="site">
-        <div class="container">
-            <a class="brand" href="/">AIR <span>Blackbox</span></a>
-            <nav class="site">
-                <a href="/blog/">Blog</a>
-                <a href="/console/scan">Free Scan</a>
-                <a href="https://github.com/airblackbox/airblackbox">GitHub</a>
-            </nav>
-        </div>
-    </header>
+<!-- site-top --><div class="fr-top" role="banner"><div class="fr-in"><a class="fr-logo" href="/"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 12 79 30v36L48 84 17 66V30Z" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="48" cy="48" r="11" fill="currentColor"/></svg>AIR Blackbox</a><div class="fr-links" role="navigation" aria-label="Main"><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping">Docs</a><a href="/blog/" aria-current="true">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a></div><details class="fr-menu"><summary>Menu</summary><div><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping">Docs</a><a href="/blog/" aria-current="true">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="/quickstart">Quickstart</a><a href="/spec">Spec</a><a href="/guides">Guides</a></div></details></div></div><div class="fr-trace" aria-hidden="true"><svg viewBox="0 0 63 15" preserveAspectRatio="none"><path/></svg></div><!-- /site-top -->
+    
 
     <div class="container">
         <div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / EU AI Act Article 9</div>
@@ -187,8 +180,7 @@
         </article>
     </div>
 
-    <footer class="site">
-        <div class="container">AIR Blackbox &middot; Open source, Apache 2.0 &middot; <a href="https://github.com/airblackbox">GitHub</a> &middot; <a href="/">airblackbox.ai</a></div>
-    </footer>
+    
+<!-- site-foot --><div class="fr-foot" role="contentinfo"><div class="fr-in"><a href="/verify">Verify a file</a><a href="/compliance-mapping">Compliance mapping</a><a href="/spec">Spec</a><a href="/blog/">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="https://pypi.org/project/air-blackbox/">PyPI</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:jason@airblackbox.ai">Contact</a><p>AIR Blackbox helps you gather evidence. It does not certify compliance. Apache 2.0. © 2026 AIR Blackbox</p></div></div><!-- /site-foot -->
 </body>
 </html>

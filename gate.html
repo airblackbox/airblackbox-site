@@ -15,41 +15,36 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="AIR Gate - Bilateral Receipts for AI Agents">
     <meta name="twitter:description" content="Pre-execution policy enforcement with cryptographic proof. Covenants + Ed25519 bilateral receipts + HMAC audit chains.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap');
         * { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0 !important; }
         :root {
-            --bg: #f3f2f2;
-            --bg-card: #eae9e9;
-            --bg-card-hover: #e2e1e1;
-            --border: rgba(32, 30, 29, 0.35);
-            --text: #201e1d;
-            --text-muted: #6b6866;
-            --text-dim: #8a8785;
-            --accent: #ec3013;
-            --accent-hover: #ae1800;
-            --accent-glow: rgba(236, 48, 19, 0.12);
-            --green: #1a7f37;
-            --red: #ec3013;
-            --yellow: #b45309;
-            --blue: #ec3013;
-            --purple: #ec3013;
+            --bg: #f4f6f8;
+            --bg-card: #e7eef6;
+            --bg-card-hover: #dce6f1;
+            --border: rgba(11, 31, 58, 0.35);
+            --text: #0b1f3a;
+            --text-muted: #46566c;
+            --text-dim: #536278;
+            --accent: #1d5fae;
+            --accent-hover: #0b1f3a;
+            --accent-glow: rgba(29, 95, 174, 0.12);
+            --green: #17692f;
+            --red: #9a4a00;
+            --yellow: #8a5200;
+            --blue: #1d5fae;
+            --purple: #1d5fae;
             /* dark terminal panel palette (brand ink) */
-            --term-bg: #201e1d;
-            --term-inner: #171514;
-            --term-text: #d7d3d3;
-            --term-muted: #8a8785;
-            --term-accent: #ff9783;
-            --term-green: #7ee2a8;
+            --term-bg: #0b1f3a;
+            --term-inner: #07142a;
+            --term-text: #cbd6e3;
+            --term-muted: #536278;
+            --term-accent: #8fc0f5;
+            --term-green: #8fe0b5;
             --term-yellow: #ffd27d;
-            --term-red: #ff9783;
+            --term-red: #8fc0f5;
         }
         body {
-            font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: B612, -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg);
             color: var(--text);
             line-height: 1.6;
@@ -57,7 +52,7 @@
         }
         nav {
             position: fixed; top: 0; width: 100%; z-index: 100;
-            background: rgba(243, 242, 242, 0.92);
+            background: rgba(244, 246, 248, 0.92);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
         }
@@ -77,7 +72,7 @@
         .hero { padding: 160px 24px 80px; text-align: center; max-width: 900px; margin: 0 auto; }
         .hero-badge {
             display: inline-flex; align-items: center; gap: 8px;
-            background: rgba(236, 48, 19, 0.1); border: 1px solid rgba(236, 48, 19, 0.25);
+            background: rgba(29, 95, 174, 0.1); border: 1px solid rgba(29, 95, 174, 0.25);
             padding: 8px 20px; border-radius: 100px; font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 32px;
         }
         .hero h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 900; line-height: 1.1; margin-bottom: 24px; }
@@ -99,7 +94,7 @@
         .arch-step { background: var(--bg-card); border: 1px solid var(--border); padding: 28px 16px; text-align: center; position: relative; }
         .arch-step:first-child { border-radius: 16px 0 0 16px; }
         .arch-step:last-child { border-radius: 0 16px 16px 0; }
-        .arch-num { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-glow); border: 1px solid rgba(236, 48, 19, 0.3); color: var(--accent); font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+        .arch-num { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-glow); border: 1px solid rgba(29, 95, 174, 0.3); color: var(--accent); font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; }
         .arch-step h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
         .arch-step p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
         .arch-arrow { position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 20px; z-index: 2; }
@@ -111,15 +106,15 @@
         .feature-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 20px; }
         .feature-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
         .feature-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
-        .feature-tag { display: inline-block; margin-top: 16px; padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; background: rgba(236, 48, 19, 0.1); color: var(--accent); border: 1px solid rgba(236, 48, 19, 0.25); }
+        .feature-tag { display: inline-block; margin-top: 16px; padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; background: rgba(29, 95, 174, 0.1); color: var(--accent); border: 1px solid rgba(29, 95, 174, 0.25); }
 
         /* Terminal */
         .terminal { background: var(--term-bg); border: 1px solid var(--term-bg); border-radius: 16px; overflow: hidden; max-width: 800px; margin: 0 auto; }
-        .terminal-bar { display: flex; align-items: center; gap: 8px; padding: 14px 20px; background: var(--term-inner); border-bottom: 1px solid rgba(243, 242, 242, 0.15); }
+        .terminal-bar { display: flex; align-items: center; gap: 8px; padding: 14px 20px; background: var(--term-inner); border-bottom: 1px solid rgba(244, 246, 248, 0.15); }
         .terminal-dot { width: 12px; height: 12px; border-radius: 50%; }
-        .terminal-dot.r { background: #ff9783; } .terminal-dot.y { background: #ffd27d; } .terminal-dot.g { background: #7ee2a8; }
-        .terminal-title { font-size: 13px; color: var(--term-muted); margin-left: 8px; font-family: 'JetBrains Mono', monospace; }
-        .terminal-body { padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.8; overflow-x: auto; color: var(--term-text); }
+        .terminal-dot.r { background: #8fc0f5; } .terminal-dot.y { background: #ffd27d; } .terminal-dot.g { background: #8fe0b5; }
+        .terminal-title { font-size: 13px; color: var(--term-muted); margin-left: 8px; font-family: B612Mono, monospace; }
+        .terminal-body { padding: 24px; font-family: B612Mono, monospace; font-size: 13px; line-height: 1.8; overflow-x: auto; color: var(--term-text); }
         .t-comment { color: var(--term-muted); } .t-green { color: var(--term-green); } .t-red { color: var(--term-red); }
         .t-yellow { color: var(--term-yellow); } .t-blue { color: var(--term-accent); } .t-accent { color: var(--term-accent); } .t-muted { color: var(--term-muted); } .t-purple { color: var(--term-accent); }
 
@@ -129,13 +124,13 @@
         .two-col-text p { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin-bottom: 12px; }
 
         /* Receipt visual */
-        .receipt-card { background: var(--term-bg); border: 1px solid var(--term-bg); border-radius: 16px; padding: 32px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: var(--term-text); }
-        .receipt-header { font-family: 'Archivo', sans-serif; font-size: 14px; font-weight: 700; color: var(--term-accent); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        .receipt-card { background: var(--term-bg); border: 1px solid var(--term-bg); border-radius: 16px; padding: 32px; font-family: B612Mono, monospace; font-size: 12px; line-height: 1.7; color: var(--term-text); }
+        .receipt-header { font-family: B612, sans-serif; font-size: 14px; font-weight: 700; color: var(--term-accent); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
         .receipt-phase { display: inline-block; padding: 2px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; }
         .receipt-phase.auth { background: rgba(126, 226, 168, 0.15); color: var(--term-green); border: 1px solid rgba(126, 226, 168, 0.3); }
         .receipt-phase.seal { background: rgba(255, 151, 131, 0.15); color: var(--term-accent); border: 1px solid rgba(255, 151, 131, 0.3); }
         .receipt-field { color: var(--term-muted); }
-        .receipt-value { color: #f3f2f2; }
+        .receipt-value { color: #f4f6f8; }
         .receipt-sig { color: var(--term-yellow); word-break: break-all; }
 
         /* CTA */
@@ -157,21 +152,13 @@
             .two-col { grid-template-columns: 1fr; }
         }
     </style>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
 </head>
 <body>
+<!-- site-top --><div class="fr-top" role="banner"><div class="fr-in"><a class="fr-logo" href="/"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 12 79 30v36L48 84 17 66V30Z" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="48" cy="48" r="11" fill="currentColor"/></svg>AIR Blackbox</a><div class="fr-links" role="navigation" aria-label="Main"><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping" aria-current="true">Docs</a><a href="/blog/">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a></div><details class="fr-menu"><summary>Menu</summary><div><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping" aria-current="true">Docs</a><a href="/blog/">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="/quickstart">Quickstart</a><a href="/spec">Spec</a><a href="/guides">Guides</a></div></details></div></div><div class="fr-trace" aria-hidden="true"><svg viewBox="0 0 63 15" preserveAspectRatio="none"><path/></svg></div><!-- /site-top -->
 
-<nav>
-    <div class="nav-inner">
-        <a href="/" class="nav-logo">AIR <span>Blackbox</span></a>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/compliance-mapping">Docs</a>
-            <a href="/blog/">Blog</a>
-            <a href="https://github.com/airblackbox/airblackbox" target="_blank">GitHub</a>
-            <a href="https://pypi.org/project/air-blackbox/" class="nav-cta">PyPI</a>
-        </div>
-    </div>
-</nav>
+
 
 <!-- Hero -->
 <section class="hero">
@@ -398,13 +385,13 @@
             <div class="feature-tag">Article 9</div>
         </div>
         <div class="feature-card">
-            <div class="feature-icon" style="background: rgba(236, 48, 19, 0.1);">&#x1F4DD;</div>
+            <div class="feature-icon" style="background: rgba(29, 95, 174, 0.1);">&#x1F4DD;</div>
             <h3>Bilateral Receipts</h3>
             <p>Two-phase proof: authorization decision + execution result in a single cryptographically bound record. Seal covers auth, auth covers covenant.</p>
             <div class="feature-tag">Article 12</div>
         </div>
         <div class="feature-card">
-            <div class="feature-icon" style="background: rgba(236, 48, 19, 0.1);">&#x1F517;</div>
+            <div class="feature-icon" style="background: rgba(29, 95, 174, 0.1);">&#x1F517;</div>
             <h3>HMAC Audit Chains</h3>
             <p>Every receipt is chained into an HMAC-SHA256 audit trail. Tamper with one record, break every record after it. Cryptographically verifiable integrity.</p>
             <div class="feature-tag">Article 12</div>
@@ -461,13 +448,7 @@
     </div>
 </div>
 
-<footer>
-    <a href="https://github.com/airblackbox" target="_blank">GitHub</a>
-    <a href="https://pypi.org/project/air-blackbox/" target="_blank">PyPI</a>
-    <a href="mailto:jason@airblackbox.ai">Contact</a>
-    <br><br>
-    Apache 2.0 &middot; Built for EU AI Act compliance &middot; &copy; 2026 AIR Blackbox
-</footer>
+
 
 <script>
 document.querySelectorAll('a[href^="#"]').forEach(a => {
@@ -478,5 +459,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     });
 });
 </script>
+<!-- site-foot --><div class="fr-foot" role="contentinfo"><div class="fr-in"><a href="/verify">Verify a file</a><a href="/compliance-mapping">Compliance mapping</a><a href="/spec">Spec</a><a href="/blog/">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="https://pypi.org/project/air-blackbox/">PyPI</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:jason@airblackbox.ai">Contact</a><p>AIR Blackbox helps you gather evidence. It does not certify compliance. Apache 2.0. © 2026 AIR Blackbox</p></div></div><!-- /site-foot -->
 </body>
 </html>

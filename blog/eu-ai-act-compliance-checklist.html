@@ -66,7 +66,6 @@
     <title>EU AI Act Compliance Checklist for Python | AIR Blackbox</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <style>
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap');
         * {
             margin: 0;
             padding: 0;
@@ -74,14 +73,14 @@
         }
 
         :root {
-            --bg-primary: #f3f2f2;
-            --bg-secondary: #eae9e9;
-            --bg-tertiary: #eae9e9;
-            --text-primary: #201e1d;
-            --text-secondary: #6b6866;
-            --accent: #ec3013;
-            --accent-muted: rgba(236, 48, 19, 0.1);
-            --border: rgba(32,30,29,0.35);
+            --bg-primary: #f4f6f8;
+            --bg-secondary: #e7eef6;
+            --bg-tertiary: #e7eef6;
+            --text-primary: #0b1f3a;
+            --text-secondary: #46566c;
+            --accent: #1d5fae;
+            --accent-muted: rgba(29, 95, 174, 0.1);
+            --border: rgba(11, 31, 58,0.35);
         }
 
         html {
@@ -89,7 +88,7 @@
         }
 
         body {
-            font-family: 'Archivo', system-ui, sans-serif;
+            font-family: B612, system-ui, sans-serif;
             background-color: var(--bg-primary);
             color: var(--text-primary);
             line-height: 1.6;
@@ -224,7 +223,7 @@
         }
 
         code {
-            font-family: "JetBrains Mono", "Courier New", monospace;
+            font-family: B612Mono, B612Mono, monospace;
             background-color: var(--bg-tertiary);
             padding: 0.2em 0.4em;
             border-radius: 0;
@@ -233,13 +232,13 @@
         }
 
         pre {
-            background-color: #201e1d;
+            background-color: #0b1f3a;
             border: 1px solid var(--border);
             border-radius: 0;
             padding: 1.5rem;
             overflow-x: auto;
             margin-bottom: 1.5rem;
-            font-family: "JetBrains Mono", "Courier New", monospace;
+            font-family: B612Mono, B612Mono, monospace;
             font-size: 0.9rem;
             line-height: 1.5;
         }
@@ -247,11 +246,11 @@
         pre code {
             background: none;
             padding: 0;
-            color: #d7d3d3;
+            color: #cbd6e3;
         }
 
         .token {
-            color: #d7d3d3;
+            color: #cbd6e3;
         }
 
         .token.keyword {
@@ -267,7 +266,7 @@
         }
 
         .token.comment {
-            color: #8a8785;
+            color: #536278;
         }
 
         /* Checklist Styling */
@@ -337,7 +336,7 @@
 
         .article-card:hover {
             border-color: var(--accent);
-            background-color: rgba(236, 48, 19, 0.05);
+            background-color: rgba(29, 95, 174, 0.05);
         }
 
         .article-card h4 {
@@ -551,21 +550,13 @@
             }
         }
     </style>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
 </head>
 <body>
+<!-- site-top --><div class="fr-top" role="banner"><div class="fr-in"><a class="fr-logo" href="/"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 12 79 30v36L48 84 17 66V30Z" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="48" cy="48" r="11" fill="currentColor"/></svg>AIR Blackbox</a><div class="fr-links" role="navigation" aria-label="Main"><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping">Docs</a><a href="/blog/" aria-current="true">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a></div><details class="fr-menu"><summary>Menu</summary><div><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping">Docs</a><a href="/blog/" aria-current="true">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="/quickstart">Quickstart</a><a href="/spec">Spec</a><a href="/guides">Guides</a></div></details></div></div><div class="fr-trace" aria-hidden="true"><svg viewBox="0 0 63 15" preserveAspectRatio="none"><path/></svg></div><!-- /site-top -->
     <!-- Navigation -->
-    <nav style="background:#f3f2f2;border-bottom:1px solid rgba(32,30,29,0.35);padding:16px 0;">
-      <div style="max-width:900px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;">
-        <a href="/" style="color:#201e1d;font-weight:700;font-size:18px;text-decoration:none;">AIR <span style="color:#ec3013;">Blackbox</span></a>
-        <span class="links" style="display:flex;gap:20px;">
-          <a href="/" style="color:#6b6866;text-decoration:none;">Home</a>
-          <a href="/compliance-mapping" style="color:#6b6866;text-decoration:none;">Docs</a>
-          <a href="/blog/" style="color:#ec3013;text-decoration:none;">Blog</a>
-          <a href="https://github.com/airblackbox/airblackbox" style="color:#6b6866;text-decoration:none;">GitHub</a>
-          <a href="https://pypi.org/project/air-blackbox/" style="color:#6b6866;text-decoration:none;">PyPI</a>
-        </span>
-      </div>
-    </nav>
+    
 
     <div class="container">
         <!-- Header -->
@@ -575,7 +566,7 @@
                 <span>8 min read</span>
             </div>
             <h1>EU AI Act Compliance Checklist: The Complete Technical Guide for Python Developers</h1>
-<div class="correction-note" style="margin:1.5rem 0 2rem;padding:1rem 1.25rem;border-left:4px solid #ec3013;background:rgba(236,48,19,0.06);font-size:0.95rem;line-height:1.6;text-align:left"><p style="margin:0 0 0.6rem"><strong>Correction, 24 September 2026.</strong> This post was written around a 2 August 2026 date for the high-risk obligations. That date is no longer current: <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj">Regulation (EU) 2026/1744</a> moved the Chapter III, Sections 1 to 3 high-risk obligations to <strong>2 December 2027</strong> for Annex III systems and <strong>2 August 2028</strong> for Annex I systems, subject to the regulation's transition rules (see the Commission's <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/when-does-enforcement-start">enforcement FAQ</a>). Countdowns and month-by-month plans below were written for the original date.</p><p style="margin:0">Where this post said Article 12 requires tamper-evident or cryptographically verifiable logs, that overstated the text. <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12">Article 12</a> requires automatic logging of relevant events in high-risk AI systems. It does not specify cryptographic signatures, an independent verifier, or a receipt format. Signed, tamper-evident records are a design choice that goes beyond the article; they matter when evidence must survive a dispute with someone who does not trust the operator.</p></div>
+<div class="correction-note" style="margin:1.5rem 0 2rem;padding:1rem 1.25rem;border-left:4px solid #1d5fae;background:rgba(29, 95, 174,0.06);font-size:0.95rem;line-height:1.6;text-align:left"><p style="margin:0 0 0.6rem"><strong>Correction, 24 September 2026.</strong> This post was written around a 2 August 2026 date for the high-risk obligations. That date is no longer current: <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj">Regulation (EU) 2026/1744</a> moved the Chapter III, Sections 1 to 3 high-risk obligations to <strong>2 December 2027</strong> for Annex III systems and <strong>2 August 2028</strong> for Annex I systems, subject to the regulation's transition rules (see the Commission's <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/when-does-enforcement-start">enforcement FAQ</a>). Countdowns and month-by-month plans below were written for the original date.</p><p style="margin:0">Where this post said Article 12 requires tamper-evident or cryptographically verifiable logs, that overstated the text. <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12">Article 12</a> requires automatic logging of relevant events in high-risk AI systems. It does not specify cryptographic signatures, an independent verifier, or a receipt format. Signed, tamper-evident records are a design choice that goes beyond the article; they matter when evidence must survive a dispute with someone who does not trust the operator.</p></div>
             <p class="subtitle">Written when August 2, 2026 was 127 days out; the high-risk date is now December 2, 2027 (Annex III) or August 2, 2028 (Annex I). This checklist covers every technical requirement across Articles 9-15 with code examples and automation strategies.</p>
         </header>
 
@@ -1022,7 +1013,7 @@ prediction = monitored_model.predict(X_new)</span></code></pre>
                     <div class="timeline-date">Weeks 2-3</div>
                     <div class="timeline-content">
                         <h4>Months 1-2: Documentation</h4>
-                        <p>For each high-risk system, create model cards and architecture documentation (Articles 11). Start with <a href="/6-technical-checks">our 6-point checklist for documentation</a>. Document training data and bias testing procedures (Article 10).</p>
+                        <p>For each high-risk system, create model cards and architecture documentation (Articles 11). Start with <a href="/blog/6-technical-checks">our 6-point checklist for documentation</a>. Document training data and bias testing procedures (Article 10).</p>
                     </div>
                 </div>
                 <div class="timeline-item">
@@ -1138,7 +1129,7 @@ prediction = monitored_model.predict(X_new)</span></code></pre>
             <p>Start here:</p>
             <ol>
                 <li>Read the <a href="/quickstart">AIR Blackbox QuickStart</a> to set up your first compliance scan</li>
-                <li>Review <a href="/6-technical-checks">our 6-point technical checklist</a> specific to your system type</li>
+                <li>Review <a href="/blog/6-technical-checks">our 6-point technical checklist</a> specific to your system type</li>
                 <li>Create a compliance audit document using <a href="/compliance-mapping">the mapping guide</a></li>
                 <li>Set up prediction logging and monitoring using <a href="/">AIR Blackbox trust layers</a></li>
                 <li>Schedule a compliance review 60 days before your deployment</li>
@@ -1148,19 +1139,7 @@ prediction = monitored_model.predict(X_new)</span></code></pre>
     </div>
 
     <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="https://github.com/airblackbox/airblackbox">GitHub</a>
-                <a href="https://pypi.org/project/air-blackbox/">PyPI</a>
-                <a href="https://airblackbox.ai/terms">Terms of Service</a>
-                <a href="https://airblackbox.ai/privacy">Privacy Policy</a>
-            </div>
-            <div class="footer-copyright">
-                Copyright 2026 AIR Blackbox. All rights reserved.
-            </div>
-        </div>
-    </footer>
+    
 
     <!-- FAQ Interactivity -->
     <script>
@@ -1182,5 +1161,6 @@ prediction = monitored_model.predict(X_new)</span></code></pre>
             });
         });
     </script>
+<!-- site-foot --><div class="fr-foot" role="contentinfo"><div class="fr-in"><a href="/verify">Verify a file</a><a href="/compliance-mapping">Compliance mapping</a><a href="/spec">Spec</a><a href="/blog/">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="https://pypi.org/project/air-blackbox/">PyPI</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:jason@airblackbox.ai">Contact</a><p>AIR Blackbox helps you gather evidence. It does not certify compliance. Apache 2.0. © 2026 AIR Blackbox</p></div></div><!-- /site-foot -->
 </body>
 </html>

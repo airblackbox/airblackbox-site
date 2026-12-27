@@ -65,7 +65,6 @@
     <title>EU AI Act High-Risk Deadline: What Developers Actually Need to Do</title>
 
     <style>
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap');
         * {
             margin: 0;
             padding: 0;
@@ -77,30 +76,30 @@
         }
 
         body {
-            font-family: 'Archivo', system-ui, sans-serif;
-            background-color: #f3f2f2;
-            color: #201e1d;
+            font-family: B612, system-ui, sans-serif;
+            background-color: #f4f6f8;
+            color: #0b1f3a;
             line-height: 1.6;
         }
 
         code, pre {
-            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            font-family: B612Mono, B612Mono, monospace;
         }
 
         a {
-            color: #ec3013;
+            color: #1d5fae;
             text-decoration: none;
             transition: color 0.2s;
         }
 
         a:hover {
-            color: #ae1800;
+            color: #0b1f3a;
         }
 
         /* Navigation */
         nav {
-            background-color: #eae9e9;
-            border-bottom: 1px solid rgba(32,30,29,0.35);
+            background-color: #e7eef6;
+            border-bottom: 1px solid rgba(11, 31, 58,0.35);
             position: sticky;
             top: 0;
             z-index: 100;
@@ -119,7 +118,7 @@
         nav .logo {
             font-size: 18px;
             font-weight: 600;
-            color: #ec3013;
+            color: #1d5fae;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -137,7 +136,7 @@
         }
 
         nav a:not(.logo):hover {
-            color: #ae1800;
+            color: #0b1f3a;
         }
 
         /* Container */
@@ -157,18 +156,18 @@
             font-size: 48px;
             margin-bottom: 20px;
             line-height: 1.2;
-            color: #201e1d;
+            color: #0b1f3a;
         }
 
         header .subtitle {
             font-size: 18px;
-            color: #6b6866;
+            color: #46566c;
             margin-bottom: 30px;
         }
 
         header .meta {
             font-size: 14px;
-            color: #8a8785;
+            color: #536278;
             display: flex;
             justify-content: center;
             gap: 20px;
@@ -190,30 +189,30 @@
 
         h2 {
             font-size: 32px;
-            color: #201e1d;
+            color: #0b1f3a;
             margin-bottom: 20px;
             margin-top: 40px;
-            border-bottom: 2px solid #ec3013;
+            border-bottom: 2px solid #1d5fae;
             padding-bottom: 10px;
         }
 
         h3 {
             font-size: 24px;
-            color: #201e1d;
+            color: #0b1f3a;
             margin-top: 30px;
             margin-bottom: 15px;
         }
 
         h4 {
             font-size: 18px;
-            color: #201e1d;
+            color: #0b1f3a;
             margin-top: 20px;
             margin-bottom: 10px;
         }
 
         p {
             margin-bottom: 16px;
-            color: #201e1d;
+            color: #0b1f3a;
         }
 
         ul, ol {
@@ -223,13 +222,13 @@
 
         li {
             margin-bottom: 8px;
-            color: #201e1d;
+            color: #0b1f3a;
         }
 
         /* Timeline */
         .timeline {
-            background-color: #eae9e9;
-            border-left: 3px solid #ec3013;
+            background-color: #e7eef6;
+            border-left: 3px solid #1d5fae;
             padding: 20px;
             margin: 20px 0;
             border-radius: 0;
@@ -244,7 +243,7 @@
         }
 
         .timeline-date {
-            color: #ec3013;
+            color: #1d5fae;
             font-weight: 600;
             font-size: 14px;
             text-transform: uppercase;
@@ -253,29 +252,29 @@
 
         .timeline-content {
             margin-top: 5px;
-            color: #201e1d;
+            color: #0b1f3a;
         }
 
         /* Boxes */
         .highlight-box {
-            background-color: #eae9e9;
-            border-left: 4px solid #ec3013;
+            background-color: #e7eef6;
+            border-left: 4px solid #1d5fae;
             padding: 20px;
             margin: 20px 0;
             border-radius: 0;
         }
 
         .important-box {
-            background-color: rgba(236, 48, 19, 0.05);
-            border: 1px solid #ec3013;
+            background-color: rgba(29, 95, 174, 0.05);
+            border: 1px solid #1d5fae;
             padding: 20px;
             margin: 20px 0;
             border-radius: 0;
         }
 
         .callout {
-            background-color: #eae9e9;
-            border-left: 4px solid #ae1800;
+            background-color: #e7eef6;
+            border-left: 4px solid #0b1f3a;
             padding: 20px;
             margin: 20px 0;
             border-radius: 0;
@@ -283,8 +282,8 @@
 
         /* Code blocks */
         pre {
-            background-color: #201e1d;
-            border: 1px solid rgba(32,30,29,0.35);
+            background-color: #0b1f3a;
+            border: 1px solid rgba(11, 31, 58,0.35);
             border-radius: 0;
             padding: 16px;
             overflow-x: auto;
@@ -294,11 +293,11 @@
         }
 
         code {
-            color: #ae1800;
+            color: #0b1f3a;
         }
 
         pre code {
-            color: #d7d3d3;
+            color: #cbd6e3;
         }
 
         /* Tables */
@@ -310,22 +309,22 @@
         }
 
         th {
-            background-color: #eae9e9;
-            color: #201e1d;
+            background-color: #e7eef6;
+            color: #0b1f3a;
             padding: 12px;
             text-align: left;
-            border-bottom: 2px solid #ec3013;
+            border-bottom: 2px solid #1d5fae;
             font-weight: 600;
         }
 
         td {
             padding: 12px;
-            border-bottom: 1px solid rgba(32,30,29,0.35);
-            color: #201e1d;
+            border-bottom: 1px solid rgba(11, 31, 58,0.35);
+            color: #0b1f3a;
         }
 
         tr:hover {
-            background-color: rgba(236, 48, 19, 0.05);
+            background-color: rgba(29, 95, 174, 0.05);
         }
 
         /* FAQ */
@@ -334,25 +333,25 @@
         }
 
         .faq-question {
-            background-color: #eae9e9;
+            background-color: #e7eef6;
             padding: 16px;
             border-radius: 0;
             cursor: pointer;
             font-weight: 600;
-            color: #201e1d;
-            border-left: 4px solid #ec3013;
+            color: #0b1f3a;
+            border-left: 4px solid #1d5fae;
             transition: background-color 0.2s;
         }
 
         .faq-question:hover {
-            background-color: #eae9e9;
+            background-color: #e7eef6;
         }
 
         .faq-answer {
             padding: 16px;
-            background-color: rgba(32, 30, 29, 0.06);
+            background-color: rgba(11, 31, 58, 0.06);
             display: none;
-            color: #201e1d;
+            color: #0b1f3a;
         }
 
         .faq-answer.active {
@@ -379,34 +378,34 @@
         }
 
         .myth-box {
-            background-color: rgba(236, 48, 19, 0.1);
-            border-left: 4px solid #ec3013;
+            background-color: rgba(29, 95, 174, 0.1);
+            border-left: 4px solid #1d5fae;
         }
 
         .myth-box h4 {
-            color: #ec3013;
+            color: #1d5fae;
         }
 
         .reality-box {
-            background-color: rgba(236, 48, 19, 0.1);
-            border-left: 4px solid #ec3013;
+            background-color: rgba(29, 95, 174, 0.1);
+            border-left: 4px solid #1d5fae;
         }
 
         .reality-box h4 {
-            color: #ec3013;
+            color: #1d5fae;
         }
 
         /* Action Plan */
         .action-month {
-            background-color: #eae9e9;
+            background-color: #e7eef6;
             padding: 20px;
             margin: 16px 0;
             border-radius: 0;
-            border-left: 4px solid #ec3013;
+            border-left: 4px solid #1d5fae;
         }
 
         .action-month h4 {
-            color: #ec3013;
+            color: #1d5fae;
             margin-top: 0;
         }
 
@@ -420,11 +419,11 @@
 
         /* Footer */
         footer {
-            background-color: #eae9e9;
-            border-top: 1px solid rgba(32,30,29,0.35);
+            background-color: #e7eef6;
+            border-top: 1px solid rgba(11, 31, 58,0.35);
             padding: 40px 20px;
             text-align: center;
-            color: #8a8785;
+            color: #536278;
             font-size: 14px;
         }
 
@@ -442,7 +441,7 @@
         }
 
         footer a {
-            color: #ec3013;
+            color: #1d5fae;
         }
 
         /* Responsive */
@@ -470,8 +469,8 @@
             position: fixed;
             bottom: 20px;
             right: 20px;
-            background-color: #ec3013;
-            color: #f3f2f2;
+            background-color: #1d5fae;
+            color: #f4f6f8;
             width: 40px;
             height: 40px;
             border-radius: 50%;
@@ -492,27 +491,19 @@
             opacity: 0.8;
         }
     </style>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
 </head>
 <body>
+<!-- site-top --><div class="fr-top" role="banner"><div class="fr-in"><a class="fr-logo" href="/"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 12 79 30v36L48 84 17 66V30Z" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="48" cy="48" r="11" fill="currentColor"/></svg>AIR Blackbox</a><div class="fr-links" role="navigation" aria-label="Main"><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping">Docs</a><a href="/blog/" aria-current="true">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a></div><details class="fr-menu"><summary>Menu</summary><div><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping">Docs</a><a href="/blog/" aria-current="true">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="/quickstart">Quickstart</a><a href="/spec">Spec</a><a href="/guides">Guides</a></div></details></div></div><div class="fr-trace" aria-hidden="true"><svg viewBox="0 0 63 15" preserveAspectRatio="none"><path/></svg></div><!-- /site-top -->
     <!-- Navigation -->
-    <nav style="background:#f3f2f2;border-bottom:1px solid rgba(32,30,29,0.35);padding:16px 0;">
-      <div style="max-width:900px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;">
-        <a href="/" style="color:#201e1d;font-weight:700;font-size:18px;text-decoration:none;">AIR <span style="color:#ec3013;">Blackbox</span></a>
-        <span class="links" style="display:flex;gap:20px;">
-          <a href="/" style="color:#6b6866;text-decoration:none;">Home</a>
-          <a href="/compliance-mapping" style="color:#6b6866;text-decoration:none;">Docs</a>
-          <a href="/blog/" style="color:#ec3013;text-decoration:none;">Blog</a>
-          <a href="https://github.com/airblackbox/airblackbox" style="color:#6b6866;text-decoration:none;">GitHub</a>
-          <a href="https://pypi.org/project/air-blackbox/" style="color:#6b6866;text-decoration:none;">PyPI</a>
-        </span>
-      </div>
-    </nav>
+    
 
     <!-- Header -->
     <header>
         <div class="container">
             <h1>EU AI Act High-Risk Deadline: What Developers Actually Need to Do</h1>
-<div class="correction-note" style="margin:1.5rem 0 2rem;padding:1rem 1.25rem;border-left:4px solid #ec3013;background:rgba(236,48,19,0.06);font-size:0.95rem;line-height:1.6;text-align:left"><p style="margin:0 0 0.6rem"><strong>Correction, 24 September 2026.</strong> This post was written around a 2 August 2026 date for the high-risk obligations. That date is no longer current: <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj">Regulation (EU) 2026/1744</a> moved the Chapter III, Sections 1 to 3 high-risk obligations to <strong>2 December 2027</strong> for Annex III systems and <strong>2 August 2028</strong> for Annex I systems, subject to the regulation's transition rules (see the Commission's <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/when-does-enforcement-start">enforcement FAQ</a>). Countdowns and month-by-month plans below were written for the original date.</p></div>
+<div class="correction-note" style="margin:1.5rem 0 2rem;padding:1rem 1.25rem;border-left:4px solid #1d5fae;background:rgba(29, 95, 174,0.06);font-size:0.95rem;line-height:1.6;text-align:left"><p style="margin:0 0 0.6rem"><strong>Correction, 24 September 2026.</strong> This post was written around a 2 August 2026 date for the high-risk obligations. That date is no longer current: <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj">Regulation (EU) 2026/1744</a> moved the Chapter III, Sections 1 to 3 high-risk obligations to <strong>2 December 2027</strong> for Annex III systems and <strong>2 August 2028</strong> for Annex I systems, subject to the regulation's transition rules (see the Commission's <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/when-does-enforcement-start">enforcement FAQ</a>). Countdowns and month-by-month plans below were written for the original date.</p></div>
             <p class="subtitle">A practical guide to enforcement date, timeline, technical requirements, and your action plan</p>
             <div class="meta">
                 <span>Published: March 28, 2026</span>
@@ -1022,7 +1013,7 @@ decision = compliant_model.predict(user_data)</code></pre>
             </section>
 
             <!-- Call to Action -->
-            <section id="next-steps" style="background-color: rgba(236, 48, 19, 0.05); padding: 40px; border-radius: 0; margin-top: 40px;">
+            <section id="next-steps" style="background-color: rgba(29, 95, 174, 0.05); padding: 40px; border-radius: 0; margin-top: 40px;">
                 <h2 style="border: none; margin-top: 0;">Next Steps: Start Your Compliance Work Today</h2>
 
                 <p>The dates moved, and the temptation is to wait. Do not; the documentation and logging work takes longer than teams expect. Here is what to do immediately:</p>
@@ -1041,19 +1032,7 @@ decision = compliant_model.predict(user_data)</code></pre>
     </main>
 
     <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div>
-                <p>&copy; 2026 AIR Blackbox. All rights reserved.</p>
-            </div>
-            <ul class="links">
-                <li><a href="https://github.com/airblackbox/airblackbox" target="_blank">GitHub</a></li>
-                <li><a href="https://pypi.org/project/air-blackbox/" target="_blank">PyPI</a></li>
-                <li><a href="/terms">Terms of Service</a></li>
-                <li><a href="/privacy">Privacy Policy</a></li>
-            </ul>
-        </div>
-    </footer>
+    
 
     <!-- Back to top button -->
     <div class="back-to-top" onclick="scrollToTop()"></div>
@@ -1086,5 +1065,6 @@ decision = compliant_model.predict(user_data)</code></pre>
             });
         }
     </script>
+<!-- site-foot --><div class="fr-foot" role="contentinfo"><div class="fr-in"><a href="/verify">Verify a file</a><a href="/compliance-mapping">Compliance mapping</a><a href="/spec">Spec</a><a href="/blog/">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="https://pypi.org/project/air-blackbox/">PyPI</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:jason@airblackbox.ai">Contact</a><p>AIR Blackbox helps you gather evidence. It does not certify compliance. Apache 2.0. © 2026 AIR Blackbox</p></div></div><!-- /site-foot -->
 </body>
 </html>

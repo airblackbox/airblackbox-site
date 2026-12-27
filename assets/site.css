@@ -1,0 +1,37 @@
+/* Shared look for every page except the homepage. Matches the flight design at /.
+   Loaded after each page's own styles, so it only sets what must be the same everywhere. */
+@font-face{font-family:B612;src:url(/home/fonts/b612.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:B612;src:url(/home/fonts/b612b.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:B612Mono;src:url(/home/fonts/mono.woff2) format("woff2");font-display:swap}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}body{overflow-x:clip}
+body h1{font-weight:400!important;letter-spacing:-.055em;line-height:1.06;text-wrap:balance}body h2{font-weight:400;letter-spacing:-.04em;line-height:1.15;text-wrap:balance}
+::selection{background:#a9cdf4;color:#0b1f3a}:focus-visible{outline:2px solid #1d5fae;outline-offset:3px}
+/* top bar and footer */
+.fr-top,.fr-foot{font:400 16px/1.5 B612,Arial,sans-serif;color:#fff;background:linear-gradient(100deg,#0d2c56,#2a5f9b)}
+.fr-in{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:28px;min-height:68px}
+.fr-top a,.fr-foot a{color:#fff;text-decoration:none}.fr-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.03em;margin-right:auto;min-height:44px}.fr-logo svg{width:26px;height:26px}
+.fr-links{display:flex;gap:26px}.fr-links a,.fr-foot a{padding:9px 0;background:linear-gradient(currentColor,currentColor) 0 88%/0 1.5px no-repeat;transition:background-size .5s cubic-bezier(.22,1,.36,1)}.fr-links a:hover,.fr-foot a:hover,.fr-links [aria-current]{background-size:100% 1.5px}
+.fr-menu{display:none;position:relative}.fr-menu summary{list-style:none;cursor:pointer;border:1.5px solid;border-radius:4px;min-height:44px;padding:0 16px;display:flex;align-items:center;font-weight:700}.fr-menu summary::-webkit-details-marker{display:none}
+.fr-menu div{position:absolute;right:0;top:52px;z-index:200;min-width:230px;background:#07142a;border-radius:6px;padding:10px 20px;display:grid;box-shadow:0 12px 34px #07142a55}.fr-menu div a{padding:11px 0;font-size:18px}
+/* the flight trace: a real SHA-256 of this page's words, one point for each of its 64 digits */
+.fr-trace{background:#fff;border-bottom:1px solid #0b1f3a26;height:46px;overflow:hidden;background-image:linear-gradient(90deg,#0b1f3a12 1px,transparent 1px);background-size:calc(100%/32) 100%}.fr-trace svg{display:block;width:100%;height:30px;margin:8px 0;overflow:visible}.fr-trace path{fill:none;stroke:#1d5fae;stroke-width:1.75;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.fr-foot{background:#07142a;clear:both}.fr-foot .fr-in{flex-wrap:wrap;gap:4px 26px;padding-top:26px;padding-bottom:30px}.fr-foot p{margin:0;color:#c3d2e6;font-size:14px;width:100%;max-width:none;text-align:left}
+/* quiet text inside dark code panels */
+.t-muted,.terminal .comment,.terminal-body .comment,.code-body .comment,.receipt-field,.rc-hash .lab,.rec-card .lab,.rec-card .k,pre .comment,.code-block .comment,.token.comment,.t-comment,.output,.terminal-title,.code-filename,#titlebar span,#ghLink,.genesis,.rc-body .k{color:#a3b4ca!important}
+.cta-box pre code{color:#0b1f3a!important}
+.fr-top,.fr-trace,.fr-foot{align-self:stretch;flex:none;width:100%}
+/* nothing may be wider than a phone */
+img,video{max-width:100%}pre{overflow-x:auto;max-width:100%}
+@media(max-width:860px){.fr-links{display:none}.fr-menu{display:block}}
+@media(max-width:760px){
+ table{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ p code,li code,h1 code,h2 code,h3 code,.subtitle code{overflow-wrap:anywhere;white-space:normal}h1,h2,h3,p,li,a{overflow-wrap:break-word}
+ body h1{font-size:clamp(30px,9.4vw,44px)}
+ .fr-in{padding:0 20px}
+ .timeline,.timeline-item,.timeline-content,.timeline-date{min-width:0!important;max-width:100%}
+ .timeline-item{flex-direction:column;grid-template-columns:minmax(0,1fr)!important;margin-left:0!important;margin-right:0!important}
+ .topbar{flex-wrap:wrap}.topbar-left{flex-wrap:wrap;min-width:0}.progress-bar-wrap{max-width:120px}
+}
+@media print{.fr-top,.fr-trace,.fr-foot{display:none}}
+.api-method.get{color:#0b1f3a!important}
+body>.wrap .disclaimer,.disclaimer,.foot>span{color:#46566c!important}

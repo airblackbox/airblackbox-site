@@ -93,7 +93,6 @@
     <title>We Ran Four Open-Source EU AI Act Scanners on the Same Code and Published Every Verdict | AIR Blackbox</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <style>
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap');
         * {
             margin: 0;
             padding: 0;
@@ -101,17 +100,17 @@
         }
 
         :root {
-            --bg-primary: #f3f2f2;
-            --bg-secondary: #eae9e9;
-            --bg-tertiary: #eae9e9;
-            --text-primary: #201e1d;
-            --text-secondary: #6b6866;
-            --accent: #ec3013;
-            --accent-muted: rgba(236, 48, 19, 0.1);
-            --border: rgba(32,30,29,0.35);
-            --green: #1a7f37;
-            --yellow: #b45309;
-            --red: #ec3013;
+            --bg-primary: #f4f6f8;
+            --bg-secondary: #e7eef6;
+            --bg-tertiary: #e7eef6;
+            --text-primary: #0b1f3a;
+            --text-secondary: #46566c;
+            --accent: #1d5fae;
+            --accent-muted: rgba(29, 95, 174, 0.1);
+            --border: rgba(11, 31, 58,0.35);
+            --green: #17692f;
+            --yellow: #8a5200;
+            --red: #9a4a00;
         }
 
         html {
@@ -119,7 +118,7 @@
         }
 
         body {
-            font-family: 'Archivo', system-ui, sans-serif;
+            font-family: B612, system-ui, sans-serif;
             background-color: var(--bg-primary);
             color: var(--text-primary);
             line-height: 1.6;
@@ -205,7 +204,7 @@
         }
 
         code {
-            font-family: "JetBrains Mono", "Courier New", monospace;
+            font-family: B612Mono, B612Mono, monospace;
             background-color: var(--bg-tertiary);
             padding: 0.2em 0.4em;
             border-radius: 0;
@@ -214,13 +213,13 @@
         }
 
         pre {
-            background-color: #201e1d;
+            background-color: #0b1f3a;
             border: 1px solid var(--border);
             border-radius: 0;
             padding: 1.5rem;
             overflow-x: auto;
             margin-bottom: 1.5rem;
-            font-family: "JetBrains Mono", "Courier New", monospace;
+            font-family: B612Mono, B612Mono, monospace;
             font-size: 0.9rem;
             line-height: 1.5;
         }
@@ -228,7 +227,7 @@
         pre code {
             background: none;
             padding: 0;
-            color: #d7d3d3;
+            color: #cbd6e3;
         }
 
         .highlight {
@@ -244,7 +243,7 @@
         }
 
         .deadline-box {
-            background-color: rgba(236, 48, 19, 0.08);
+            background-color: rgba(29, 95, 174, 0.08);
             border-left: 4px solid var(--red);
             padding: 1.5rem;
             margin: 2rem 0;
@@ -377,7 +376,7 @@
         }
 
         .cta-box {
-            background: #eae9e9;
+            background: #e7eef6;
             border: 1px solid var(--accent);
             border-radius: 0;
             padding: 2rem;
@@ -457,21 +456,13 @@
             .article-meta { gap: 1rem; }
         }
     </style>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
 </head>
 <body>
+<!-- site-top --><div class="fr-top" role="banner"><div class="fr-in"><a class="fr-logo" href="/"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 12 79 30v36L48 84 17 66V30Z" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="48" cy="48" r="11" fill="currentColor"/></svg>AIR Blackbox</a><div class="fr-links" role="navigation" aria-label="Main"><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping">Docs</a><a href="/blog/" aria-current="true">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a></div><details class="fr-menu"><summary>Menu</summary><div><a href="/#how">How it works</a><a href="/verify">Verify</a><a href="/#pricing">Pricing</a><a href="/compliance-mapping">Docs</a><a href="/blog/" aria-current="true">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="/quickstart">Quickstart</a><a href="/spec">Spec</a><a href="/guides">Guides</a></div></details></div></div><div class="fr-trace" aria-hidden="true"><svg viewBox="0 0 63 15" preserveAspectRatio="none"><path/></svg></div><!-- /site-top -->
     <!-- Navigation -->
-    <nav style="background:#f3f2f2;border-bottom:1px solid rgba(32,30,29,0.35);padding:16px 0;">
-      <div style="max-width:900px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;">
-        <a href="/" style="color:#201e1d;font-weight:700;font-size:18px;text-decoration:none;">AIR <span style="color:#ec3013;">Blackbox</span></a>
-        <span style="display:flex;gap:20px;">
-          <a href="/" style="color:#6b6866;text-decoration:none;">Home</a>
-          <a href="/compliance-mapping" style="color:#6b6866;text-decoration:none;">Docs</a>
-          <a href="/blog/" style="color:#ec3013;text-decoration:none;">Blog</a>
-          <a href="https://github.com/airblackbox/airblackbox" style="color:#6b6866;text-decoration:none;">GitHub</a>
-          <a href="https://pypi.org/project/air-trust/" style="color:#6b6866;text-decoration:none;">PyPI</a>
-        </span>
-      </div>
-    </nav>
+    
 
     <div class="container">
         <!-- Header -->
@@ -577,18 +568,7 @@ python3 eval/competitors/run_h2h.py --json results.json</code></pre>
         <p>If we got one of the other tools wrong, open an issue or a pull request. That goes double for the tools' own maintainers. A benchmark you cannot argue with is not worth much.</p>
     </div>
 
-    <footer>
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="https://github.com/airblackbox/airblackbox">GitHub</a>
-                <a href="https://pypi.org/project/air-trust/">PyPI</a>
-                <a href="https://airblackbox.ai/terms">Terms of Service</a>
-                <a href="https://airblackbox.ai/privacy">Privacy Policy</a>
-            </div>
-            <div class="footer-copyright">
-                Copyright 2026 AIR Blackbox. All rights reserved.
-            </div>
-        </div>
-    </footer>
+    
+<!-- site-foot --><div class="fr-foot" role="contentinfo"><div class="fr-in"><a href="/verify">Verify a file</a><a href="/compliance-mapping">Compliance mapping</a><a href="/spec">Spec</a><a href="/blog/">Blog</a><a href="https://github.com/airblackbox/airblackbox">GitHub</a><a href="https://pypi.org/project/air-blackbox/">PyPI</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:jason@airblackbox.ai">Contact</a><p>AIR Blackbox helps you gather evidence. It does not certify compliance. Apache 2.0. © 2026 AIR Blackbox</p></div></div><!-- /site-foot -->
 </body>
 </html>
