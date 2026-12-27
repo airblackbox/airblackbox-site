@@ -380,7 +380,7 @@ function scenario1() { return run('s1', 's2', async () => {
     ['n-min',  'vault',     ':9000  — prompt vault (S3-compatible)'],
     ['n-jae',  'jaeger',    ':16686 — trace UI'],
     ['n-col',  'collector', ':4317  — normalize · vault · redact · metrics'],
-    ['n-gw',   'gateway',   ':8080  — signed image ghcr.io/airblackbox/airblackbox'],
+    ['n-gw',   'gateway',   ':8080  — proxy · guardrails · audit chain'],
   ];
   for (const [node, name, desc] of svcs) {
     await tline(`  <span class="g">✔</span> <span class="w">${name.padEnd(10)}</span><span class="d">${desc}</span>`, 300);
