@@ -80,7 +80,7 @@
         <p>AIR Blackbox is an open-source gap analysis scanner for AI agent code (Python, TypeScript, JavaScript, Java, Kotlin and Jupyter notebooks). The Service includes:</p>
         <ul>
             <li><strong>Free Tier:</strong> Open-source CLI scanner (Apache 2.0 license), trust layer integrations, and related PyPI packages that run locally on your machine.</li>
-            <li><strong>Pro Tier:</strong> A dedicated Virtual Private Server (VPS), set up and maintained by us, running the AIR gateway, the fine-tuned compliance model and the Jaeger trace dashboard, with HTTPS access for your team. Billed monthly via Stripe.</li>
+            <li><strong>Pro Tier:</strong> Help setting up the open-source software on your own server and connecting your product to it, a test that your product's decisions reach the record, a monthly check of your records with a report, and email support. Billed monthly via Stripe.</li>
             <li><strong>Enterprise Tier:</strong> Custom air-gapped deployment on your infrastructure with dedicated support. Pricing and terms negotiated per engagement.</li>
         </ul>
         <p>The Service scans source code, configuration files, and runtime telemetry to identify potential gaps against EU AI Act Articles 9, 10, 11, 12, 14, and 15. Scan results are informational and do not constitute legal advice, regulatory certification, or a guarantee of compliance.</p>
@@ -104,12 +104,12 @@
             <li>Implementing remediation measures for any gaps identified by the Service</li>
             <li>Validating that remediation measures are sufficient and appropriate</li>
             <li>Maintaining ongoing compliance as regulations and your systems evolve</li>
-            <li>Securing your own API keys, credentials, and access to Pro/Enterprise infrastructure</li>
+            <li>Securing your own API keys, credentials, and your own servers</li>
         </ul>
 
         <h2>5. Pro Subscription Terms</h2>
         <p>Pro subscriptions are billed monthly at the rate displayed at time of purchase. Payments are processed by Stripe. You may cancel at any time; cancellation takes effect at the end of the current billing period. No refunds are provided for partial months.</p>
-        <p>Your Pro VPS instance is provisioned for your use only. You may not resell, sublicense, or share access to your Pro infrastructure with third parties without written permission.</p>
+        <p>You run the software on your own infrastructure and keep it, with your records, if you cancel. You choose what access, if any, we have to it.</p>
         <p>We reserve the right to modify Pro pricing with 30 days' written notice. Existing subscribers will be honored at their current rate for a minimum of 90 days following any price change.</p>
 
         <h2>6. Enterprise Terms</h2>
@@ -117,7 +117,7 @@
 
         <h2>7. Data Handling</h2>
         <p><strong>Free Tier:</strong> The CLI scanner runs entirely on your local machine. Your source code is never transmitted to our servers. The CLI sends an anonymous usage ping for each command: a random installation ID, the command name, file and check counts, Python and operating system versions, and the air-blackbox version. It never sends code, file paths or project names, and is not sent in CI. Set <code>AIR_BLACKBOX_TELEMETRY=off</code> to turn it off.</p>
-        <p><strong>Pro Tier:</strong> Your scan data is processed on a dedicated VPS. Records, traces and stored prompts stay on that server. We do not access your VPS data except for maintenance purposes with your prior consent.</p>
+        <p><strong>Pro Tier:</strong> The software runs on your own server. Records, traces and stored prompts stay there. We see them only if you share them or give us access, for example for a monthly check.</p>
         <p><strong>Enterprise Tier:</strong> Air-gapped deployments operate entirely within your infrastructure. Zero data is transmitted externally. We have no access to your systems unless you explicitly grant it for support purposes.</p>
 
         <h2>8. Open Source License</h2>
@@ -130,7 +130,7 @@
             <li>Costs of compliance remediation or legal proceedings</li>
             <li>Loss of business, revenue, or profits arising from reliance on scan results</li>
             <li>Damages arising from gaps, errors, or omissions in scan results</li>
-            <li>Damages arising from service interruptions or data loss on Pro/Enterprise infrastructure</li>
+            <li>Damages arising from service interruptions or data loss on your infrastructure</li>
         </ul>
         <p>Our total aggregate liability for any claims arising from the Service shall not exceed the total amount you paid for the Service in the twelve (12) months preceding the claim. For free tier users, our total liability shall not exceed $0.</p>
         <p>This limitation applies regardless of the legal theory (contract, tort, strict liability, or otherwise) and even if we have been advised of the possibility of such damages.</p>
@@ -153,7 +153,7 @@
         <p>We may update these Terms from time to time. Material changes will be communicated via the website or email (for Pro/Enterprise customers) at least 30 days before they take effect. Your continued use of the Service after changes take effect constitutes acceptance of the updated Terms.</p>
 
         <h2>13. Termination</h2>
-        <p>We may suspend or terminate your access to the Service if you violate these Terms. For Pro subscribers, we will provide reasonable notice (minimum 7 days) except in cases of fraud, abuse, or legal requirement. Upon termination, your right to access Pro/Enterprise infrastructure ends immediately. Open-source components remain available under the Apache 2.0 license.</p>
+        <p>We may suspend or terminate your access to the Service if you violate these Terms. For Pro subscribers, we will provide reasonable notice (minimum 7 days) except in cases of fraud, abuse, or legal requirement. Upon termination, Pro and Enterprise services end immediately; software and records on your own servers stay yours. Open-source components remain available under the Apache 2.0 license.</p>
 
         <h2>14. Governing Law</h2>
         <p>These Terms are governed by the laws of the State of Georgia, United States, without regard to conflict of law principles. Any disputes arising from these Terms or the Service shall be resolved in the state or federal courts located in Georgia.</p>

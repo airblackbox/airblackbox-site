@@ -2,6 +2,10 @@
 AIR Blackbox - Stripe Checkout
 
 Sells scan credit packs (one-time): GET /api/checkout?pack=500|2000|10000&key=airbb_sk_...
+Sells Pro (monthly):                GET /api/checkout?plan=pro
+
+Pro is on sale only while PRO_CHECKOUT is "on". Otherwise the link goes to the
+pricing section.
 
 Uses stdlib only (no stripe package) for maximum compatibility.
 """
@@ -17,6 +21,7 @@ from http.server import BaseHTTPRequestHandler
 
 STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY", "")
 BASE_URL = "https://airblackbox.ai"
+PRO_PRICE_CENTS = 29900
 
 # API credit packs: pack_size -> (price_cents, display_name, per_call_price)
 SCAN_PACKS = {
@@ -36,7 +41,25 @@ class handler(BaseHTTPRequestHandler):
         pack = qs.get("pack", [None])[0]
         api_key = qs.get("key", [None])[0]
 
-        if pack:
+        if qs.get("plan", [None])[0] == "pro" and self._pro_on_sale():
+            self._start_checkout({
+                "mode": "subscription",
+                "line_items[0][price_data][currency]": "usd",
+                "line_items[0][price_data][unit_amount]": str(PRO_PRICE_CENTS),
+                "line_items[0][price_data][recurring][interval]": "month",
+                "line_items[0][price_data][product_data][name]": "AIR Blackbox Pro",
+                "line_items[0][price_data][product_data][description]": "Set-up help, a test that every decision is recorded, and a monthly check",
+                "line_items[0][quantity]": "1",
+                "custom_fields[0][key]": "company",
+                "custom_fields[0][label][type]": "custom",
+                "custom_fields[0][label][custom]": "Company name",
+                "custom_fields[0][type]": "text",
+                "metadata[product]": "pro",
+                "subscription_data[metadata][product]": "pro",
+                "success_url": BASE_URL + "/console/success",
+                "cancel_url": BASE_URL + "/#pricing",
+            })
+        elif pack:
             if not STRIPE_SECRET_KEY:
                 self._json(500, {"error": "STRIPE_SECRET_KEY not set in environment"})
                 return
@@ -65,20 +88,26 @@ class handler(BaseHTTPRequestHandler):
         price_cents, display_name, per_scan = SCAN_PACKS[pack]
         key_hash = hashlib.sha256(api_key.encode("utf-8")).hexdigest()
 
+        self._start_checkout({
+            "mode": "payment",
+            "line_items[0][price_data][currency]": "usd",
+            "line_items[0][price_data][unit_amount]": str(price_cents),
+            "line_items[0][price_data][product_data][name]": f"AIR Blackbox - {display_name}",
+            "line_items[0][price_data][product_data][description]": f"API credits for Detect, Policy, Scan, and Sign ({per_scan}/call)",
+            "line_items[0][quantity]": "1",
+            "metadata[product]": "scan_credits",
+            "metadata[pack_size]": pack,
+            "metadata[key_hash]": key_hash,
+            "success_url": BASE_URL + "/shadow-ai?purchased=" + pack,
+            "cancel_url": BASE_URL + "/shadow-ai",
+        })
+
+    @staticmethod
+    def _pro_on_sale():
+        return bool(STRIPE_SECRET_KEY) and os.environ.get("PRO_CHECKOUT", "").lower() == "on"
+
+    def _start_checkout(self, params):
         try:
-            params = {
-                "mode": "payment",
-                "line_items[0][price_data][currency]": "usd",
-                "line_items[0][price_data][unit_amount]": str(price_cents),
-                "line_items[0][price_data][product_data][name]": f"AIR Blackbox - {display_name}",
-                "line_items[0][price_data][product_data][description]": f"API credits for Detect, Policy, Scan, and Sign ({per_scan}/call)",
-                "line_items[0][quantity]": "1",
-                "metadata[product]": "scan_credits",
-                "metadata[pack_size]": pack,
-                "metadata[key_hash]": key_hash,
-                "success_url": BASE_URL + "/shadow-ai?purchased=" + pack,
-                "cancel_url": BASE_URL + "/shadow-ai",
-            }
             data = urllib.parse.urlencode(params).encode("utf-8")
             ctx = ssl.create_default_context()
 
