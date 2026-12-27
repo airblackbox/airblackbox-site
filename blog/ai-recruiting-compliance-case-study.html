@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Two weeks of live AI recruiting decisions recorded in a tamper-evident audit chain: 450 decisions, 93 adverse outcomes, zero without a named human reviewer - provable in any browser, no trust in the vendor required.">
+    <meta name="description" content="Two weeks of live AI recruiting on a tamper-evident record: 450 decisions, 93 of them rejections, each naming a person. Then we tested the integration and found rejections that never reached the record.">
     <meta name="keywords" content="AI recruiting compliance, AI hiring audit trail, NYC Local Law 144 audit, Colorado SB 26-189, FEHA automated decision system records, tamper-evident audit chain, AI hiring evidence, human oversight AI recruiting, air-evidence bundle">
     <meta name="author" content="Jason Shotwell">
     <link rel="canonical" href="https://airblackbox.ai/blog/ai-recruiting-compliance-case-study">
 
-    <meta property="og:title" content="450 Hiring Decisions, Zero Unreviewable Ones: A Production Case Study in AI Recruiting Compliance">
-    <meta property="og:description" content="Two weeks of live AI recruiting decisions recorded in a tamper-evident audit chain: 450 decisions, 93 adverse outcomes, zero without a named human reviewer - provable in any browser, no trust in the vendor required.">
+    <meta property="og:title" content="450 Recorded Hiring Decisions, and the Rejections We Missed: A Case Study in AI Recruiting Compliance">
+    <meta property="og:description" content="Two weeks of live AI recruiting on a tamper-evident record: 450 decisions, 93 of them rejections, each naming a person. Then we tested the integration and found rejections that never reached the record.">
     <meta property="og:url" content="https://airblackbox.ai/blog/ai-recruiting-compliance-case-study">
     <meta property="og:type" content="article">
     <meta property="og:image" content="https://airblackbox.ai/og-image.svg">
@@ -17,19 +17,19 @@
     <meta property="article:author" content="Jason Shotwell">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="450 Hiring Decisions, Zero Unreviewable Ones">
-    <meta name="twitter:description" content="Two weeks of live AI recruiting decisions recorded in a tamper-evident audit chain: 450 decisions, 93 adverse outcomes, zero without a named human reviewer - provable in any browser, no trust in the vendor required.">
+    <meta name="twitter:title" content="450 Recorded Hiring Decisions, and the Rejections We Missed">
+    <meta name="twitter:description" content="Two weeks of live AI recruiting on a tamper-evident record: 450 decisions, 93 of them rejections, each naming a person. Then we tested the integration and found rejections that never reached the record.">
     <meta name="twitter:image" content="https://airblackbox.ai/og-image.svg">
 
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "450 Hiring Decisions, Zero Unreviewable Ones: A Production Case Study in AI Recruiting Compliance",
-  "description": "Two weeks of live AI recruiting decisions recorded in a tamper-evident audit chain: 450 decisions, 93 adverse outcomes, zero without a named human reviewer - provable in any browser, no trust in the vendor required.",
+  "headline": "450 Recorded Hiring Decisions, and the Rejections We Missed: A Case Study in AI Recruiting Compliance",
+  "description": "Two weeks of live AI recruiting on a tamper-evident record: 450 decisions, 93 of them rejections, each naming a person. Then we tested the integration and found rejections that never reached the record.",
   "image": "https://airblackbox.ai/og-image.svg",
   "datePublished": "2026-09-08",
-  "dateModified": "2026-09-08",
+  "dateModified": "2026-12-26",
   "author": {
     "@type": "Person",
     "name": "Jason Shotwell",
@@ -91,7 +91,7 @@
 }
     </script>
 
-    <title>450 Hiring Decisions, Zero Unreviewable Ones: A Production Case Study in AI Recruiting Compliance</title>
+    <title>450 Recorded Hiring Decisions, and the Rejections We Missed: A Case Study in AI Recruiting Compliance</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap');
         * {
@@ -450,26 +450,28 @@
                 <span>7 min read</span>
                 <span>By <a href="https://github.com/shotwellj">Jason Shotwell</a></span>
             </div>
-            <h1>450 hiring decisions, zero unreviewable ones: what AI recruiting compliance looks like when it&#x27;s real</h1>
+            <h1>450 recorded hiring decisions, and the rejections we missed: what AI recruiting compliance looks like when it&#x27;s real</h1>
             <p class="subtitle">Every AI recruiting tool now operates under laws with teeth: NYC Local Law 144 bias audits, Colorado SB 26-189, California&#x27;s FEHA automated-decision rules with their four-year record-keeping floor. All of them converge on the same question a vendor eventually gets asked: <strong>&quot;Show me what your AI decided, and prove nobody touched the record afterwards.&quot;</strong> &quot;Trust our logs&quot; is not an answer. This is what an answer looks like.</p>
         </header>
+
+        <div class="correction-note" style="margin:1.5rem 0 2rem;padding:1rem 1.25rem;border-left:4px solid #ec3013;background:rgba(236,48,19,0.06);font-size:0.95rem;line-height:1.6;text-align:left"><p style="margin:0 0 0.6rem"><strong>Correction, 26 December 2026.</strong> This post said SourcingNav recorded every consequential decision, including every one that ended a candidacy. It did not. Only a pass made in search results was recorded as a rejection. Moving a candidate to Rejected later in the hiring pipeline left no rejection on the record. The 93 rejections below are the recorded ones. We do not know how many were missing.</p><p style="margin:0">We found this by testing SourcingNav with made-up candidates. <a href="#missed">What we missed</a> explains the gap, and why checking the file could not reveal it. The original title was &ldquo;450 Hiring Decisions, Zero Unreviewable Ones&rdquo;.</p></div>
 
         <div class="key-takeaways">
             <h3>Key Takeaways</h3>
             <ul>
-                <li>A live recruiting platform recorded <strong>450 consequential AI decisions over two weeks</strong> into a tamper-evident AIR Blackbox audit chain, at the moment each decision happened.</li>
-                <li>Of <strong>93 adverse (candidacy-ending) decisions, zero lacked a named human reviewer</strong> - and that claim is a recomputable property of a signed file, not an assertion in a policy document.</li>
-                <li>Anyone holding the evidence bundle can verify it <strong>in their own browser</strong> at airblackbox.ai/verify - no upload, no account, no trust in the vendor or in us.</li>
+                <li>A live recruiting platform recorded <strong>450 decisions over two weeks</strong> into a tamper-evident AIR Blackbox audit chain, some made by the software and some by people.</li>
+                <li>All <strong>93 recorded rejections name the person who made them</strong>, and anyone holding the file can recount that.</li>
+                <li>Anyone holding the evidence bundle can verify it <strong>in their own browser</strong> at airblackbox.ai/verify - no upload, no account. That shows the records were not changed. It <strong>cannot show that every decision was recorded</strong>, and here some were not.</li>
                 <li>Integration took about a week: a server-to-server feed from the product to a private AIR instance. Recruiters&#x27; workflow did not change.</li>
             </ul>
         </div>
 
         <section>
             <h2>The deployment</h2>
-            <p>SourcingNav is a live sourcing and screening platform for technical recruiting, built by the same founder as AIR Blackbox. Every consequential action its AI takes - scoring a candidate, ranking a slate, a screening decision that ends a candidacy - is written, at the moment it happens, into an AIR Blackbox audit chain:</p>
+            <p>SourcingNav is a live sourcing and screening platform for technical recruiting, built by the same founder as AIR Blackbox. When its AI scores a candidate or ranks a slate, and when a recruiter passes on someone in search results, the decision is queued straight away and sent to an AIR Blackbox audit chain. <a href="#missed">Some later rejections were not</a>. For the decisions that are recorded:</p>
             <ul>
                 <li>Each record is <strong>HMAC-chained</strong> to the one before it, so removing or reordering history breaks the chain.</li>
-                <li>Each decision carries a <strong>signed receipt</strong> (Ed25519) naming what was decided and who authorized it.</li>
+                <li>Each decision carries a <strong>signed receipt</strong> (Ed25519) saying what was decided. When a person decided, it names them.</li>
                 <li>The chain head is <strong>anchored with an RFC 3161 timestamp</strong> from an external authority - a key neither the vendor nor AIR holds - so a rewritten history cannot reproduce the moment it was witnessed.</li>
             </ul>
             <p>None of this changed how recruiters work. It is a server-to-server feed from the product to a private AIR instance; the ingest credential never touches the browser.</p>
@@ -481,26 +483,35 @@
             <table>
                 <tbody>
                 <tr><td>Decisions recorded</td><td><strong>450</strong></td></tr>
-                <tr><td>Adverse (candidacy-ending) decisions</td><td><strong>93</strong></td></tr>
-                <tr><td>Adverse decisions with no named human reviewer</td><td><strong>0</strong></td></tr>
+                <tr><td>Recorded rejections</td><td><strong>93</strong></td></tr>
+                <tr><td>Recorded rejections with no named person</td><td><strong>0</strong></td></tr>
                 <tr><td>Records carrying a valid signed receipt</td><td><strong>450 / 450</strong></td></tr>
                 <tr><td>Alterations detected at verification</td><td><strong>0</strong></td></tr>
                 </tbody>
             </table>
-            <p>The number that matters is the zero. Under every automated-decision regime, the exposure question is <em>&quot;did your AI end someone&#x27;s candidacy with no human in the loop?&quot;</em> For this deployment, across 93 adverse outcomes, the answer is: it did not - and that claim is not an assertion. It is a recomputable property of a signed file.</p>
-            <p>(The deployment also logged 163 engine outputs without a reviewer - scores and rankings, which are inputs a human weighs rather than decisions. The bundle separates those counts precisely so the number that matters cannot hide inside the one that does not.)</p>
+            <p>Read the zero for what it is. In SourcingNav, a pass in search results happens when a person clicks it, and the record names that person. So the zero shows that this path worked as designed. It says nothing about rejections made anywhere else, and it does not show how carefully anyone looked before clicking.</p>
+            <p>The export also held 163 engine outputs with no reviewer, which the file counts separately from the rejections. Searches also filter some people out before a recruiter sees them. The product records that as one count per search, not as a rejection of each person, so those people are not in the 93 either.</p>
+        </section>
+
+        <section id="missed">
+            <h2>What we missed</h2>
+            <p>In December 2026 we ran SourcingNav with made-up candidates and compared what happened in the product with what reached the evidence file. Five people were rejected. The file held <strong>one</strong> of the five.</p>
+            <p>The one it held was a pass in search results. The other four were rejected elsewhere, by moving their card to Rejected or by passing on an applicant. Those actions were never connected to the recorder.</p>
+            <p><strong>The file still verified, and it should have.</strong> Nothing in it had been changed. A verifier can recount what is in a file, but it cannot see a decision that was never sent. Finding the gap took a comparison with the product&#x27;s own list of rejections.</p>
+            <p>The fix records both kinds of rejection, with the person who decided and the reason if they gave one. With it, the same test puts all five in the file. As of 26 December 2026 it is written and tested but not yet live. Past rejections will not be added afterwards, because a record written months later is not evidence of the moment.</p>
+            <p>If you are checking a vendor&#x27;s evidence file, ask how many rejections their own system shows for the same dates. If the two numbers differ, ask why.</p>
         </section>
 
         <section>
             <h2>The part that makes it evidence</h2>
-            <p>The export is a single <code>.air-evidence</code> file. Anyone holding it - an auditor, a customer, a regulator - can drop it on <a href="/verify">airblackbox.ai/verify</a> and watch six checks run <em>in their own browser</em>: no upload, no account, no trust in the vendor, no trust in us. The page recomputes every digest, verifies every one of the 450 receipt signatures, recomputes the compliance counts from the raw records, and says plainly what it can and cannot prove.</p>
+            <p>The export is a single <code>.air-evidence</code> file. Anyone holding it - an auditor, a customer, a regulator - can drop it on <a href="/verify">airblackbox.ai/verify</a> and watch six checks run <em>in their own browser</em>: no upload and no account. The page recomputes every digest, verifies every one of the 450 receipt signatures, recomputes the compliance counts from the raw records, and says plainly what it can and cannot prove.</p>
             <p>Try it yourself right now with a <a href="/demo/sample.air-evidence">sample bundle</a> - ten fictional candidates, including one deliberately unreviewed rejection, so you can see what a <em>finding</em> looks like instead of a reassuring all-green.</p>
-            <blockquote>Because honesty is the product: a verified bundle proves the records are <strong>intact and internally consistent</strong>. It does not by itself prove who issued them (pin the signer&#x27;s fingerprint for that) or that nothing was omitted (external anchoring at record time is what constrains that). The verifier says so out loud. We published our own <a href="https://github.com/airblackbox/airblackbox/blob/main/docs/security/red-team-2026-08.md">red-team review</a> of exactly where that line sits.</blockquote>
+            <blockquote>Because honesty is the product: a verified bundle proves the records are <strong>intact and internally consistent</strong>. It does not by itself prove who issued them (pin the signer&#x27;s fingerprint for that) or that nothing was left out. External anchoring limits rewriting the record later. It does nothing for a decision that was never recorded, which is <a href="#missed">what happened here</a>. The verifier says so out loud. We published our own <a href="https://github.com/airblackbox/airblackbox/blob/main/docs/security/red-team-2026-08.md">red-team review</a> of exactly where that line sits.</blockquote>
         </section>
 
         <section>
             <h2>What this took to build into a product</h2>
-            <p>About a week of integration: point the product&#x27;s decision path at AIR&#x27;s <code>/ingest</code> endpoint, store the tenant token server-side, add a download button. The chain, signing, anchoring, counting, and the browser verifier are the open-source platform doing its job.</p>
+            <p>About a week of integration: point the product&#x27;s decision path at AIR&#x27;s <code>/ingest</code> endpoint, store the tenant token server-side, add a download button. The step we skipped was listing every place in the product where someone can be rejected, and testing that each one reaches the file. Do that first. The chain, signing, anchoring, counting, and the browser verifier are the open-source platform doing its job.</p>
         </section>
 
         <div class="cta-box">
