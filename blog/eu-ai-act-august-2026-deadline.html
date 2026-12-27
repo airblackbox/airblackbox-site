@@ -825,42 +825,43 @@
                 <p>Run it on your AI systems now to get a baseline:</p>
 
                 <pre><code>pip install air-blackbox
-python3 -m air_blackbox.scan /path/to/your/agent/code</code></pre>
+air-blackbox comply --scan /path/to/your/agent/code -v</code></pre>
 
                 <p>The scanner produces a report showing:</p>
 
                 <ul>
                     <li>Data governance (Article 10) readiness: Are you tracking training data sources?</li>
-                    <li>Logging (Article 11) coverage: What events are you logging? What is missing?</li>
-                    <li>Documentation (Article 12) completeness: Do you have system descriptions?</li>
+                    <li>Logging (Article 12) coverage: What events are you logging? What is missing?</li>
+                    <li>Documentation (Article 11) completeness: Do you have system descriptions?</li>
                     <li>Risk management (Article 9) evidence: Have you documented foreseeable harms?</li>
-                    <li>Human oversight (Article 13) integration: How can operators understand and override decisions?</li>
-                    <li>Testing (Article 14) validation: Have you tested accuracy and robustness?</li>
+                    <li>Human oversight (Article 14) integration: How can operators understand and override decisions?</li>
+                    <li>Robustness (Article 15) validation: Have you tested accuracy and robustness?</li>
                 </ul>
 
                 <h3>2. Trust Layers for Technical Compliance</h3>
 
                 <p>AIR Blackbox trust layers are code modules that add compliance infrastructure to your existing AI systems without requiring full retraining or architecture changes.</p>
 
-                <p>For example, the logging trust layer automatically captures predictions and rationale:</p>
+                <p>For your own model, record each decision as you make it. What you write in the second argument is what ends up in the evidence:</p>
 
-                <pre><code>from air_blackbox import LoggingTrustLayer
+                <pre data-run="record"><code>import air_blackbox as air
 from your_model import YourAIModel
 
 model = YourAIModel()
-compliant_model = LoggingTrustLayer(model, log_path="/var/log/ai-decisions.log")
 
-# Every prediction is now logged with timestamp, input, output, confidence
-decision = compliant_model.predict(user_data)</code></pre>
+with air.record("loan-model") as rec:
+    decision = model.predict(user_data)
+    rec.action("predict", f"decision: {decision}")
 
-                <p>Trust layers available for common frameworks address:</p>
+print(rec.bundle_path)   # a signed file anyone can check at airblackbox.ai/verify</code></pre>
+
+                <p>For agents, there are hooks that do the logging for you:</p>
 
                 <ul>
-                    <li><strong>Logging:</strong> Automatic event capture for Article 11 compliance</li>
-                    <li><strong>Fairness Monitoring:</strong> Continuous tracking of bias metrics for Article 14</li>
-                    <li><strong>Documentation Generation:</strong> Auto-generate technical docs from code for Article 12</li>
-                    <li><strong>Risk Assessment:</strong> Structured templates for Article 9 documentation</li>
-                    <li><strong>Human Oversight Integration:</strong> APIs for flagging decisions that require review (Article 13)</li>
+                    <li><strong>Frameworks:</strong> LangChain, CrewAI, OpenAI Agents, Claude Agent SDK, Google ADK, AutoGen and Haystack</li>
+                    <li><strong>Article 12:</strong> automatic records of model and tool calls</li>
+                    <li><strong>Article 14:</strong> a gate that holds risky actions until a person approves</li>
+                    <li><strong>Not included:</strong> bias monitoring, risk assessment and technical documentation, which stay with you</li>
                 </ul>
 
                 <h3>3. Evidence Bundles for Regulatory Submission</h3>

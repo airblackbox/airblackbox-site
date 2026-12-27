@@ -598,7 +598,7 @@
 
             <h3>3. handoff_result (Agent B signs)</h3>
 
-            <p>After processing, Agent B publishes its output. The record uses the same <code>interaction_id</code>, includes a <code>result_hash</code> (SHA-256 of Agent B's output), and is signed by Agent B. All three records link via <code>interaction_id</code>, and the verifier confirms signatures, hash matches, and counterparty consistency across the triplet.</p>
+            <p>After processing, Agent B publishes its output. The record uses the same <code>interaction_id</code>, puts the SHA-256 of Agent B's output in <code>payload_hash</code>, and is signed by Agent B. All three records link via <code>interaction_id</code>, and the verifier confirms signatures, hash matches, and counterparty consistency across the triplet.</p>
         </section>
 
         <!-- Section 4: Verification -->
@@ -650,7 +650,8 @@
 
             <p>Install <code>air-trust</code> with handoff support using <code>pip install air-trust[handoffs]==0.6.0</code>. This brings in PyCA/cryptography for Ed25519. Then generate a keypair for each agent (one-time setup) and use the handoff API in your agent code. The full protocol runs in under 20 lines of Python.</p>
 
-<pre><code>from air_trust.events import Event, AgentIdentity
+<pre data-run="handoff"><code>import air_trust
+from air_trust.events import Event, AgentIdentity
 from air_trust.chain import AuditChain
 from air_trust.keys import generate_keypair, compute_payload_hash, generate_nonce
 
@@ -701,29 +702,13 @@ chain.write(Event(
     identity=agent_b,
     interaction_id=iid,
     counterparty_id=agent_a.fingerprint,
-    result_hash=result_hash,
+    payload_hash=result_hash,
     nonce=generate_nonce(),
 ))
 
 # Verify the chain
 result = air_trust.verify()
-print(result["handoffs"]["handoffs_valid"])  # 1</code></pre>
-
-            <p>Or use the high-level handoff API for cleaner code:</p>
-
-<pre><code>from air_trust.handoffs import handoff_request, handoff_ack, handoff_result
-
-# Agent A
-handoff_request(
-    interaction_id="task-123",
-    counterparty=agent_b,
-    payload=research_findings
-)
-
-# Agent B
-handoff_ack(interaction_id="task-123", payload=research_findings)
-# ... do work ...
-handoff_result(interaction_id="task-123", result=report)</code></pre>
+print(result["handoffs"]["interactions_complete"])  # 1</code></pre>
 
             <h3>CLI verification</h3>
 
@@ -731,10 +716,7 @@ handoff_result(interaction_id="task-123", result=report)</code></pre>
 python3 -m air_trust verify
 
 # JSON output for CI/CD
-python3 -m air_trust verify --json
-
-# Filter to handoff records only
-python3 -m air_trust verify --handoffs-only</code></pre>
+python3 -m air_trust verify --json</code></pre>
         </section>
 
         <!-- Section 6: Limits -->

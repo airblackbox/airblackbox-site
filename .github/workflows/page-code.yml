@@ -1,0 +1,28 @@
+name: Page code
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 15 * * 1"   # Mondays, to catch a new package release breaking a page
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  page-code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AIR_BLACKBOX_TELEMETRY: "off"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r tests/requirements-page-code.txt
+      # The tests skip when a package is missing, so make that an error here
+      - run: python -c "import air_blackbox, air_trust, air_compliance, air_langchain_trust, langchain.agents"
+      - run: python -m pytest tests/test_page_code.py -v -rs

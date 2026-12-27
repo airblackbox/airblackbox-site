@@ -407,42 +407,30 @@
 
 <p>Running a compliance scanner on your codebase produces a report that maps directly to Article 11 requirements. Instead of writing architecture documentation by hand and watching it drift within weeks, extract the report and build your architecture documentation from the scan results. This keeps documentation synchronized with actual system behavior.</p>
 
-<pre><code><span class="keyword">from</span> air_compliance <span class="keyword">import</span> scan_project
+<pre data-run="scan-doc"><code>import json
+import pathlib
+import subprocess
 
-<span class="comment"># Scan your codebase</span>
-report = scan_project(<span class="string">"./my_ai_system"</span>)
+# Scan the code and keep the result as JSON
+scan = subprocess.run(
+    ["air-blackbox", "comply", "--scan", ".", "--no-llm", "--format", "json"],
+    capture_output=True, text=True, check=True,
+)
+report = scan.stdout
+articles = json.loads(report[report.index("[\n"):])
 
-<span class="comment"># Generate architecture documentation from scan results</span>
-arch_doc = <span class="string">f"""
-# System Architecture
+# Turn it into a page for your technical file
+lines = ["# Code scan results", ""]
+for article in articles:
+    lines += [f"## {article['number']}: {article['title']}", ""]
+    for check in article["checks"]:
+        lines.append(f"- **{check['status'].upper()}** {check['name']}: {check['evidence']}")
+    lines.append("")
 
-## Components Identified
-{report.components_summary}
+pathlib.Path("docs").mkdir(exist_ok=True)
+pathlib.Path("docs/code-scan.md").write_text("\n".join(lines))</code></pre>
 
-## Risk Assessment (Article 9)
-{report.article_9_findings}
-
-## Data Governance (Article 10)
-{report.article_10_findings}
-
-## High-Risk Zones
-- {chr(10).join([f"- {zone['name']}: {zone['risk_level']}"
-                   for zone in report.high_risk_areas])}
-
-## Dependencies
-{report.dependency_audit}
-
-## Compliance Score
-{report.overall_score}/100
-
-## Required Actions
-{report.remediation_steps}
-"""</span>
-
-<span class="keyword">with</span> open(<span class="string">"docs/architecture.md"</span>, <span class="string">"w"</span>) <span class="keyword">as</span> f:
-    f.write(arch_doc)</code></pre>
-
-<p>Run this in CI/CD on every commit to catch compliance drift before it reaches production.</p>
+<p>Run this in CI on every commit so the page never falls behind the code. It covers what a scanner can see. Your system description, intended purpose and design choices still need a person to write them.</p>
 
 <h2>How Does Article 11 Integrate with Articles 9, 10, 12, 14, and 15?</h2>
 
@@ -474,38 +462,28 @@ arch_doc = <span class="string">f"""
 
 <p>Treat documentation generation as a CI/CD step, not a quarterly chore. The most common reason Article 11 audits fail is documentation drift - the technical file says one thing and the code does another. Automating the pipeline eliminates this gap by generating documentation from authoritative sources (code, config, scan results) on every deployment.</p>
 
-<pre><code><span class="keyword">from</span> air_compliance <span class="keyword">import</span> scan_project, generate_documentation
-<span class="keyword">import</span> json
-<span class="keyword">from</span> datetime <span class="keyword">import</span> datetime
+<pre data-run="tech-file"><code>from datetime import datetime, timezone
+import pathlib
 
-<span class="comment"># Run compliance scan</span>
-report = scan_project(<span class="string">"./src"</span>)
+# Each part is a file you keep in Git, written by the person who owns it
+PARTS = [
+    "docs/model_card.md",       # what the system is and what it is for
+    "docs/risk_register.md",    # Article 9
+    "docs/data_sheet.md",       # Article 10
+    "docs/oversight.md",        # Article 14
+    "docs/test_results.md",     # Article 15
+    "docs/code-scan.md",        # from the script above
+]
 
-<span class="comment"># Load your model card</span>
-<span class="keyword">with</span> open(<span class="string">"model_card.json"</span>) <span class="keyword">as</span> f:
-    card = json.load(f)
+missing = [p for p in PARTS if not pathlib.Path(p).exists()]
+if missing:
+    raise SystemExit("Technical file is incomplete. Missing: " + ", ".join(missing))
 
-<span class="comment"># Generate complete technical file</span>
-tech_file = generate_documentation(
-    report=report,
-    model_card=card,
-    article_9_risks=load_risk_register(),
-    article_10_data=load_data_audit(),
-    article_12_logs=load_recent_audit_logs(),
-    article_14_approvals=load_approval_chain(),
-    article_15_tests=load_test_results(),
-    generated_at=datetime.now().isoformat()
-)
+built = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+pages = [f"# Technical file\n\nBuilt {built}"] + [pathlib.Path(p).read_text() for p in PARTS]
+pathlib.Path("docs/technical_file.md").write_text("\n\n---\n\n".join(pages))</code></pre>
 
-<span class="comment"># Write as HTML and PDF for regulators</span>
-<span class="keyword">with</span> open(<span class="string">f"compliance/{report.version}/technical_file.html"</span>, <span class="string">"w"</span>) <span class="keyword">as</span> f:
-    f.write(tech_file.to_html())
-
-tech_file.to_pdf(
-    <span class="string">f"compliance/{report.version}/technical_file.pdf"</span>
-)</code></pre>
-
-<p>This generates a complete, auditable technical file with version control, timestamps, and cross-references. Every artifact is backed by source code and scan results.</p>
+<p>The build stops if a part is missing, so a gap shows up in CI and not in an audit. Git gives you the history of every change.</p>
 
 <h2>Why Does Documentation-as-Code Beat Traditional Approaches?</h2>
 
