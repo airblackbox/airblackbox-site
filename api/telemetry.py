@@ -8,6 +8,9 @@ unused from here. It is not: deleting it silently loses every ping.
 Keeps only the fields listed on /privacy. Anything else is dropped, and the
 sender's IP address is never read or stored.
 
+Also answers /api/trick (the "Trick our AI" page) by handing it to _trick.py.
+The hosting plan's 12 functions are all in use, so the two share this one.
+
 Redis keys (the counters keep the names the first version used):
 - pings:{day}          individual pings, deleted after 90 days
 - unique_users:{day}   distinct installs that day, deleted after 90 days
@@ -15,11 +18,13 @@ Redis keys (the counters keep the names the first version used):
 - daily:{day}, cmd:{command}, os:{os}, py:{version}   running totals
 """
 
+import importlib.util
 import json
 import os
 import re
 import time
 from http.server import BaseHTTPRequestHandler
+from urllib.parse import parse_qs, urlparse
 
 import redis as redis_lib
 
@@ -38,6 +43,7 @@ COUNTS = ("python_files", "checks_passing", "checks_warning", "checks_failing", 
 TEXTS = ("version", "python_version", "os_version", "arch")
 
 _redis_client = None
+_trick = None
 
 
 def _get_redis():
@@ -96,9 +102,34 @@ def store_event(r, event):
     p.execute()
 
 
+def _is_trick(path):
+    """True for the address the page uses and for the one vercel.json turns it into."""
+    url = urlparse(path)
+    return url.path.rstrip("/") == "/api/trick" or parse_qs(url.query).get("to") == ["trick"]
+
+
+def _get_trick():
+    # Loaded on first use, so usage pings don't wait for it.
+    global _trick
+    if _trick is None:
+        spec = importlib.util.spec_from_file_location(
+            "_trick", os.path.join(os.path.dirname(os.path.abspath(__file__)), "_trick.py"))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _trick = module
+    return _trick
+
+
 class handler(BaseHTTPRequestHandler):
 
+    def do_GET(self):
+        if _is_trick(self.path):
+            return self._reply(*_get_trick().answer(_get_redis(), "GET", self.headers, None))
+        self._reply(405, {"error": "Send a POST."})
+
     def do_POST(self):
+        if _is_trick(self.path):
+            return self._reply(*_get_trick().answer(_get_redis(), "POST", self.headers, self.rfile.read))
         try:
             length = int(self.headers.get("Content-Length", 0))
         except ValueError:
@@ -130,5 +161,6 @@ class handler(BaseHTTPRequestHandler):
     def _reply(self, status, data):
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
+        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(json.dumps(data).encode("utf-8"))

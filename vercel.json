@@ -270,6 +270,14 @@
       "destination": "/attest.html"
     },
     {
+      "source": "/api/trick",
+      "destination": "/api/telemetry?to=trick"
+    },
+    {
+      "source": "/trick",
+      "destination": "/trick.html"
+    },
+    {
       "source": "/api/sign",
       "destination": "/api/policy"
     },
@@ -367,7 +375,7 @@
       "maxDuration": 15
     },
     "api/telemetry.py": {
-      "maxDuration": 10
+      "maxDuration": 60
     },
     "api/export.py": {
       "maxDuration": 30
