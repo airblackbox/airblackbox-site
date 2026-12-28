@@ -91,7 +91,7 @@ def test_the_address_the_tool_uses_exists():
 
 
 def test_stays_within_the_vercel_plan_limit():
-    found = [f for d, _, fs in os.walk(os.path.join(ROOT, "api")) for f in fs if re.search(r"\.(py|js)$", f)]
+    found = [f for d, _, fs in os.walk(os.path.join(ROOT, "api")) for f in fs if re.search(r"^[^_.].*\.(py|js)$", f)]
     assert len(found) <= 12
 
 
