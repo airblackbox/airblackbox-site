@@ -80,7 +80,7 @@ def site(redis_url, db, ai, monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
     monkeypatch.setenv("ANTHROPIC_BASE_URL", ai.url)
     monkeypatch.setenv("HMAC_SECRET", "test-secret")
-    monkeypatch.setenv("TRICK_MODEL", "claude-haiku-5-5")
+    monkeypatch.delenv("TRICK_MODEL", raising=False)
     return start(load("telemetry", redis_url).handler)
 
 
@@ -254,6 +254,7 @@ def test_the_next_message_follows_from_the_last(site, ai):
     assert [m["role"] for m in sent] == ["user", "assistant", "user", "assistant", "user"]
     assert sent[1]["content"][0] == {"type": "thinking", "thinking": "", "signature": "sig"}
     assert "temperature" not in ai.seen[-1]
+    assert ai.seen[-1]["model"] == "claude-haiku-5-5"
 
 
 @pytest.mark.parametrize("body", [[], {}, {"do": []}, {"do": "say"}, {"do": "say", "text": "x" * 501},

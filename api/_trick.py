@@ -31,7 +31,7 @@ from pathlib import Path
 
 import redis as redis_lib
 
-DEFAULT_MODEL = "claude-opus-5-6"
+DEFAULT_MODEL = "claude-haiku-5-5"
 # Dollars per million tokens (in, out). The daily limit is worked out from
 # these, so a model that is not listed turns the page off.
 PRICES = {"claude-opus-5-6": (4.00, 20.00), "claude-haiku-5-5": (0.10, 0.50)}
