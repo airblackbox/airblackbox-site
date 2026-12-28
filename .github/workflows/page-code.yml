@@ -26,3 +26,4 @@ jobs:
       # The tests skip when a package is missing, so make that an error here
       - run: python -c "import air_blackbox, air_trust, air_compliance, air_langchain_trust, langchain.agents"
       - run: python -m pytest tests/test_page_code.py -v -rs
+      - run: python -m pytest tests/test_site_links.py -q
