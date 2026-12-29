@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Interactive Demos | airblackbox</title>
-<meta name="description" content="Interactive demos showing how AIR Blackbox governs AI agents: live audit chains, approval gates, tamper evidence, evidence bundles. Everything runs in your browser.">
+<title>Interactive Demos | AIR Blackbox</title>
+    <link rel="canonical" href="https://airblackbox.ai/demo/hub">
+<meta name="description" content="Try AIR Blackbox in your browser: live audit chains, approval gates, tamper detection and evidence files. Nothing to install.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/brand/brand.css">
 <style>
@@ -26,6 +27,7 @@ a { color: var(--ink); text-decoration: none; }
 .demo-tag.hot { background: var(--signal); border-color: var(--signal); color: var(--ground); }
 .demo-tag.dark { background: var(--ink); color: var(--ground); }
 .foot { border-top: 2px solid var(--ink); color: var(--neutral); font-size: 12px; margin-top: 48px; padding-top: 18px; }
+@media (max-width: 640px) { nav, nav > div, nav ul { flex-wrap: wrap !important; height: auto !important; gap: 8px 16px !important; } }
 </style>
 </head>
 <body class="brand">
@@ -73,12 +75,6 @@ a { color: var(--ink); text-decoration: none; }
       <span class="demo-tag dark">Live chain</span>
     </a>
 
-    <a href="/demo/" class="demo-card">
-      <h3>Runtime Compliance Proxy</h3>
-      <p>Test prompt injection detection, compliance headers, SB 942 kill-switch, quantum-safe signing, and dashboard preview. All running in your browser.</p>
-      <span class="demo-tag">Interactive</span>
-    </a>
-
     <a href="/demo/live-scan" class="demo-card">
       <h3>Live Scan</h3>
       <p>Paste your Python AI agent code and watch the compliance scanner check it against 6 EU AI Act articles in real time.</p>
@@ -115,16 +111,10 @@ a { color: var(--ink); text-decoration: none; }
       <span class="demo-tag">Interactive</span>
     </a>
 
-    <a href="/demo/ledger" class="demo-card">
+    <a href="/demo/ledger.html" class="demo-card">
       <h3>Tamper-Evidence Ledger</h3>
       <p>A live ledger you can try to rewrite. It will catch you.</p>
       <span class="demo-tag">Live crypto</span>
-    </a>
-
-    <a href="/demo/scanner" class="demo-card">
-      <h3>Narrated Walkthrough</h3>
-      <p>A guided tour of the scanner with voice narration.</p>
-      <span class="demo-tag">Walkthrough</span>
     </a>
   </div>
 

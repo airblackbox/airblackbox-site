@@ -34,16 +34,77 @@
       "source": "/terms.html",
       "destination": "/terms",
       "statusCode": 301
+    },
+    {
+      "source": "/why",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/why.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/6-technical-checks",
+      "destination": "/blog/6-technical-checks",
+      "statusCode": 301
+    },
+    {
+      "source": "/demo",
+      "destination": "/demo/hub",
+      "statusCode": 301
+    },
+    {
+      "source": "/demo/",
+      "destination": "/demo/hub",
+      "statusCode": 301
+    },
+    {
+      "source": "/demo/index.html",
+      "destination": "/demo/hub",
+      "statusCode": 301
+    },
+    {
+      "source": "/demos",
+      "destination": "/demo/hub",
+      "statusCode": 301
+    },
+    {
+      "source": "/demo/hub.html",
+      "destination": "/demo/hub",
+      "statusCode": 301
+    },
+    {
+      "source": "/docs",
+      "destination": "/compliance-mapping",
+      "statusCode": 301
+    },
+    {
+      "source": "/demo/ledger",
+      "destination": "/demo/ledger.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/license",
+      "destination": "https://github.com/airblackbox/airblackbox/blob/main/LICENSE",
+      "statusCode": 301
+    },
+    {
+      "source": "/demo/scanner",
+      "destination": "/demo/live-scan",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/openai-privacy-filter-compliance-stack",
+      "destination": "/blog/",
+      "statusCode": 301
     }
   ],
   "rewrites": [
     {
       "source": "/annotator",
       "destination": "/annotator.html"
-    },
-    {
-      "source": "/demo",
-      "destination": "/demo/index.html"
     },
     {
       "source": "/demo/officer-report",
@@ -100,10 +161,6 @@
     {
       "source": "/demo/gate",
       "destination": "/demo/gate.html"
-    },
-    {
-      "source": "/demo/scanner",
-      "destination": "/demo/scanner.html"
     },
     {
       "source": "/vaultmind",
@@ -220,10 +277,6 @@
     {
       "source": "/blog/python-agent-compliance-roadmap-august-2026",
       "destination": "/blog/python-agent-compliance-roadmap-august-2026.html"
-    },
-    {
-      "source": "/blog/openai-privacy-filter-compliance-stack",
-      "destination": "/blog/openai-privacy-filter-compliance-stack.html"
     },
     {
       "source": "/blog/agentic-ai-compliance-eu-ai-act",
