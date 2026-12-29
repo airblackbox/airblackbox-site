@@ -19,9 +19,9 @@ import sys
 import air_blackbox as air
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "hiring-agent-report")]
 from desk import Desk  # noqa: E402
-from keyring import Key, KeyGate, Keyring  # noqa: E402  (also makes desk.py importable)
+from keyring import Key, KeyGate, Keyring  # noqa: E402
 from pack import write_pack  # noqa: E402
 
 PRODUCT, SECURITY = "Dana Whitlock, Head of Product", "Luis Ferrer, Security Lead"
