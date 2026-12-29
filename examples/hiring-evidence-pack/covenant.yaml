@@ -1,0 +1,14 @@
+agent: hiring-assistant
+version: "1"
+rules:
+  - permit: run_started
+  - permit: criteria_set
+  - permit: key_approved
+  - permit: key_shut_off
+  - permit: read_application
+  - permit: suggest_outcome
+  - permit: send_message
+  - forbid: blocked_tool_call
+  - permit: advance_candidate
+  - permit: reject_candidate
+  - permit: run_finished

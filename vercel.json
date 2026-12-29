@@ -54,6 +54,10 @@
       "destination": "/demo/officer-report-gap.html"
     },
     {
+      "source": "/demo/hiring-evidence-pack",
+      "destination": "/demo/hiring-evidence-pack.html"
+    },
+    {
       "source": "/demo/signed-handoff",
       "destination": "/demo/signed-handoff.html"
     },
